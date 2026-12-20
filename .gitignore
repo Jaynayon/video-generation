@@ -1,0 +1,8 @@
+node_modules/
+**/node_modules/
+**/chrome-board-profile/
+**/teardown/
+**/private-reference-*
+**/*.tmp
+.DS_Store
+Thumbs.db
