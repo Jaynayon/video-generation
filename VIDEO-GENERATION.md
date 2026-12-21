@@ -1,0 +1,60 @@
+# Video generation hub
+
+This file is the workspace index for multiple video projects and their configurable creative settings. It stays project-agnostic; each project keeps its own visual, directing, narration and delivery preferences.
+
+## Current projects
+
+| Project | Type | Direction settings | Video catalog | Current state |
+| --- | --- | --- | --- | --- |
+| `multisport-short/` | Animated multisport explainer | [`multisport-short/PROJECT-DIRECTION.md`](multisport-short/PROJECT-DIRECTION.md) | [`multisport-short/videos/README.md`](multisport-short/videos/README.md) | [`PROJECT-STATE.md`](PROJECT-STATE.md) |
+
+When a new project type is added, give it a dedicated folder and a `PROJECT-DIRECTION.md`, then add a row here. Examples could include creator content, horror or comedy; their tone and voice settings belong to those projects rather than the workspace-wide defaults.
+
+## File responsibilities
+
+| File | Source of truth for |
+| --- | --- |
+| `AGENTS.md` | Workspace-wide working rules and navigation |
+| `VIDEO-GENERATION.md` | Project registry and settings architecture |
+| `<project>/PROJECT-DIRECTION.md` | Long-lived creative, directing, voice-over and delivery preferences |
+| `<project>/AGENTS.md` | Project instructions and pointers inherited by its subfolders |
+| `PROJECT-STATE.md` | Current multisport checkpoint, approved assets, known issues and next steps |
+| A project brief or shot plan | Requirements for one specific deliverable |
+
+The root `PROJECT-STATE.md` is the existing multisport checkpoint. Keep it in place. Future projects should keep their own state file in their project folder and register it here.
+
+## Settings format
+
+Each `PROJECT-DIRECTION.md` starts with a short YAML settings block followed by plain-language notes. Use the shared top-level groups below, then add project-specific groups when needed:
+
+```yaml
+config_version: 1
+project_id: project-folder-name
+project_type: project-type
+settings_status: working-baseline
+output: {}
+story: {}
+direction: {}
+visual: {}
+voice_over: {}
+audio: {}
+captions: {}
+assets: {}
+approval_gates: {}
+```
+
+Use `current` for a setting already used in the project, `preferred` for an ongoing creative preference, `proposed` for a recommendation that still needs a decision, and `tbd` when the choice is open. Explain uncertain or inferred preferences in the notes instead of presenting them as confirmed.
+
+## How to add or update a project
+
+1. Create the project folder and its `PROJECT-DIRECTION.md` using the shared settings groups.
+2. Add a project `AGENTS.md` that points back to this hub and to the project settings. This makes the architecture visible while working anywhere under that folder.
+3. Add the project and its settings/state links to the registry above.
+4. Keep long-lived preferences in `PROJECT-DIRECTION.md`, changing progress in the project state file, and one-off requirements in the specific brief.
+5. If a brief or explicit user request overrides a stored preference, follow the current request for that task and update the settings file only when the user establishes a lasting change.
+
+## Precedence
+
+Follow the latest explicit user direction first, then an approved task-specific brief, then the project settings, then these generic workspace conventions. Project settings are defaults for new work, not approval to change protected assets or start a later production stage.
+
+The YAML block is a human-maintained settings shape for now. Renderers do not automatically read it yet; it can be moved into a structured runtime config later without changing the responsibility boundaries above.

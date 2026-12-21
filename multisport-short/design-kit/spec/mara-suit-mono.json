@@ -1,0 +1,5 @@
+{
+  "name":"Mara monochrome trisuit",
+  "palette":{"top":"#f8f2e4","bottom":"#101820","accent":"#9ba3a8","reflect":"#d9dde0","skin":"#a96340"},
+  "base":"mara-suit.json"
+}

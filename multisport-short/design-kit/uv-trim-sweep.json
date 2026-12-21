@@ -1,0 +1,2414 @@
+{
+  "axisAB": [
+    {
+      "region": "UPPERARM_L",
+      "boneP95": 4.448920691853266,
+      "fittedP95": 3.3401421738385704,
+      "boneFoldovers": 20,
+      "fittedFoldovers": 14,
+      "boneOverlap": 389,
+      "fittedOverlap": 240,
+      "selected": "fitted"
+    },
+    {
+      "region": "UPPERARM_R",
+      "boneP95": 3.9238288886117365,
+      "fittedP95": 3.235031989157966,
+      "boneFoldovers": 19,
+      "fittedFoldovers": 17,
+      "boneOverlap": 391,
+      "fittedOverlap": 273,
+      "selected": "fitted"
+    },
+    {
+      "region": "FOREARM_L",
+      "boneP95": 1.2011459800252415,
+      "fittedP95": 1.2310183339255638,
+      "boneFoldovers": 0,
+      "fittedFoldovers": 0,
+      "boneOverlap": 0,
+      "fittedOverlap": 0,
+      "selected": "bone"
+    },
+    {
+      "region": "FOREARM_R",
+      "boneP95": 1.199626132263591,
+      "fittedP95": 1.2389050742201824,
+      "boneFoldovers": 0,
+      "fittedFoldovers": 0,
+      "boneOverlap": 0,
+      "fittedOverlap": 0,
+      "selected": "bone"
+    },
+    {
+      "region": "THIGH_L",
+      "boneP95": 1.838264697039057,
+      "fittedP95": 2.5593660316512548,
+      "boneFoldovers": 0,
+      "fittedFoldovers": 0,
+      "boneOverlap": 0,
+      "fittedOverlap": 0,
+      "selected": "bone"
+    },
+    {
+      "region": "THIGH_R",
+      "boneP95": 1.8383303131426387,
+      "fittedP95": 2.5614267785799467,
+      "boneFoldovers": 0,
+      "fittedFoldovers": 0,
+      "boneOverlap": 0,
+      "fittedOverlap": 0,
+      "selected": "bone"
+    },
+    {
+      "region": "CALF_L",
+      "boneP95": 1.278218390855691,
+      "fittedP95": 1.5269615826495206,
+      "boneFoldovers": 0,
+      "fittedFoldovers": 2,
+      "boneOverlap": 0,
+      "fittedOverlap": 0,
+      "selected": "bone"
+    },
+    {
+      "region": "CALF_R",
+      "boneP95": 1.2783895087559938,
+      "fittedP95": 1.5353747779052591,
+      "boneFoldovers": 0,
+      "fittedFoldovers": 2,
+      "boneOverlap": 0,
+      "fittedOverlap": 0,
+      "selected": "bone"
+    }
+  ],
+  "rows": [
+    {
+      "kind": "THIGH",
+      "offsetMm": 0,
+      "moved": 421,
+      "left": {
+        "triangles": 844,
+        "exempt": false,
+        "densityMedian": 1.0714789104055107,
+        "stretchP50": 1.1812726567190641,
+        "stretchP95": 1.9418595806846877,
+        "stretchMax": 2.8719677248521407,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "right": {
+        "triangles": 842,
+        "exempt": false,
+        "densityMedian": 1.072305684569001,
+        "stretchP50": 1.189332594295218,
+        "stretchP95": 1.940200683779902,
+        "stretchMax": 3.123637759999206,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "torso": {
+        "triangles": 1876,
+        "exempt": false,
+        "densityMedian": 1.003279201959904,
+        "stretchP50": 1.0672012181336692,
+        "stretchP95": 1.22976943027075,
+        "stretchMax": 1.314867696195438,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "overlapPixels": 586,
+      "crossChartOverlapPixels": 0,
+      "densitySpread": 0.09383660042542094,
+      "metrics": {
+        "regions": {
+          "TORSO": {
+            "triangles": 1876,
+            "exempt": false,
+            "densityMedian": 1.003279201959904,
+            "stretchP50": 1.0672012181336692,
+            "stretchP95": 1.22976943027075,
+            "stretchMax": 1.314867696195438,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "NECK_HEAD": {
+            "triangles": 2628,
+            "exempt": true,
+            "densityMedian": 0.8065393775838998,
+            "stretchP50": 1.2826172880889364,
+            "stretchP95": 2.049935560158224,
+            "stretchMax": 30.42771387405699,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_L": {
+            "triangles": 778,
+            "exempt": false,
+            "densityMedian": 1.091688404240233,
+            "stretchP50": 1.177161712096304,
+            "stretchP95": 3.340142173838557,
+            "stretchMax": 1218.3383302163702,
+            "foldovers": 14,
+            "overlapPixels": 274
+          },
+          "FOREARM_L": {
+            "triangles": 398,
+            "exempt": false,
+            "densityMedian": 1.0256553699621835,
+            "stretchP50": 1.0815125277549509,
+            "stretchP95": 1.2011459800252349,
+            "stretchMax": 1.23079625337866,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_L": {
+            "triangles": 210,
+            "exempt": true,
+            "densityMedian": 0.9752292822121488,
+            "stretchP50": 1.0983311020103679,
+            "stretchP95": 1.4807166769990883,
+            "stretchMax": 7.474429555566529,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_L": {
+            "triangles": 844,
+            "exempt": false,
+            "densityMedian": 1.0714789104055107,
+            "stretchP50": 1.1812726567190641,
+            "stretchP95": 1.9418595806846877,
+            "stretchMax": 2.8719677248521407,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_L": {
+            "triangles": 566,
+            "exempt": false,
+            "densityMedian": 0.9954443911149043,
+            "stretchP50": 1.1352844663206532,
+            "stretchP95": 1.2782183908556939,
+            "stretchMax": 4.7030219180472335,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_L": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9635897263507549,
+            "stretchP50": 1.1102380677397248,
+            "stretchP95": 1.893949132146099,
+            "stretchMax": 32.59694113236043,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_R": {
+            "triangles": 773,
+            "exempt": false,
+            "densityMedian": 1.0845074067007097,
+            "stretchP50": 1.1676419288682376,
+            "stretchP95": 3.2350319891579282,
+            "stretchMax": 775.301487726918,
+            "foldovers": 17,
+            "overlapPixels": 312
+          },
+          "FOREARM_R": {
+            "triangles": 399,
+            "exempt": false,
+            "densityMedian": 1.0255383328981074,
+            "stretchP50": 1.080371206969402,
+            "stretchP95": 1.1996261322635973,
+            "stretchMax": 1.2337345970817084,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_R": {
+            "triangles": 209,
+            "exempt": true,
+            "densityMedian": 0.9731188074455687,
+            "stretchP50": 1.0903153533808834,
+            "stretchP95": 1.4865280955862414,
+            "stretchMax": 7.230665082796406,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_R": {
+            "triangles": 842,
+            "exempt": false,
+            "densityMedian": 1.072305684569001,
+            "stretchP50": 1.189332594295218,
+            "stretchP95": 1.940200683779902,
+            "stretchMax": 3.123637759999206,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_R": {
+            "triangles": 567,
+            "exempt": false,
+            "densityMedian": 0.9960237094365639,
+            "stretchP50": 1.135705275264302,
+            "stretchP95": 1.2783895087559973,
+            "stretchMax": 4.7030178465329335,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_R": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9647547447975562,
+            "stretchP50": 1.1088263845548507,
+            "stretchP95": 1.9059853968268003,
+            "stretchMax": 34.549789038756636,
+            "foldovers": 0,
+            "overlapPixels": 0
+          }
+        },
+        "densitySpreadAcrossRegions": 0.09383660042542094,
+        "overlapPixels": 586,
+        "crossChartOverlapPixels": 0,
+        "coveredPixels": 2433060,
+        "seamCrossingTriangles": 385,
+        "poleLikeTriangles": 13,
+        "sourceVertices": 31932,
+        "outputVertices": 31932,
+        "vertexDelta": 0,
+        "pxPerMm": 0.9002950460974444,
+        "mmPerPx": 1.1107469760438557,
+        "padPx": 8
+      }
+    },
+    {
+      "kind": "THIGH",
+      "offsetMm": 40,
+      "moved": 566,
+      "left": {
+        "triangles": 771,
+        "exempt": false,
+        "densityMedian": 1.0640643526117328,
+        "stretchP50": 1.1558721608494433,
+        "stretchP95": 1.9973743669679425,
+        "stretchMax": 2.9082311185174707,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "right": {
+        "triangles": 770,
+        "exempt": false,
+        "densityMedian": 1.0632278961385369,
+        "stretchP50": 1.1539248943151945,
+        "stretchP95": 1.9832177870386234,
+        "stretchMax": 3.1564334644231917,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "torso": {
+        "triangles": 2021,
+        "exempt": false,
+        "densityMedian": 1.0033492334358227,
+        "stretchP50": 1.0727824895172466,
+        "stretchP95": 1.248826731360854,
+        "stretchMax": 1.3073481285938304,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "overlapPixels": 591,
+      "crossChartOverlapPixels": 0,
+      "densitySpread": 0.09383660042541964,
+      "metrics": {
+        "regions": {
+          "TORSO": {
+            "triangles": 2021,
+            "exempt": false,
+            "densityMedian": 1.0033492334358227,
+            "stretchP50": 1.0727824895172466,
+            "stretchP95": 1.248826731360854,
+            "stretchMax": 1.3073481285938304,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "NECK_HEAD": {
+            "triangles": 2628,
+            "exempt": true,
+            "densityMedian": 0.8065393775839033,
+            "stretchP50": 1.2826172880889337,
+            "stretchP95": 2.049935560158222,
+            "stretchMax": 30.42771387405699,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_L": {
+            "triangles": 778,
+            "exempt": false,
+            "densityMedian": 1.0916884042402364,
+            "stretchP50": 1.1771617120963058,
+            "stretchP95": 3.3401421738384998,
+            "stretchMax": 1218.338330205164,
+            "foldovers": 14,
+            "overlapPixels": 277
+          },
+          "FOREARM_L": {
+            "triangles": 398,
+            "exempt": false,
+            "densityMedian": 1.0256553699621895,
+            "stretchP50": 1.0815125277549593,
+            "stretchP95": 1.201145980025239,
+            "stretchMax": 1.2307962533786894,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_L": {
+            "triangles": 210,
+            "exempt": true,
+            "densityMedian": 0.9752292822121359,
+            "stretchP50": 1.098331102010371,
+            "stretchP95": 1.4807166769990878,
+            "stretchMax": 7.474429555566529,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_L": {
+            "triangles": 771,
+            "exempt": false,
+            "densityMedian": 1.0640643526117328,
+            "stretchP50": 1.1558721608494433,
+            "stretchP95": 1.9973743669679425,
+            "stretchMax": 2.9082311185174707,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_L": {
+            "triangles": 566,
+            "exempt": false,
+            "densityMedian": 0.9954443911149085,
+            "stretchP50": 1.1352844663206503,
+            "stretchP95": 1.2782183908556946,
+            "stretchMax": 4.703021918047218,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_L": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9635897263507693,
+            "stretchP50": 1.1102380677398298,
+            "stretchP95": 1.893949132146103,
+            "stretchMax": 32.59694113235288,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_R": {
+            "triangles": 773,
+            "exempt": false,
+            "densityMedian": 1.084507406700719,
+            "stretchP50": 1.1676419288682411,
+            "stretchP95": 3.2350319891580197,
+            "stretchMax": 775.3014877322233,
+            "foldovers": 17,
+            "overlapPixels": 314
+          },
+          "FOREARM_R": {
+            "triangles": 399,
+            "exempt": false,
+            "densityMedian": 1.025538332898104,
+            "stretchP50": 1.0803712069694087,
+            "stretchP95": 1.199626132263594,
+            "stretchMax": 1.2337345970817784,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_R": {
+            "triangles": 209,
+            "exempt": true,
+            "densityMedian": 0.9731188074455657,
+            "stretchP50": 1.09031535338089,
+            "stretchP95": 1.4865280955862348,
+            "stretchMax": 7.230665082796412,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_R": {
+            "triangles": 770,
+            "exempt": false,
+            "densityMedian": 1.0632278961385369,
+            "stretchP50": 1.1539248943151945,
+            "stretchP95": 1.9832177870386234,
+            "stretchMax": 3.1564334644231917,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_R": {
+            "triangles": 567,
+            "exempt": false,
+            "densityMedian": 0.9960237094365595,
+            "stretchP50": 1.1357052752643038,
+            "stretchP95": 1.278389508755998,
+            "stretchMax": 4.703017846532791,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_R": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9647547447975252,
+            "stretchP50": 1.1088263845548452,
+            "stretchP95": 1.9059853968267761,
+            "stretchMax": 34.549789038759556,
+            "foldovers": 0,
+            "overlapPixels": 0
+          }
+        },
+        "densitySpreadAcrossRegions": 0.09383660042541964,
+        "overlapPixels": 591,
+        "crossChartOverlapPixels": 0,
+        "coveredPixels": 2465393,
+        "seamCrossingTriangles": 377,
+        "poleLikeTriangles": 13,
+        "sourceVertices": 31932,
+        "outputVertices": 31932,
+        "vertexDelta": 0,
+        "pxPerMm": 0.9066155634980169,
+        "mmPerPx": 1.103003345918391,
+        "padPx": 8
+      }
+    },
+    {
+      "kind": "THIGH",
+      "offsetMm": 80,
+      "moved": 754,
+      "left": {
+        "triangles": 677,
+        "exempt": false,
+        "densityMedian": 1.038547751009163,
+        "stretchP50": 1.1093657572463766,
+        "stretchP95": 1.8395155769206724,
+        "stretchMax": 2.9633853356249946,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "right": {
+        "triangles": 676,
+        "exempt": false,
+        "densityMedian": 1.0382038209755098,
+        "stretchP50": 1.110823720552458,
+        "stretchP95": 1.8532160681423755,
+        "stretchMax": 3.2047773301778517,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "torso": {
+        "triangles": 2209,
+        "exempt": false,
+        "densityMedian": 1.0028342245051116,
+        "stretchP50": 1.0810089912580099,
+        "stretchP95": 1.254360692084433,
+        "stretchMax": 1.3546749625533265,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "overlapPixels": 602,
+      "crossChartOverlapPixels": 0,
+      "densitySpread": 0.09383660042542326,
+      "metrics": {
+        "regions": {
+          "TORSO": {
+            "triangles": 2209,
+            "exempt": false,
+            "densityMedian": 1.0028342245051116,
+            "stretchP50": 1.0810089912580099,
+            "stretchP95": 1.254360692084433,
+            "stretchMax": 1.3546749625533265,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "NECK_HEAD": {
+            "triangles": 2628,
+            "exempt": true,
+            "densityMedian": 0.8065393775839084,
+            "stretchP50": 1.282617288088945,
+            "stretchP95": 2.049935560158224,
+            "stretchMax": 30.42771387405658,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_L": {
+            "triangles": 778,
+            "exempt": false,
+            "densityMedian": 1.091688404240239,
+            "stretchP50": 1.1771617120963056,
+            "stretchP95": 3.3401421738385273,
+            "stretchMax": 1218.3383302142279,
+            "foldovers": 14,
+            "overlapPixels": 281
+          },
+          "FOREARM_L": {
+            "triangles": 398,
+            "exempt": false,
+            "densityMedian": 1.0256553699621926,
+            "stretchP50": 1.0815125277549809,
+            "stretchP95": 1.2011459800252355,
+            "stretchMax": 1.2307962533786583,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_L": {
+            "triangles": 210,
+            "exempt": true,
+            "densityMedian": 0.9752292822121478,
+            "stretchP50": 1.098331102010365,
+            "stretchP95": 1.4807166769990845,
+            "stretchMax": 7.4744295555665285,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_L": {
+            "triangles": 677,
+            "exempt": false,
+            "densityMedian": 1.038547751009163,
+            "stretchP50": 1.1093657572463766,
+            "stretchP95": 1.8395155769206724,
+            "stretchMax": 2.9633853356249946,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_L": {
+            "triangles": 566,
+            "exempt": false,
+            "densityMedian": 0.9954443911149071,
+            "stretchP50": 1.1352844663206465,
+            "stretchP95": 1.2782183908556946,
+            "stretchMax": 4.703021918046845,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_L": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9635897263507532,
+            "stretchP50": 1.1102380677396813,
+            "stretchP95": 1.8939491321461146,
+            "stretchMax": 32.596941132360904,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_R": {
+            "triangles": 773,
+            "exempt": false,
+            "densityMedian": 1.0845074067007112,
+            "stretchP50": 1.167641928868237,
+            "stretchP95": 3.235031989157991,
+            "stretchMax": 775.3014877288199,
+            "foldovers": 17,
+            "overlapPixels": 321
+          },
+          "FOREARM_R": {
+            "triangles": 399,
+            "exempt": false,
+            "densityMedian": 1.025538332898112,
+            "stretchP50": 1.0803712069694027,
+            "stretchP95": 1.1996261322636088,
+            "stretchMax": 1.2337345970817755,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_R": {
+            "triangles": 209,
+            "exempt": true,
+            "densityMedian": 0.9731188074455699,
+            "stretchP50": 1.0903153533808856,
+            "stretchP95": 1.4865280955862454,
+            "stretchMax": 7.230665082796401,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_R": {
+            "triangles": 676,
+            "exempt": false,
+            "densityMedian": 1.0382038209755098,
+            "stretchP50": 1.110823720552458,
+            "stretchP95": 1.8532160681423755,
+            "stretchMax": 3.2047773301778517,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_R": {
+            "triangles": 567,
+            "exempt": false,
+            "densityMedian": 0.9960237094365545,
+            "stretchP50": 1.135705275264299,
+            "stretchP95": 1.2783895087559898,
+            "stretchMax": 4.703017846532442,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_R": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9647547447975434,
+            "stretchP50": 1.1088263845548358,
+            "stretchP95": 1.905985396826786,
+            "stretchMax": 34.54978903875717,
+            "foldovers": 0,
+            "overlapPixels": 0
+          }
+        },
+        "densitySpreadAcrossRegions": 0.09383660042542326,
+        "overlapPixels": 602,
+        "crossChartOverlapPixels": 0,
+        "coveredPixels": 2452432,
+        "seamCrossingTriangles": 369,
+        "poleLikeTriangles": 13,
+        "sourceVertices": 31932,
+        "outputVertices": 31932,
+        "vertexDelta": 0,
+        "pxPerMm": 0.9052626365337892,
+        "mmPerPx": 1.1046517989839457,
+        "padPx": 8
+      }
+    },
+    {
+      "kind": "THIGH",
+      "offsetMm": 120,
+      "moved": 910,
+      "left": {
+        "triangles": 599,
+        "exempt": false,
+        "densityMedian": 1.0198499083048431,
+        "stretchP50": 1.0778216041230413,
+        "stretchP95": 1.3589422511089864,
+        "stretchMax": 2.749574050845453,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "right": {
+        "triangles": 598,
+        "exempt": false,
+        "densityMedian": 1.0206020090619445,
+        "stretchP50": 1.078492707195893,
+        "stretchP95": 1.354249705482965,
+        "stretchMax": 2.7699636264360934,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "torso": {
+        "triangles": 2365,
+        "exempt": false,
+        "densityMedian": 0.9942729423545711,
+        "stretchP50": 1.0848610498707005,
+        "stretchP95": 1.2800154151982501,
+        "stretchMax": 2.2271288972151555,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "overlapPixels": 599,
+      "crossChartOverlapPixels": 0,
+      "densitySpread": 0.09544902030439836,
+      "metrics": {
+        "regions": {
+          "TORSO": {
+            "triangles": 2365,
+            "exempt": false,
+            "densityMedian": 0.9942729423545711,
+            "stretchP50": 1.0848610498707005,
+            "stretchP95": 1.2800154151982501,
+            "stretchMax": 2.2271288972151555,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "NECK_HEAD": {
+            "triangles": 2628,
+            "exempt": true,
+            "densityMedian": 0.806539377583899,
+            "stretchP50": 1.2826172880889375,
+            "stretchP95": 2.0499355601582243,
+            "stretchMax": 30.42771387405699,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_L": {
+            "triangles": 778,
+            "exempt": false,
+            "densityMedian": 1.0916884042402344,
+            "stretchP50": 1.1771617120963092,
+            "stretchP95": 3.340142173838547,
+            "stretchMax": 1218.3383302050818,
+            "foldovers": 14,
+            "overlapPixels": 279
+          },
+          "FOREARM_L": {
+            "triangles": 398,
+            "exempt": false,
+            "densityMedian": 1.0256553699621844,
+            "stretchP50": 1.0815125277549402,
+            "stretchP95": 1.2011459800252442,
+            "stretchMax": 1.2307962533786814,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_L": {
+            "triangles": 210,
+            "exempt": true,
+            "densityMedian": 0.975229282212145,
+            "stretchP50": 1.0983311020103763,
+            "stretchP95": 1.4807166769990907,
+            "stretchMax": 7.474429555566532,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_L": {
+            "triangles": 599,
+            "exempt": false,
+            "densityMedian": 1.0198499083048431,
+            "stretchP50": 1.0778216041230413,
+            "stretchP95": 1.3589422511089864,
+            "stretchMax": 2.749574050845453,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_L": {
+            "triangles": 566,
+            "exempt": false,
+            "densityMedian": 0.9954443911149072,
+            "stretchP50": 1.1352844663206485,
+            "stretchP95": 1.278218390855694,
+            "stretchMax": 4.703021918045244,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_L": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9635897263507578,
+            "stretchP50": 1.1102380677396644,
+            "stretchP95": 1.8939491321461266,
+            "stretchMax": 32.596941132357124,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_R": {
+            "triangles": 773,
+            "exempt": false,
+            "densityMedian": 1.0845074067007152,
+            "stretchP50": 1.167641928868233,
+            "stretchP95": 3.2350319891580686,
+            "stretchMax": 775.301487731189,
+            "foldovers": 17,
+            "overlapPixels": 320
+          },
+          "FOREARM_R": {
+            "triangles": 399,
+            "exempt": false,
+            "densityMedian": 1.0255383328981,
+            "stretchP50": 1.0803712069694054,
+            "stretchP95": 1.199626132263605,
+            "stretchMax": 1.23373459708169,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_R": {
+            "triangles": 209,
+            "exempt": true,
+            "densityMedian": 0.9731188074455724,
+            "stretchP50": 1.090315353380869,
+            "stretchP95": 1.4865280955862459,
+            "stretchMax": 7.230665082796403,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_R": {
+            "triangles": 598,
+            "exempt": false,
+            "densityMedian": 1.0206020090619445,
+            "stretchP50": 1.078492707195893,
+            "stretchP95": 1.354249705482965,
+            "stretchMax": 2.7699636264360934,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_R": {
+            "triangles": 567,
+            "exempt": false,
+            "densityMedian": 0.9960237094365567,
+            "stretchP50": 1.1357052752643122,
+            "stretchP95": 1.278389508755995,
+            "stretchMax": 4.703017846530964,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_R": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9647547447975473,
+            "stretchP50": 1.1088263845548523,
+            "stretchP95": 1.9059853968267988,
+            "stretchMax": 34.5497890387683,
+            "foldovers": 0,
+            "overlapPixels": 0
+          }
+        },
+        "densitySpreadAcrossRegions": 0.09544902030439836,
+        "overlapPixels": 599,
+        "crossChartOverlapPixels": 0,
+        "coveredPixels": 2461609,
+        "seamCrossingTriangles": 363,
+        "poleLikeTriangles": 13,
+        "sourceVertices": 31932,
+        "outputVertices": 31932,
+        "vertexDelta": 0,
+        "pxPerMm": 0.9079304046229482,
+        "mmPerPx": 1.1014060052491437,
+        "padPx": 8
+      }
+    },
+    {
+      "kind": "THIGH",
+      "offsetMm": 160,
+      "moved": 1085,
+      "left": {
+        "triangles": 513,
+        "exempt": false,
+        "densityMedian": 1.0164984528839194,
+        "stretchP50": 1.0576023677260105,
+        "stretchP95": 1.109004525494163,
+        "stretchMax": 1.9671100317310408,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "right": {
+        "triangles": 509,
+        "exempt": false,
+        "densityMedian": 1.017424907429888,
+        "stretchP50": 1.0572695427500622,
+        "stretchP95": 1.1079833222878894,
+        "stretchMax": 1.967113959489124,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "torso": {
+        "triangles": 2540,
+        "exempt": false,
+        "densityMedian": 0.9757854273900008,
+        "stretchP50": 1.0901683654863061,
+        "stretchP95": 1.3132105210443221,
+        "stretchMax": 11.0025640425789,
+        "foldovers": 0,
+        "overlapPixels": 4
+      },
+      "overlapPixels": 608,
+      "crossChartOverlapPixels": 0,
+      "densitySpread": 0.11391796682373687,
+      "metrics": {
+        "regions": {
+          "TORSO": {
+            "triangles": 2540,
+            "exempt": false,
+            "densityMedian": 0.9757854273900008,
+            "stretchP50": 1.0901683654863061,
+            "stretchP95": 1.3132105210443221,
+            "stretchMax": 11.0025640425789,
+            "foldovers": 0,
+            "overlapPixels": 4
+          },
+          "NECK_HEAD": {
+            "triangles": 2628,
+            "exempt": true,
+            "densityMedian": 0.8065393775838996,
+            "stretchP50": 1.282617288088946,
+            "stretchP95": 2.0499355601582225,
+            "stretchMax": 30.42771387405699,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_L": {
+            "triangles": 778,
+            "exempt": false,
+            "densityMedian": 1.0916884042402424,
+            "stretchP50": 1.1771617120963076,
+            "stretchP95": 3.3401421738385695,
+            "stretchMax": 1218.3383302204077,
+            "foldovers": 14,
+            "overlapPixels": 283
+          },
+          "FOREARM_L": {
+            "triangles": 398,
+            "exempt": false,
+            "densityMedian": 1.0256553699622033,
+            "stretchP50": 1.081512527754944,
+            "stretchP95": 1.2011459800252395,
+            "stretchMax": 1.2307962533786863,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_L": {
+            "triangles": 210,
+            "exempt": true,
+            "densityMedian": 0.9752292822121482,
+            "stretchP50": 1.0983311020103628,
+            "stretchP95": 1.4807166769990898,
+            "stretchMax": 7.47442955556653,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_L": {
+            "triangles": 513,
+            "exempt": false,
+            "densityMedian": 1.0164984528839194,
+            "stretchP50": 1.0576023677260105,
+            "stretchP95": 1.109004525494163,
+            "stretchMax": 1.9671100317310408,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_L": {
+            "triangles": 566,
+            "exempt": false,
+            "densityMedian": 0.9954443911149052,
+            "stretchP50": 1.1352844663206514,
+            "stretchP95": 1.2782183908556943,
+            "stretchMax": 4.703021918047238,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_L": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9635897263507573,
+            "stretchP50": 1.1102380677396617,
+            "stretchP95": 1.8939491321461253,
+            "stretchMax": 32.59694113235948,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_R": {
+            "triangles": 773,
+            "exempt": false,
+            "densityMedian": 1.0845074067007145,
+            "stretchP50": 1.1676419288682351,
+            "stretchP95": 3.2350319891579,
+            "stretchMax": 775.3014877281192,
+            "foldovers": 17,
+            "overlapPixels": 321
+          },
+          "FOREARM_R": {
+            "triangles": 399,
+            "exempt": false,
+            "densityMedian": 1.0255383328981065,
+            "stretchP50": 1.0803712069694043,
+            "stretchP95": 1.1996261322635997,
+            "stretchMax": 1.2337345970816829,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_R": {
+            "triangles": 209,
+            "exempt": true,
+            "densityMedian": 0.9731188074455692,
+            "stretchP50": 1.0903153533808694,
+            "stretchP95": 1.4865280955862374,
+            "stretchMax": 7.230665082796407,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_R": {
+            "triangles": 509,
+            "exempt": false,
+            "densityMedian": 1.017424907429888,
+            "stretchP50": 1.0572695427500622,
+            "stretchP95": 1.1079833222878894,
+            "stretchMax": 1.967113959489124,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_R": {
+            "triangles": 567,
+            "exempt": false,
+            "densityMedian": 0.9960237094365516,
+            "stretchP50": 1.1357052752643055,
+            "stretchP95": 1.2783895087559918,
+            "stretchMax": 4.703017846532968,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_R": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9647547447975418,
+            "stretchP50": 1.1088263845548407,
+            "stretchP95": 1.905985396826787,
+            "stretchMax": 34.54978903875876,
+            "foldovers": 0,
+            "overlapPixels": 0
+          }
+        },
+        "densitySpreadAcrossRegions": 0.11391796682373687,
+        "overlapPixels": 608,
+        "crossChartOverlapPixels": 0,
+        "coveredPixels": 2479827,
+        "seamCrossingTriangles": 359,
+        "poleLikeTriangles": 13,
+        "sourceVertices": 31932,
+        "outputVertices": 31932,
+        "vertexDelta": 0,
+        "pxPerMm": 0.9131094672998643,
+        "mmPerPx": 1.095158944038854,
+        "padPx": 8
+      }
+    },
+    {
+      "kind": "THIGH",
+      "offsetMm": 200,
+      "moved": 1259,
+      "left": {
+        "triangles": 425,
+        "exempt": false,
+        "densityMedian": 1.0155191317002277,
+        "stretchP50": 1.0405408438131014,
+        "stretchP95": 1.087682721084812,
+        "stretchMax": 1.1640950885798331,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "right": {
+        "triangles": 423,
+        "exempt": false,
+        "densityMedian": 1.0149153997961056,
+        "stretchP50": 1.0397634897569479,
+        "stretchP95": 1.087635323292871,
+        "stretchMax": 1.163718051379854,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "torso": {
+        "triangles": 2714,
+        "exempt": false,
+        "densityMedian": 0.9551605641735786,
+        "stretchP50": 1.097493764504104,
+        "stretchP95": 1.5918620052808468,
+        "stretchMax": 77.8904675316646,
+        "foldovers": 22,
+        "overlapPixels": 15661
+      },
+      "overlapPixels": 16267,
+      "crossChartOverlapPixels": 0,
+      "densitySpread": 0.13444142587257354,
+      "metrics": {
+        "regions": {
+          "TORSO": {
+            "triangles": 2714,
+            "exempt": false,
+            "densityMedian": 0.9551605641735786,
+            "stretchP50": 1.097493764504104,
+            "stretchP95": 1.5918620052808468,
+            "stretchMax": 77.8904675316646,
+            "foldovers": 22,
+            "overlapPixels": 15661
+          },
+          "NECK_HEAD": {
+            "triangles": 2628,
+            "exempt": true,
+            "densityMedian": 0.8065393775838975,
+            "stretchP50": 1.2826172880889355,
+            "stretchP95": 2.0499355601582225,
+            "stretchMax": 30.4277138740574,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_L": {
+            "triangles": 778,
+            "exempt": false,
+            "densityMedian": 1.091688404240235,
+            "stretchP50": 1.1771617120963085,
+            "stretchP95": 3.34014217383851,
+            "stretchMax": 1218.3383302141456,
+            "foldovers": 14,
+            "overlapPixels": 282
+          },
+          "FOREARM_L": {
+            "triangles": 398,
+            "exempt": false,
+            "densityMedian": 1.0256553699621864,
+            "stretchP50": 1.0815125277549877,
+            "stretchP95": 1.201145980025238,
+            "stretchMax": 1.2307962533786885,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_L": {
+            "triangles": 210,
+            "exempt": true,
+            "densityMedian": 0.97522928221216,
+            "stretchP50": 1.098331102010375,
+            "stretchP95": 1.4807166769990898,
+            "stretchMax": 7.4744295555665285,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_L": {
+            "triangles": 425,
+            "exempt": false,
+            "densityMedian": 1.0155191317002277,
+            "stretchP50": 1.0405408438131014,
+            "stretchP95": 1.087682721084812,
+            "stretchMax": 1.1640950885798331,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_L": {
+            "triangles": 566,
+            "exempt": false,
+            "densityMedian": 0.9954443911149009,
+            "stretchP50": 1.1352844663206494,
+            "stretchP95": 1.2782183908556948,
+            "stretchMax": 4.703021918046659,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_L": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9635897263507505,
+            "stretchP50": 1.1102380677396446,
+            "stretchP95": 1.8939491321461022,
+            "stretchMax": 32.59694113236137,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_R": {
+            "triangles": 773,
+            "exempt": false,
+            "densityMedian": 1.0845074067007094,
+            "stretchP50": 1.1676419288682334,
+            "stretchP95": 3.235031989157985,
+            "stretchMax": 775.3014877321233,
+            "foldovers": 17,
+            "overlapPixels": 324
+          },
+          "FOREARM_R": {
+            "triangles": 399,
+            "exempt": false,
+            "densityMedian": 1.0255383328981065,
+            "stretchP50": 1.080371206969403,
+            "stretchP95": 1.1996261322635973,
+            "stretchMax": 1.2337345970817153,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_R": {
+            "triangles": 209,
+            "exempt": true,
+            "densityMedian": 0.9731188074455781,
+            "stretchP50": 1.0903153533808803,
+            "stretchP95": 1.486528095586241,
+            "stretchMax": 7.230665082796404,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_R": {
+            "triangles": 423,
+            "exempt": false,
+            "densityMedian": 1.0149153997961056,
+            "stretchP50": 1.0397634897569479,
+            "stretchP95": 1.087635323292871,
+            "stretchMax": 1.163718051379854,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_R": {
+            "triangles": 567,
+            "exempt": false,
+            "densityMedian": 0.996023709436561,
+            "stretchP50": 1.135705275264302,
+            "stretchP95": 1.2783895087559998,
+            "stretchMax": 4.703017846532374,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_R": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9647547447975299,
+            "stretchP50": 1.1088263845548303,
+            "stretchP95": 1.905985396826787,
+            "stretchMax": 34.54978903875876,
+            "foldovers": 0,
+            "overlapPixels": 0
+          }
+        },
+        "densitySpreadAcrossRegions": 0.13444142587257354,
+        "overlapPixels": 16267,
+        "crossChartOverlapPixels": 0,
+        "coveredPixels": 2468590,
+        "seamCrossingTriangles": 351,
+        "poleLikeTriangles": 19,
+        "sourceVertices": 31932,
+        "outputVertices": 31932,
+        "vertexDelta": 0,
+        "pxPerMm": 0.9150154382198434,
+        "mmPerPx": 1.0928777354243262,
+        "padPx": 8
+      }
+    },
+    {
+      "kind": "UPPERARM",
+      "offsetMm": -60,
+      "moved": 128,
+      "left": {
+        "triangles": 713,
+        "exempt": false,
+        "densityMedian": 1.0877215791124453,
+        "stretchP50": 1.143481515335262,
+        "stretchP95": 3.695327173676749,
+        "stretchMax": 1231.394686273822,
+        "foldovers": 14,
+        "overlapPixels": 227
+      },
+      "right": {
+        "triangles": 710,
+        "exempt": false,
+        "densityMedian": 1.078827204182547,
+        "stretchP50": 1.1354368568772075,
+        "stretchP95": 3.8554178381280186,
+        "stretchMax": 782.638592394857,
+        "foldovers": 17,
+        "overlapPixels": 264
+      },
+      "torso": {
+        "triangles": 1583,
+        "exempt": false,
+        "densityMedian": 0.9877711014951144,
+        "stretchP50": 1.0478935741636208,
+        "stretchP95": 1.1837611737931824,
+        "stretchMax": 3.108238794401168,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "overlapPixels": 491,
+      "crossChartOverlapPixels": 0,
+      "densitySpread": 0.09745035276421918,
+      "metrics": {
+        "regions": {
+          "TORSO": {
+            "triangles": 1583,
+            "exempt": false,
+            "densityMedian": 0.9877711014951144,
+            "stretchP50": 1.0478935741636208,
+            "stretchP95": 1.1837611737931824,
+            "stretchMax": 3.108238794401168,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "NECK_HEAD": {
+            "triangles": 2628,
+            "exempt": true,
+            "densityMedian": 0.806539377583899,
+            "stretchP50": 1.2826172880889433,
+            "stretchP95": 2.049935560158228,
+            "stretchMax": 30.42771387405781,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_L": {
+            "triangles": 713,
+            "exempt": false,
+            "densityMedian": 1.0877215791124453,
+            "stretchP50": 1.143481515335262,
+            "stretchP95": 3.695327173676749,
+            "stretchMax": 1231.394686273822,
+            "foldovers": 14,
+            "overlapPixels": 227
+          },
+          "FOREARM_L": {
+            "triangles": 398,
+            "exempt": false,
+            "densityMedian": 1.0256553699621873,
+            "stretchP50": 1.0815125277549773,
+            "stretchP95": 1.2011459800252402,
+            "stretchMax": 1.2307962533786894,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_L": {
+            "triangles": 210,
+            "exempt": true,
+            "densityMedian": 0.975229282212152,
+            "stretchP50": 1.098331102010367,
+            "stretchP95": 1.48071667699909,
+            "stretchMax": 7.47442955556653,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_L": {
+            "triangles": 1054,
+            "exempt": false,
+            "densityMedian": 1.0559331204328433,
+            "stretchP50": 1.1940435549673936,
+            "stretchP95": 1.8382646970390841,
+            "stretchMax": 2.835909250795623,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_L": {
+            "triangles": 566,
+            "exempt": false,
+            "densityMedian": 0.9954443911149106,
+            "stretchP50": 1.1352844663206556,
+            "stretchP95": 1.2782183908556897,
+            "stretchMax": 4.703021918044635,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_L": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9635897263507518,
+            "stretchP50": 1.1102380677397372,
+            "stretchP95": 1.893949132146117,
+            "stretchMax": 32.596941132357124,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_R": {
+            "triangles": 710,
+            "exempt": false,
+            "densityMedian": 1.078827204182547,
+            "stretchP50": 1.1354368568772075,
+            "stretchP95": 3.8554178381280186,
+            "stretchMax": 782.638592394857,
+            "foldovers": 17,
+            "overlapPixels": 264
+          },
+          "FOREARM_R": {
+            "triangles": 399,
+            "exempt": false,
+            "densityMedian": 1.0255383328980996,
+            "stretchP50": 1.0803712069694107,
+            "stretchP95": 1.1996261322636124,
+            "stretchMax": 1.2337345970816893,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_R": {
+            "triangles": 209,
+            "exempt": true,
+            "densityMedian": 0.9731188074455726,
+            "stretchP50": 1.0903153533808638,
+            "stretchP95": 1.486528095586242,
+            "stretchMax": 7.230665082796399,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_R": {
+            "triangles": 1053,
+            "exempt": false,
+            "densityMedian": 1.056386420446931,
+            "stretchP50": 1.196980560305631,
+            "stretchP95": 1.8383303131432722,
+            "stretchMax": 3.09057191017,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_R": {
+            "triangles": 567,
+            "exempt": false,
+            "densityMedian": 0.9960237094365579,
+            "stretchP50": 1.1357052752643007,
+            "stretchP95": 1.278389508755993,
+            "stretchMax": 4.703017846530331,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_R": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.964754744797537,
+            "stretchP50": 1.1088263845548598,
+            "stretchP95": 1.9059853968267821,
+            "stretchMax": 34.549789038748685,
+            "foldovers": 0,
+            "overlapPixels": 0
+          }
+        },
+        "densitySpreadAcrossRegions": 0.09745035276421918,
+        "overlapPixels": 491,
+        "crossChartOverlapPixels": 0,
+        "coveredPixels": 2075534,
+        "seamCrossingTriangles": 391,
+        "poleLikeTriangles": 13,
+        "sourceVertices": 31932,
+        "outputVertices": 31932,
+        "vertexDelta": 0,
+        "pxPerMm": 0.8324855107463736,
+        "mmPerPx": 1.2012221078820213,
+        "padPx": 8
+      }
+    },
+    {
+      "kind": "UPPERARM",
+      "offsetMm": -30,
+      "moved": 265,
+      "left": {
+        "triangles": 644,
+        "exempt": false,
+        "densityMedian": 1.0705585596903295,
+        "stretchP50": 1.1101037681721957,
+        "stretchP95": 5.049893152977023,
+        "stretchMax": 1244.7901881410771,
+        "foldovers": 14,
+        "overlapPixels": 226
+      },
+      "right": {
+        "triangles": 642,
+        "exempt": false,
+        "densityMedian": 1.0666620917583123,
+        "stretchP50": 1.104508453208743,
+        "stretchP95": 4.154701345746753,
+        "stretchMax": 790.0772571172021,
+        "foldovers": 17,
+        "overlapPixels": 257
+      },
+      "torso": {
+        "triangles": 1720,
+        "exempt": false,
+        "densityMedian": 0.9815622616391697,
+        "stretchP50": 1.0511394524014477,
+        "stretchP95": 1.528379454093011,
+        "stretchMax": 5.263815044661002,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "overlapPixels": 483,
+      "crossChartOverlapPixels": 0,
+      "densitySpread": 0.08677017705707604,
+      "metrics": {
+        "regions": {
+          "TORSO": {
+            "triangles": 1720,
+            "exempt": false,
+            "densityMedian": 0.9815622616391697,
+            "stretchP50": 1.0511394524014477,
+            "stretchP95": 1.528379454093011,
+            "stretchMax": 5.263815044661002,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "NECK_HEAD": {
+            "triangles": 2628,
+            "exempt": true,
+            "densityMedian": 0.806539377583899,
+            "stretchP50": 1.2826172880889433,
+            "stretchP95": 2.049935560158228,
+            "stretchMax": 30.42771387405781,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_L": {
+            "triangles": 644,
+            "exempt": false,
+            "densityMedian": 1.0705585596903295,
+            "stretchP50": 1.1101037681721957,
+            "stretchP95": 5.049893152977023,
+            "stretchMax": 1244.7901881410771,
+            "foldovers": 14,
+            "overlapPixels": 226
+          },
+          "FOREARM_L": {
+            "triangles": 398,
+            "exempt": false,
+            "densityMedian": 1.0256553699621873,
+            "stretchP50": 1.0815125277549773,
+            "stretchP95": 1.2011459800252402,
+            "stretchMax": 1.2307962533786894,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_L": {
+            "triangles": 210,
+            "exempt": true,
+            "densityMedian": 0.975229282212152,
+            "stretchP50": 1.098331102010367,
+            "stretchP95": 1.48071667699909,
+            "stretchMax": 7.47442955556653,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_L": {
+            "triangles": 1054,
+            "exempt": false,
+            "densityMedian": 1.0559331204328433,
+            "stretchP50": 1.1940435549673936,
+            "stretchP95": 1.8382646970390841,
+            "stretchMax": 2.835909250795623,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_L": {
+            "triangles": 566,
+            "exempt": false,
+            "densityMedian": 0.9954443911149106,
+            "stretchP50": 1.1352844663206556,
+            "stretchP95": 1.2782183908556897,
+            "stretchMax": 4.703021918044635,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_L": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9635897263507518,
+            "stretchP50": 1.1102380677397372,
+            "stretchP95": 1.893949132146117,
+            "stretchMax": 32.596941132357124,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_R": {
+            "triangles": 642,
+            "exempt": false,
+            "densityMedian": 1.0666620917583123,
+            "stretchP50": 1.104508453208743,
+            "stretchP95": 4.154701345746753,
+            "stretchMax": 790.0772571172021,
+            "foldovers": 17,
+            "overlapPixels": 257
+          },
+          "FOREARM_R": {
+            "triangles": 399,
+            "exempt": false,
+            "densityMedian": 1.0255383328980996,
+            "stretchP50": 1.0803712069694107,
+            "stretchP95": 1.1996261322636124,
+            "stretchMax": 1.2337345970816893,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_R": {
+            "triangles": 209,
+            "exempt": true,
+            "densityMedian": 0.9731188074455726,
+            "stretchP50": 1.0903153533808638,
+            "stretchP95": 1.486528095586242,
+            "stretchMax": 7.230665082796399,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_R": {
+            "triangles": 1053,
+            "exempt": false,
+            "densityMedian": 1.056386420446931,
+            "stretchP50": 1.196980560305631,
+            "stretchP95": 1.8383303131432722,
+            "stretchMax": 3.09057191017,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_R": {
+            "triangles": 567,
+            "exempt": false,
+            "densityMedian": 0.9960237094365579,
+            "stretchP50": 1.1357052752643007,
+            "stretchP95": 1.278389508755993,
+            "stretchMax": 4.703017846530331,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_R": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.964754744797537,
+            "stretchP50": 1.1088263845548598,
+            "stretchP95": 1.9059853968267821,
+            "stretchMax": 34.549789038748685,
+            "foldovers": 0,
+            "overlapPixels": 0
+          }
+        },
+        "densitySpreadAcrossRegions": 0.08677017705707604,
+        "overlapPixels": 483,
+        "crossChartOverlapPixels": 0,
+        "coveredPixels": 2069458,
+        "seamCrossingTriangles": 385,
+        "poleLikeTriangles": 13,
+        "sourceVertices": 31932,
+        "outputVertices": 31932,
+        "vertexDelta": 0,
+        "pxPerMm": 0.8324855107463736,
+        "mmPerPx": 1.2012221078820213,
+        "padPx": 8
+      }
+    },
+    {
+      "kind": "UPPERARM",
+      "offsetMm": 0,
+      "moved": 401,
+      "left": {
+        "triangles": 574,
+        "exempt": false,
+        "densityMedian": 1.0492071193286059,
+        "stretchP50": 1.0828993554005661,
+        "stretchP95": 1.6951965370620075,
+        "stretchMax": 1260.6276426921102,
+        "foldovers": 14,
+        "overlapPixels": 213
+      },
+      "right": {
+        "triangles": 576,
+        "exempt": false,
+        "densityMedian": 1.0504966835572902,
+        "stretchP50": 1.077687831010338,
+        "stretchP95": 1.8187423069553057,
+        "stretchMax": 797.9322253406453,
+        "foldovers": 17,
+        "overlapPixels": 249
+      },
+      "torso": {
+        "triangles": 1856,
+        "exempt": false,
+        "densityMedian": 0.9834466693650583,
+        "stretchP50": 1.0584711867670418,
+        "stretchP95": 2.191432215834045,
+        "stretchMax": 7.4220937654598576,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "overlapPixels": 462,
+      "crossChartOverlapPixels": 0,
+      "densitySpread": 0.0711152627071624,
+      "metrics": {
+        "regions": {
+          "TORSO": {
+            "triangles": 1856,
+            "exempt": false,
+            "densityMedian": 0.9834466693650583,
+            "stretchP50": 1.0584711867670418,
+            "stretchP95": 2.191432215834045,
+            "stretchMax": 7.4220937654598576,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "NECK_HEAD": {
+            "triangles": 2628,
+            "exempt": true,
+            "densityMedian": 0.806539377583899,
+            "stretchP50": 1.2826172880889433,
+            "stretchP95": 2.049935560158228,
+            "stretchMax": 30.42771387405781,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_L": {
+            "triangles": 574,
+            "exempt": false,
+            "densityMedian": 1.0492071193286059,
+            "stretchP50": 1.0828993554005661,
+            "stretchP95": 1.6951965370620075,
+            "stretchMax": 1260.6276426921102,
+            "foldovers": 14,
+            "overlapPixels": 213
+          },
+          "FOREARM_L": {
+            "triangles": 398,
+            "exempt": false,
+            "densityMedian": 1.0256553699621873,
+            "stretchP50": 1.0815125277549773,
+            "stretchP95": 1.2011459800252402,
+            "stretchMax": 1.2307962533786894,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_L": {
+            "triangles": 210,
+            "exempt": true,
+            "densityMedian": 0.975229282212152,
+            "stretchP50": 1.098331102010367,
+            "stretchP95": 1.48071667699909,
+            "stretchMax": 7.47442955556653,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_L": {
+            "triangles": 1054,
+            "exempt": false,
+            "densityMedian": 1.0559331204328433,
+            "stretchP50": 1.1940435549673936,
+            "stretchP95": 1.8382646970390841,
+            "stretchMax": 2.835909250795623,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_L": {
+            "triangles": 566,
+            "exempt": false,
+            "densityMedian": 0.9954443911149106,
+            "stretchP50": 1.1352844663206556,
+            "stretchP95": 1.2782183908556897,
+            "stretchMax": 4.703021918044635,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_L": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9635897263507518,
+            "stretchP50": 1.1102380677397372,
+            "stretchP95": 1.893949132146117,
+            "stretchMax": 32.596941132357124,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_R": {
+            "triangles": 576,
+            "exempt": false,
+            "densityMedian": 1.0504966835572902,
+            "stretchP50": 1.077687831010338,
+            "stretchP95": 1.8187423069553057,
+            "stretchMax": 797.9322253406453,
+            "foldovers": 17,
+            "overlapPixels": 249
+          },
+          "FOREARM_R": {
+            "triangles": 399,
+            "exempt": false,
+            "densityMedian": 1.0255383328980996,
+            "stretchP50": 1.0803712069694107,
+            "stretchP95": 1.1996261322636124,
+            "stretchMax": 1.2337345970816893,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_R": {
+            "triangles": 209,
+            "exempt": true,
+            "densityMedian": 0.9731188074455726,
+            "stretchP50": 1.0903153533808638,
+            "stretchP95": 1.486528095586242,
+            "stretchMax": 7.230665082796399,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_R": {
+            "triangles": 1053,
+            "exempt": false,
+            "densityMedian": 1.056386420446931,
+            "stretchP50": 1.196980560305631,
+            "stretchP95": 1.8383303131432722,
+            "stretchMax": 3.09057191017,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_R": {
+            "triangles": 567,
+            "exempt": false,
+            "densityMedian": 0.9960237094365579,
+            "stretchP50": 1.1357052752643007,
+            "stretchP95": 1.278389508755993,
+            "stretchMax": 4.703017846530331,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_R": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.964754744797537,
+            "stretchP50": 1.1088263845548598,
+            "stretchP95": 1.9059853968267821,
+            "stretchMax": 34.549789038748685,
+            "foldovers": 0,
+            "overlapPixels": 0
+          }
+        },
+        "densitySpreadAcrossRegions": 0.0711152627071624,
+        "overlapPixels": 462,
+        "crossChartOverlapPixels": 0,
+        "coveredPixels": 2063208,
+        "seamCrossingTriangles": 379,
+        "poleLikeTriangles": 13,
+        "sourceVertices": 31932,
+        "outputVertices": 31932,
+        "vertexDelta": 0,
+        "pxPerMm": 0.8324855107463736,
+        "mmPerPx": 1.2012221078820213,
+        "padPx": 8
+      }
+    },
+    {
+      "kind": "UPPERARM",
+      "offsetMm": 30,
+      "moved": 561,
+      "left": {
+        "triangles": 495,
+        "exempt": false,
+        "densityMedian": 1.0166728708485628,
+        "stretchP50": 1.0532782345746403,
+        "stretchP95": 1.1348412820477218,
+        "stretchMax": 1.2053154074384727,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "right": {
+        "triangles": 495,
+        "exempt": false,
+        "densityMedian": 1.0145220412199123,
+        "stretchP50": 1.0465556264886875,
+        "stretchP95": 1.124876047664477,
+        "stretchMax": 1.1849650104412255,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "torso": {
+        "triangles": 2016,
+        "exempt": false,
+        "densityMedian": 0.9916985846848347,
+        "stretchP50": 1.0699979219836895,
+        "stretchP95": 3.0919491252583833,
+        "stretchMax": 7.618862674767974,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "overlapPixels": 0,
+      "crossChartOverlapPixels": 0,
+      "densitySpread": 0.06362699115606311,
+      "metrics": {
+        "regions": {
+          "TORSO": {
+            "triangles": 2016,
+            "exempt": false,
+            "densityMedian": 0.9916985846848347,
+            "stretchP50": 1.0699979219836895,
+            "stretchP95": 3.0919491252583833,
+            "stretchMax": 7.618862674767974,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "NECK_HEAD": {
+            "triangles": 2628,
+            "exempt": true,
+            "densityMedian": 0.8065393775838983,
+            "stretchP50": 1.2826172880889395,
+            "stretchP95": 2.0499355601582114,
+            "stretchMax": 30.427713874058636,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_L": {
+            "triangles": 495,
+            "exempt": false,
+            "densityMedian": 1.0166728708485628,
+            "stretchP50": 1.0532782345746403,
+            "stretchP95": 1.1348412820477218,
+            "stretchMax": 1.2053154074384727,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOREARM_L": {
+            "triangles": 398,
+            "exempt": false,
+            "densityMedian": 1.0256553699621769,
+            "stretchP50": 1.0815125277549453,
+            "stretchP95": 1.201145980025243,
+            "stretchMax": 1.2307962533787093,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_L": {
+            "triangles": 210,
+            "exempt": true,
+            "densityMedian": 0.9752292822121474,
+            "stretchP50": 1.098331102010369,
+            "stretchP95": 1.4807166769990883,
+            "stretchMax": 7.474429555566532,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_L": {
+            "triangles": 1054,
+            "exempt": false,
+            "densityMedian": 1.05593312043282,
+            "stretchP50": 1.1940435549673956,
+            "stretchP95": 1.8382646970390624,
+            "stretchMax": 2.835909250795634,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_L": {
+            "triangles": 566,
+            "exempt": false,
+            "densityMedian": 0.995444391114915,
+            "stretchP50": 1.135284466320646,
+            "stretchP95": 1.2782183908556997,
+            "stretchMax": 4.703021918046084,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_L": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9635897263507598,
+            "stretchP50": 1.110238067739734,
+            "stretchP95": 1.8939491321461082,
+            "stretchMax": 32.5969411323576,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_R": {
+            "triangles": 495,
+            "exempt": false,
+            "densityMedian": 1.0145220412199123,
+            "stretchP50": 1.0465556264886875,
+            "stretchP95": 1.124876047664477,
+            "stretchMax": 1.1849650104412255,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOREARM_R": {
+            "triangles": 399,
+            "exempt": false,
+            "densityMedian": 1.025538332898109,
+            "stretchP50": 1.0803712069694043,
+            "stretchP95": 1.1996261322635933,
+            "stretchMax": 1.2337345970817566,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_R": {
+            "triangles": 209,
+            "exempt": true,
+            "densityMedian": 0.9731188074455683,
+            "stretchP50": 1.0903153533808811,
+            "stretchP95": 1.4865280955862368,
+            "stretchMax": 7.230665082796408,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_R": {
+            "triangles": 1053,
+            "exempt": false,
+            "densityMedian": 1.0563864204469255,
+            "stretchP50": 1.1969805603056258,
+            "stretchP95": 1.8383303131429325,
+            "stretchMax": 3.0905719101703553,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_R": {
+            "triangles": 567,
+            "exempt": false,
+            "densityMedian": 0.9960237094365569,
+            "stretchP50": 1.1357052752643033,
+            "stretchP95": 1.278389508755993,
+            "stretchMax": 4.703017846527458,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_R": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9647547447975405,
+            "stretchP50": 1.1088263845548487,
+            "stretchP95": 1.9059853968267781,
+            "stretchMax": 34.549789038751335,
+            "foldovers": 0,
+            "overlapPixels": 0
+          }
+        },
+        "densitySpreadAcrossRegions": 0.06362699115606311,
+        "overlapPixels": 0,
+        "crossChartOverlapPixels": 0,
+        "coveredPixels": 2037737,
+        "seamCrossingTriangles": 374,
+        "poleLikeTriangles": 13,
+        "sourceVertices": 31932,
+        "outputVertices": 31932,
+        "vertexDelta": 0,
+        "pxPerMm": 0.8278839373995468,
+        "mmPerPx": 1.2078987824562513,
+        "padPx": 8
+      }
+    },
+    {
+      "kind": "UPPERARM",
+      "offsetMm": 60,
+      "moved": 673,
+      "left": {
+        "triangles": 439,
+        "exempt": false,
+        "densityMedian": 1.0155364840968693,
+        "stretchP50": 1.0457633221432403,
+        "stretchP95": 1.1352833616869393,
+        "stretchMax": 1.1816435436564194,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "right": {
+        "triangles": 439,
+        "exempt": false,
+        "densityMedian": 1.0125551368869288,
+        "stretchP50": 1.0416193443597974,
+        "stretchP95": 1.1182159930162967,
+        "stretchMax": 1.1650169294816237,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "torso": {
+        "triangles": 2128,
+        "exempt": false,
+        "densityMedian": 1.0069849805993307,
+        "stretchP50": 1.0856200081639054,
+        "stretchP95": 4.189135103222832,
+        "stretchMax": 39.222446665735696,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "overlapPixels": 0,
+      "crossChartOverlapPixels": 0,
+      "densitySpread": 0.06000968974170043,
+      "metrics": {
+        "regions": {
+          "TORSO": {
+            "triangles": 2128,
+            "exempt": false,
+            "densityMedian": 1.0069849805993307,
+            "stretchP50": 1.0856200081639054,
+            "stretchP95": 4.189135103222832,
+            "stretchMax": 39.222446665735696,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "NECK_HEAD": {
+            "triangles": 2628,
+            "exempt": true,
+            "densityMedian": 0.8065393775838996,
+            "stretchP50": 1.282617288088934,
+            "stretchP95": 2.0499355601582328,
+            "stretchMax": 30.42771387405987,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_L": {
+            "triangles": 439,
+            "exempt": false,
+            "densityMedian": 1.0155364840968693,
+            "stretchP50": 1.0457633221432403,
+            "stretchP95": 1.1352833616869393,
+            "stretchMax": 1.1816435436564194,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOREARM_L": {
+            "triangles": 398,
+            "exempt": false,
+            "densityMedian": 1.0256553699621853,
+            "stretchP50": 1.081512527754984,
+            "stretchP95": 1.2011459800252442,
+            "stretchMax": 1.2307962533787145,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_L": {
+            "triangles": 210,
+            "exempt": true,
+            "densityMedian": 0.9752292822121457,
+            "stretchP50": 1.0983311020103685,
+            "stretchP95": 1.4807166769990887,
+            "stretchMax": 7.474429555566532,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_L": {
+            "triangles": 1054,
+            "exempt": false,
+            "densityMedian": 1.0559331204328053,
+            "stretchP50": 1.1940435549673911,
+            "stretchP95": 1.8382646970390608,
+            "stretchMax": 2.835909250795854,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_L": {
+            "triangles": 566,
+            "exempt": false,
+            "densityMedian": 0.9954443911148976,
+            "stretchP50": 1.1352844663206363,
+            "stretchP95": 1.2782183908556872,
+            "stretchMax": 4.703021918047096,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_L": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9635897263507552,
+            "stretchP50": 1.1102380677397254,
+            "stretchP95": 1.89394913214609,
+            "stretchMax": 32.59694113236232,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_R": {
+            "triangles": 439,
+            "exempt": false,
+            "densityMedian": 1.0125551368869288,
+            "stretchP50": 1.0416193443597974,
+            "stretchP95": 1.1182159930162967,
+            "stretchMax": 1.1650169294816237,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOREARM_R": {
+            "triangles": 399,
+            "exempt": false,
+            "densityMedian": 1.0255383328981078,
+            "stretchP50": 1.0803712069694005,
+            "stretchP95": 1.1996261322636048,
+            "stretchMax": 1.2337345970817266,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_R": {
+            "triangles": 209,
+            "exempt": true,
+            "densityMedian": 0.9731188074455722,
+            "stretchP50": 1.0903153533808865,
+            "stretchP95": 1.4865280955862366,
+            "stretchMax": 7.230665082796407,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_R": {
+            "triangles": 1053,
+            "exempt": false,
+            "densityMedian": 1.056386420446928,
+            "stretchP50": 1.1969805603056307,
+            "stretchP95": 1.8383303131429791,
+            "stretchMax": 3.090571910170518,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_R": {
+            "triangles": 567,
+            "exempt": false,
+            "densityMedian": 0.9960237094365616,
+            "stretchP50": 1.1357052752643018,
+            "stretchP95": 1.2783895087559938,
+            "stretchMax": 4.703017846533052,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_R": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9647547447975431,
+            "stretchP50": 1.1088263845547948,
+            "stretchP95": 1.9059853968267944,
+            "stretchMax": 34.549789038756636,
+            "foldovers": 0,
+            "overlapPixels": 0
+          }
+        },
+        "densitySpreadAcrossRegions": 0.06000968974170043,
+        "overlapPixels": 0,
+        "crossChartOverlapPixels": 0,
+        "coveredPixels": 2077883,
+        "seamCrossingTriangles": 369,
+        "poleLikeTriangles": 13,
+        "sourceVertices": 31932,
+        "outputVertices": 31932,
+        "vertexDelta": 0,
+        "pxPerMm": 0.8380551334109443,
+        "mmPerPx": 1.1932389172654172,
+        "padPx": 8
+      }
+    },
+    {
+      "kind": "UPPERARM",
+      "offsetMm": 90,
+      "moved": 773,
+      "left": {
+        "triangles": 388,
+        "exempt": false,
+        "densityMedian": 1.0090505461229495,
+        "stretchP50": 1.0384393757352748,
+        "stretchP95": 1.1144703270249054,
+        "stretchMax": 1.1550975080752164,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "right": {
+        "triangles": 390,
+        "exempt": false,
+        "densityMedian": 1.0069705666897837,
+        "stretchP50": 1.0376210505390606,
+        "stretchP95": 1.1066358004018446,
+        "stretchMax": 1.1440091769699618,
+        "foldovers": 0,
+        "overlapPixels": 0
+      },
+      "torso": {
+        "triangles": 2228,
+        "exempt": false,
+        "densityMedian": 1.0241431497756555,
+        "stretchP50": 1.1005768236475995,
+        "stretchP95": 5.274892612071008,
+        "stretchMax": 89.49301547993866,
+        "foldovers": 3,
+        "overlapPixels": 7
+      },
+      "overlapPixels": 7,
+      "crossChartOverlapPixels": 0,
+      "densitySpread": 0.05950538198237154,
+      "metrics": {
+        "regions": {
+          "TORSO": {
+            "triangles": 2228,
+            "exempt": false,
+            "densityMedian": 1.0241431497756555,
+            "stretchP50": 1.1005768236475995,
+            "stretchP95": 5.274892612071008,
+            "stretchMax": 89.49301547993866,
+            "foldovers": 3,
+            "overlapPixels": 7
+          },
+          "NECK_HEAD": {
+            "triangles": 2628,
+            "exempt": true,
+            "densityMedian": 0.8065393775838926,
+            "stretchP50": 1.2826172880889462,
+            "stretchP95": 2.0499355601582288,
+            "stretchMax": 30.427713874055346,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_L": {
+            "triangles": 388,
+            "exempt": false,
+            "densityMedian": 1.0090505461229495,
+            "stretchP50": 1.0384393757352748,
+            "stretchP95": 1.1144703270249054,
+            "stretchMax": 1.1550975080752164,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOREARM_L": {
+            "triangles": 398,
+            "exempt": false,
+            "densityMedian": 1.025655369962213,
+            "stretchP50": 1.081512527754984,
+            "stretchP95": 1.2011459800252497,
+            "stretchMax": 1.2307962533787102,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_L": {
+            "triangles": 210,
+            "exempt": true,
+            "densityMedian": 0.9752292822121359,
+            "stretchP50": 1.098331102010368,
+            "stretchP95": 1.4807166769990872,
+            "stretchMax": 7.47442955556653,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_L": {
+            "triangles": 1054,
+            "exempt": false,
+            "densityMedian": 1.0559331204328277,
+            "stretchP50": 1.194043554967395,
+            "stretchP95": 1.8382646970390728,
+            "stretchMax": 2.83590925079578,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_L": {
+            "triangles": 566,
+            "exempt": false,
+            "densityMedian": 0.9954443911148951,
+            "stretchP50": 1.135284466320674,
+            "stretchP95": 1.2782183908556872,
+            "stretchMax": 4.703021918047616,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_L": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9635897263507588,
+            "stretchP50": 1.1102380677394543,
+            "stretchP95": 1.8939491321461157,
+            "stretchMax": 32.596941132360904,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "UPPERARM_R": {
+            "triangles": 390,
+            "exempt": false,
+            "densityMedian": 1.0069705666897837,
+            "stretchP50": 1.0376210505390606,
+            "stretchP95": 1.1066358004018446,
+            "stretchMax": 1.1440091769699618,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOREARM_R": {
+            "triangles": 399,
+            "exempt": false,
+            "densityMedian": 1.0255383328981096,
+            "stretchP50": 1.0803712069694043,
+            "stretchP95": 1.1996261322636053,
+            "stretchMax": 1.2337345970817273,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "HAND_R": {
+            "triangles": 209,
+            "exempt": true,
+            "densityMedian": 0.9731188074455747,
+            "stretchP50": 1.090315353380885,
+            "stretchP95": 1.4865280955862454,
+            "stretchMax": 7.230665082796403,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "THIGH_R": {
+            "triangles": 1053,
+            "exempt": false,
+            "densityMedian": 1.0563864204469247,
+            "stretchP50": 1.1969805603056294,
+            "stretchP95": 1.8383303131428699,
+            "stretchMax": 3.090571910170153,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "CALF_R": {
+            "triangles": 567,
+            "exempt": false,
+            "densityMedian": 0.996023709436554,
+            "stretchP50": 1.1357052752643007,
+            "stretchP95": 1.2783895087559942,
+            "stretchMax": 4.703017846533508,
+            "foldovers": 0,
+            "overlapPixels": 0
+          },
+          "FOOT_R": {
+            "triangles": 277,
+            "exempt": true,
+            "densityMedian": 0.9647547447975473,
+            "stretchP50": 1.1088263845548314,
+            "stretchP95": 1.9059853968267995,
+            "stretchMax": 34.54978903877095,
+            "foldovers": 0,
+            "overlapPixels": 0
+          }
+        },
+        "densitySpreadAcrossRegions": 0.05950538198237154,
+        "overlapPixels": 7,
+        "crossChartOverlapPixels": 0,
+        "coveredPixels": 2116682,
+        "seamCrossingTriangles": 365,
+        "poleLikeTriangles": 13,
+        "sourceVertices": 31932,
+        "outputVertices": 31932,
+        "vertexDelta": 0,
+        "pxPerMm": 0.847634647628956,
+        "mmPerPx": 1.179753568117169,
+        "padPx": 8
+      }
+    }
+  ]
+}

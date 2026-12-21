@@ -1,0 +1,16 @@
+{
+  "name": "Mara race trisuit",
+  "palette": {"top":"#17b0a4","bottom":"#2b394d","accent":"#f9604b","reflect":"#f8f2e4","skin":"#a96340"},
+  "layers": [
+    {"type":"fill","region":"TORSO","v":[0,1],"color":"$top"},
+    {"type":"halftone","region":"TORSO","v":[0.38,0.62],"from":"$top","to":"$bottom","pitchFraction":0.0625},
+    {"type":"fill","region":"TORSO","v":[0,0.38],"color":"$bottom"},
+    {"type":"fill","region":"UPPERARM_L","v":[0.45,1],"color":"$top"},
+    {"type":"fill","region":"UPPERARM_R","v":[0.45,1],"color":"$top"},
+    {"type":"shorts","regions":["THIGH_L","THIGH_R"],"top":"$top","bottom":"$bottom","hemFraction":0.12,"fade":[0.55,0.85],"pattern":"halftone"},
+    {"type":"piping","region":"TORSO","angles":[-90,90],"color":"$accent"},
+    {"type":"chevrons","region":"TORSO","count":2,"color":"$reflect","edge":"$accent"},
+    {"type":"text","region":"TORSO","text":"MARA","font":"Arial","heightPx":20}
+  ],
+  "contexts":{"run":{"bib":"front"},"bike":{"bib":"back"},"swim":{"bib":"none"}}
+}

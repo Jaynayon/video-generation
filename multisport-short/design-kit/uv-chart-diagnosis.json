@@ -1,0 +1,332 @@
+{
+  "describe": {
+    "TORSO": {
+      "triangles": 1455,
+      "centroidMm": [
+        22.2,
+        193.1,
+        0.5
+      ],
+      "principalAngleDeg": 6.5,
+      "lengthMm": 712.1,
+      "boneLengthMm": 609.9,
+      "fracBeforeOrigin": 0.023,
+      "fracBeyondEnd": 0,
+      "radiusMm": {
+        "min": 143,
+        "median": 167.8,
+        "max": 201.5
+      },
+      "radiusSpread": 1.2
+    },
+    "NECK_HEAD": {
+      "triangles": 2628,
+      "centroidMm": [
+        48.5,
+        819.1,
+        0
+      ],
+      "principalAngleDeg": 5.3,
+      "lengthMm": 581.8,
+      "boneLengthMm": 130.1,
+      "fracBeforeOrigin": 0.011,
+      "fracBeyondEnd": 0.814,
+      "radiusMm": {
+        "min": 4.2,
+        "median": 191.8,
+        "max": 248.2
+      },
+      "radiusSpread": 1.29
+    },
+    "UPPERARM_L": {
+      "triangles": 778,
+      "centroidMm": [
+        43,
+        440.6,
+        -290.6
+      ],
+      "principalAngleDeg": 2.8,
+      "lengthMm": 448.6,
+      "boneLengthMm": 330.8,
+      "fracBeforeOrigin": 0.256,
+      "fracBeyondEnd": 0.015,
+      "radiusMm": {
+        "min": 72.6,
+        "median": 82.5,
+        "max": 202
+      },
+      "radiusSpread": 2.45
+    },
+    "FOREARM_L": {
+      "triangles": 398,
+      "centroidMm": [
+        59.7,
+        419.6,
+        -662.2
+      ],
+      "principalAngleDeg": 1.7,
+      "lengthMm": 324,
+      "boneLengthMm": 301.5,
+      "fracBeforeOrigin": 0.026,
+      "fracBeyondEnd": 0.009,
+      "radiusMm": {
+        "min": 55.8,
+        "median": 63.1,
+        "max": 79.1
+      },
+      "radiusSpread": 1.25
+    },
+    "HAND_L": {
+      "triangles": 210,
+      "centroidMm": [
+        76,
+        390.4,
+        -904.5
+      ],
+      "principalAngleDeg": 7.6,
+      "lengthMm": 202.8,
+      "boneLengthMm": 87,
+      "fracBeforeOrigin": 0.054,
+      "fracBeyondEnd": 0.484,
+      "radiusMm": {
+        "min": 6.7,
+        "median": 51.5,
+        "max": 63.7
+      },
+      "radiusSpread": 1.24
+    },
+    "THIGH_L": {
+      "triangles": 1054,
+      "centroidMm": [
+        4.3,
+        -272.8,
+        -129.6
+      ],
+      "principalAngleDeg": 0,
+      "lengthMm": 617,
+      "boneLengthMm": 617,
+      "fracBeforeOrigin": 0,
+      "fracBeyondEnd": 0,
+      "radiusMm": {
+        "min": 18.4,
+        "median": 91.1,
+        "max": 205.6
+      },
+      "radiusSpread": 2.26
+    },
+    "CALF_L": {
+      "triangles": 566,
+      "centroidMm": [
+        4.9,
+        -748.1,
+        -129.8
+      ],
+      "principalAngleDeg": 4.6,
+      "lengthMm": 494.3,
+      "boneLengthMm": 409.3,
+      "fracBeforeOrigin": 0.023,
+      "fracBeyondEnd": 0.067,
+      "radiusMm": {
+        "min": 29.1,
+        "median": 64.8,
+        "max": 84.9
+      },
+      "radiusSpread": 1.31
+    },
+    "FOOT_L": {
+      "triangles": 277,
+      "centroidMm": [
+        108.5,
+        -1000.2,
+        -130.1
+      ],
+      "principalAngleDeg": 21.4,
+      "lengthMm": 268.1,
+      "boneLengthMm": 116.5,
+      "fracBeforeOrigin": 0.023,
+      "fracBeyondEnd": 0.481,
+      "radiusMm": {
+        "min": 13.9,
+        "median": 60.1,
+        "max": 85.9
+      },
+      "radiusSpread": 1.43
+    },
+    "UPPERARM_R": {
+      "triangles": 773,
+      "centroidMm": [
+        43.1,
+        441.4,
+        291.5
+      ],
+      "principalAngleDeg": 2.1,
+      "lengthMm": 449.7,
+      "boneLengthMm": 330.8,
+      "fracBeforeOrigin": 0.25,
+      "fracBeyondEnd": 0.015,
+      "radiusMm": {
+        "min": 72.6,
+        "median": 82.4,
+        "max": 202
+      },
+      "radiusSpread": 2.45
+    },
+    "FOREARM_R": {
+      "triangles": 399,
+      "centroidMm": [
+        59.6,
+        419.5,
+        662.5
+      ],
+      "principalAngleDeg": 1.9,
+      "lengthMm": 327.4,
+      "boneLengthMm": 301.5,
+      "fracBeforeOrigin": 0.026,
+      "fracBeyondEnd": 0.011,
+      "radiusMm": {
+        "min": 55.8,
+        "median": 63,
+        "max": 79.1
+      },
+      "radiusSpread": 1.26
+    },
+    "HAND_R": {
+      "triangles": 209,
+      "centroidMm": [
+        76.3,
+        390.4,
+        904.8
+      ],
+      "principalAngleDeg": 7,
+      "lengthMm": 203,
+      "boneLengthMm": 87.4,
+      "fracBeforeOrigin": 0.053,
+      "fracBeyondEnd": 0.488,
+      "radiusMm": {
+        "min": 6.6,
+        "median": 51.6,
+        "max": 63.7
+      },
+      "radiusSpread": 1.23
+    },
+    "THIGH_R": {
+      "triangles": 1053,
+      "centroidMm": [
+        3.9,
+        -272.6,
+        129.5
+      ],
+      "principalAngleDeg": 0,
+      "lengthMm": 616.5,
+      "boneLengthMm": 616.5,
+      "fracBeforeOrigin": 0,
+      "fracBeyondEnd": 0,
+      "radiusMm": {
+        "min": 18.2,
+        "median": 91.2,
+        "max": 205.5
+      },
+      "radiusSpread": 2.25
+    },
+    "CALF_R": {
+      "triangles": 567,
+      "centroidMm": [
+        4.8,
+        -747.7,
+        129.9
+      ],
+      "principalAngleDeg": 4.5,
+      "lengthMm": 494.3,
+      "boneLengthMm": 409.3,
+      "fracBeforeOrigin": 0.023,
+      "fracBeyondEnd": 0.067,
+      "radiusMm": {
+        "min": 29.1,
+        "median": 64.8,
+        "max": 84.9
+      },
+      "radiusSpread": 1.31
+    },
+    "FOOT_R": {
+      "triangles": 277,
+      "centroidMm": [
+        108.5,
+        -1000.2,
+        129.6
+      ],
+      "principalAngleDeg": 21.5,
+      "lengthMm": 268.2,
+      "boneLengthMm": 116.5,
+      "fracBeforeOrigin": 0.023,
+      "fracBeyondEnd": 0.481,
+      "radiusMm": {
+        "min": 14.5,
+        "median": 60.3,
+        "max": 85.9
+      },
+      "radiusSpread": 1.43
+    }
+  },
+  "thighCompare": {
+    "left": {
+      "triangles": 1054,
+      "centroidMm": [
+        4.3,
+        -272.8,
+        -129.6
+      ],
+      "principalAngleDeg": 0,
+      "lengthMm": 617,
+      "boneLengthMm": 617,
+      "fracBeforeOrigin": 0,
+      "fracBeyondEnd": 0,
+      "radiusMm": {
+        "min": 18.4,
+        "median": 91.1,
+        "max": 205.6
+      },
+      "radiusSpread": 2.26
+    },
+    "right": {
+      "triangles": 1053,
+      "centroidMm": [
+        3.9,
+        -272.6,
+        129.5
+      ],
+      "principalAngleDeg": 0,
+      "lengthMm": 616.5,
+      "boneLengthMm": 616.5,
+      "fracBeforeOrigin": 0,
+      "fracBeyondEnd": 0,
+      "radiusMm": {
+        "min": 18.2,
+        "median": 91.2,
+        "max": 205.5
+      },
+      "radiusSpread": 2.25
+    },
+    "bindPose": {
+      "hipL": [
+        0,
+        -0.12,
+        -0.105
+      ],
+      "hipR": [
+        0,
+        -0.12,
+        0.105
+      ],
+      "kneeL": [
+        0.015,
+        -0.55,
+        -0.13
+      ],
+      "kneeR": [
+        0.015,
+        -0.55,
+        0.13
+      ]
+    }
+  }
+}

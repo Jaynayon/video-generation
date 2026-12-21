@@ -1,0 +1,548 @@
+{
+  "UPPERARM_R": {
+    "regionDef": {
+      "origin": [
+        0.04,
+        0.45999999999999996,
+        0.19
+      ],
+      "axis": [
+        0.010000000000000002,
+        -0.030000000000000027,
+        0.33
+      ],
+      "zero": [
+        1,
+        0,
+        0
+      ]
+    },
+    "proximalJoint": {
+      "name": "UpperArm1",
+      "positionMeshLocal": [
+        0.04,
+        0.45999999999999996,
+        0.19
+      ]
+    },
+    "distalJoint": {
+      "name": "Forearm1",
+      "positionMeshLocal": [
+        0.05,
+        0.42999999999999994,
+        0.52
+      ]
+    },
+    "fitRegionAxis": {
+      "origin": [
+        0.03680443930736631,
+        0.45403489275445386,
+        0.07969356537738334
+      ],
+      "axis": [
+        0.013301489193046294,
+        -0.024248282097103568,
+        0.4451983780637096
+      ],
+      "principalVsCentroidDeg": null
+    },
+    "axisAngleDeg": 2.0759831977801717,
+    "stretchProfile": [
+      {
+        "slice": 0,
+        "from": 0,
+        "to": 0.1,
+        "triangles": 75,
+        "stretchP50": 1.348,
+        "stretchP95": 2.01,
+        "stretchMax": 2.626,
+        "foldovers": 0
+      },
+      {
+        "slice": 1,
+        "from": 0.1,
+        "to": 0.2,
+        "triangles": 92,
+        "stretchP50": 1.154,
+        "stretchP95": 4.817,
+        "stretchMax": 7.926,
+        "foldovers": 0
+      },
+      {
+        "slice": 2,
+        "from": 0.2,
+        "to": 0.3,
+        "triangles": 115,
+        "stretchP50": 1.092,
+        "stretchP95": 22.344,
+        "stretchMax": 49.524,
+        "foldovers": 19
+      },
+      {
+        "slice": 3,
+        "from": 0.3,
+        "to": 0.4,
+        "triangles": 71,
+        "stretchP50": 1.061,
+        "stretchP95": 1.11,
+        "stretchMax": 1.161,
+        "foldovers": 0
+      },
+      {
+        "slice": 4,
+        "from": 0.4,
+        "to": 0.5,
+        "triangles": 81,
+        "stretchP50": 1.098,
+        "stretchP95": 1.147,
+        "stretchMax": 1.151,
+        "foldovers": 0
+      },
+      {
+        "slice": 5,
+        "from": 0.5,
+        "to": 0.6,
+        "triangles": 69,
+        "stretchP50": 1.131,
+        "stretchP95": 1.169,
+        "stretchMax": 1.176,
+        "foldovers": 0
+      },
+      {
+        "slice": 6,
+        "from": 0.6,
+        "to": 0.7,
+        "triangles": 74,
+        "stretchP50": 1.17,
+        "stretchP95": 1.214,
+        "stretchMax": 1.22,
+        "foldovers": 0
+      },
+      {
+        "slice": 7,
+        "from": 0.7,
+        "to": 0.8,
+        "triangles": 60,
+        "stretchP50": 1.205,
+        "stretchP95": 1.241,
+        "stretchMax": 1.244,
+        "foldovers": 0
+      },
+      {
+        "slice": 8,
+        "from": 0.8,
+        "to": 0.9,
+        "triangles": 64,
+        "stretchP50": 1.232,
+        "stretchP95": 1.252,
+        "stretchMax": 1.255,
+        "foldovers": 0
+      },
+      {
+        "slice": 9,
+        "from": 0.9,
+        "to": 1,
+        "triangles": 72,
+        "stretchP50": 1.163,
+        "stretchP95": 1.212,
+        "stretchMax": 1.226,
+        "foldovers": 0
+      }
+    ],
+    "describe": {
+      "triangles": 773,
+      "centroidMm": [
+        43.1,
+        441.4,
+        291.5
+      ],
+      "principalAngleDeg": 2.1,
+      "lengthMm": 449.7,
+      "boneLengthMm": 330.8,
+      "fracBeforeOrigin": 0.25,
+      "fracBeyondEnd": 0.015,
+      "radiusMm": {
+        "min": 72.6,
+        "median": 82.4,
+        "max": 202
+      },
+      "radiusSpread": 2.45
+    },
+    "boundsMm": {
+      "min": [
+        -107.87379427293216,
+        259.4044227690549,
+        86.46815083437026
+      ],
+      "max": [
+        185.60409475178727,
+        563.2958694675234,
+        522.6359753340431
+      ]
+    }
+  },
+  "FOREARM_R": {
+    "regionDef": {
+      "origin": [
+        0.05,
+        0.42999999999999994,
+        0.52
+      ],
+      "axis": [
+        0.020000000000000004,
+        -0.02999999999999997,
+        0.29999999999999993
+      ],
+      "zero": [
+        1,
+        0,
+        0
+      ]
+    },
+    "proximalJoint": {
+      "name": "Forearm1",
+      "positionMeshLocal": [
+        0.05,
+        0.42999999999999994,
+        0.52
+      ]
+    },
+    "distalJoint": {
+      "name": "Hand1",
+      "positionMeshLocal": [
+        0.07,
+        0.39999999999999997,
+        0.82
+      ]
+    },
+    "fitRegionAxis": {
+      "origin": [
+        0.04660085484582531,
+        0.440508297109805,
+        0.5094005334812067
+      ],
+      "axis": [
+        0.027667163506073827,
+        -0.04222199517355868,
+        0.326307368135749
+      ],
+      "principalVsCentroidDeg": 1
+    },
+    "axisAngleDeg": 1.9416293735069163,
+    "stretchProfile": [
+      {
+        "slice": 0,
+        "from": 0,
+        "to": 0.1,
+        "triangles": 46,
+        "stretchP50": 1.183,
+        "stretchP95": 1.215,
+        "stretchMax": 1.234,
+        "foldovers": 0
+      },
+      {
+        "slice": 1,
+        "from": 0.1,
+        "to": 0.2,
+        "triangles": 50,
+        "stretchP50": 1.093,
+        "stretchP95": 1.175,
+        "stretchMax": 1.186,
+        "foldovers": 0
+      },
+      {
+        "slice": 2,
+        "from": 0.2,
+        "to": 0.3,
+        "triangles": 40,
+        "stretchP50": 1.031,
+        "stretchP95": 1.084,
+        "stretchMax": 1.089,
+        "foldovers": 0
+      },
+      {
+        "slice": 3,
+        "from": 0.3,
+        "to": 0.4,
+        "triangles": 37,
+        "stretchP50": 1.014,
+        "stretchP95": 1.025,
+        "stretchMax": 1.032,
+        "foldovers": 0
+      },
+      {
+        "slice": 4,
+        "from": 0.4,
+        "to": 0.5,
+        "triangles": 41,
+        "stretchP50": 1.039,
+        "stretchP95": 1.058,
+        "stretchMax": 1.061,
+        "foldovers": 0
+      },
+      {
+        "slice": 5,
+        "from": 0.5,
+        "to": 0.6,
+        "triangles": 37,
+        "stretchP50": 1.07,
+        "stretchP95": 1.091,
+        "stretchMax": 1.099,
+        "foldovers": 0
+      },
+      {
+        "slice": 6,
+        "from": 0.6,
+        "to": 0.7,
+        "triangles": 33,
+        "stretchP50": 1.106,
+        "stretchP95": 1.123,
+        "stretchMax": 1.127,
+        "foldovers": 0
+      },
+      {
+        "slice": 7,
+        "from": 0.7,
+        "to": 0.8,
+        "triangles": 38,
+        "stretchP50": 1.139,
+        "stretchP95": 1.155,
+        "stretchMax": 1.158,
+        "foldovers": 0
+      },
+      {
+        "slice": 8,
+        "from": 0.8,
+        "to": 0.9,
+        "triangles": 38,
+        "stretchP50": 1.11,
+        "stretchP95": 1.148,
+        "stretchMax": 1.155,
+        "foldovers": 0
+      },
+      {
+        "slice": 9,
+        "from": 0.9,
+        "to": 1,
+        "triangles": 39,
+        "stretchP50": 1.042,
+        "stretchP95": 1.093,
+        "stretchMax": 1.103,
+        "foldovers": 0
+      }
+    ],
+    "describe": {
+      "triangles": 399,
+      "centroidMm": [
+        59.6,
+        419.5,
+        662.5
+      ],
+      "principalAngleDeg": 1.9,
+      "lengthMm": 327.4,
+      "boneLengthMm": 301.5,
+      "fracBeforeOrigin": 0.026,
+      "fracBeyondEnd": 0.011,
+      "radiusMm": {
+        "min": 55.8,
+        "median": 63,
+        "max": 79.1
+      },
+      "radiusSpread": 1.26
+    },
+    "boundsMm": {
+      "min": [
+        -28.8227144669521,
+        337.3138040327511,
+        518.8088455381098
+      ],
+      "max": [
+        132.79171359008365,
+        508.03405625341287,
+        835.8587418421528
+      ]
+    }
+  },
+  "THIGH_R": {
+    "regionDef": {
+      "origin": [
+        -0.013075295768231188,
+        0.058561115248721096,
+        0.15812911209902872
+      ],
+      "axis": [
+        0.03154554360203905,
+        -0.6148857586741834,
+        -0.052520928815287415
+      ],
+      "zero": [
+        1,
+        0,
+        0
+      ]
+    },
+    "proximalJoint": {
+      "name": "Thigh1",
+      "positionMeshLocal": [
+        0,
+        -0.12,
+        0.105
+      ]
+    },
+    "distalJoint": {
+      "name": "Shin1",
+      "positionMeshLocal": [
+        0.015,
+        -0.55,
+        0.13
+      ]
+    },
+    "fitRegionAxis": {
+      "origin": [
+        -0.013075295768231188,
+        0.058561115248721096,
+        0.15812911209902872
+      ],
+      "axis": [
+        0.03154554360203905,
+        -0.6148857586741834,
+        -0.052520928815287415
+      ],
+      "principalVsCentroidDeg": 5.7
+    },
+    "axisAngleDeg": 8.254596481504409,
+    "stretchProfile": [
+      {
+        "slice": 0,
+        "from": 0,
+        "to": 0.1,
+        "triangles": 52,
+        "stretchP50": 1.62,
+        "stretchP95": 3.973,
+        "stretchMax": 4.435,
+        "foldovers": 0
+      },
+      {
+        "slice": 1,
+        "from": 0.1,
+        "to": 0.2,
+        "triangles": 102,
+        "stretchP50": 1.41,
+        "stretchP95": 2.181,
+        "stretchMax": 2.393,
+        "foldovers": 0
+      },
+      {
+        "slice": 2,
+        "from": 0.2,
+        "to": 0.3,
+        "triangles": 92,
+        "stretchP50": 1.277,
+        "stretchP95": 2.339,
+        "stretchMax": 2.588,
+        "foldovers": 0
+      },
+      {
+        "slice": 3,
+        "from": 0.3,
+        "to": 0.4,
+        "triangles": 121,
+        "stretchP50": 1.271,
+        "stretchP95": 2.62,
+        "stretchMax": 2.849,
+        "foldovers": 0
+      },
+      {
+        "slice": 4,
+        "from": 0.4,
+        "to": 0.5,
+        "triangles": 119,
+        "stretchP50": 1.249,
+        "stretchP95": 3.124,
+        "stretchMax": 5.262,
+        "foldovers": 0
+      },
+      {
+        "slice": 5,
+        "from": 0.5,
+        "to": 0.6,
+        "triangles": 131,
+        "stretchP50": 1.169,
+        "stretchP95": 3.007,
+        "stretchMax": 4.16,
+        "foldovers": 0
+      },
+      {
+        "slice": 6,
+        "from": 0.6,
+        "to": 0.7,
+        "triangles": 120,
+        "stretchP50": 1.1,
+        "stretchP95": 1.169,
+        "stretchMax": 1.336,
+        "foldovers": 0
+      },
+      {
+        "slice": 7,
+        "from": 0.7,
+        "to": 0.8,
+        "triangles": 102,
+        "stretchP50": 1.134,
+        "stretchP95": 1.232,
+        "stretchMax": 1.29,
+        "foldovers": 0
+      },
+      {
+        "slice": 8,
+        "from": 0.8,
+        "to": 0.9,
+        "triangles": 107,
+        "stretchP50": 1.181,
+        "stretchP95": 1.408,
+        "stretchMax": 1.524,
+        "foldovers": 0
+      },
+      {
+        "slice": 9,
+        "from": 0.9,
+        "to": 1,
+        "triangles": 107,
+        "stretchP50": 1.164,
+        "stretchP95": 1.557,
+        "stretchMax": 1.624,
+        "foldovers": 0
+      }
+    ],
+    "describe": {
+      "triangles": 1053,
+      "centroidMm": [
+        3.9,
+        -272.6,
+        129.5
+      ],
+      "principalAngleDeg": 0,
+      "lengthMm": 616.5,
+      "boneLengthMm": 616.5,
+      "fracBeforeOrigin": 0,
+      "fracBeyondEnd": 0,
+      "radiusMm": {
+        "min": 18.2,
+        "median": 91.2,
+        "max": 205.5
+      },
+      "radiusSpread": 2.25
+    },
+    "boundsMm": {
+      "min": [
+        -163.73233282028377,
+        -553.3982942983682,
+        0
+      ],
+      "max": [
+        163.95376233416218,
+        57.6454289339042,
+        226.3296714146293
+      ]
+    }
+  }
+}

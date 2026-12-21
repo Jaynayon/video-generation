@@ -1,0 +1,103 @@
+---
+config_version: 1
+project_id: multisport-short
+project_type: animated_multisport_explainer
+settings_status: working-baseline
+output:
+  aspect_ratio: '9:16'
+  target_duration_seconds: 45
+  frame_rate: 24
+  final_resolution: '1080x1920'
+  status: current
+story:
+  focus: 'A clear, encouraging introduction to swimming, cycling and running as one continuous challenge.'
+  narration_to_image: 'Each important spoken action should produce a visible action, consequence or change of scene.'
+  status: preferred
+direction:
+  opening: 'Start with immediate visual energy; preview the three disciplines before settling into the explanation.'
+  shot_coverage: 'Vary establishing, medium, detail and payoff views at meaningful narration beats.'
+  camera: 'Use motivated tracking, push-ins, low contact views, overhead course views, parallax and shape-based match cuts.'
+  environment_response: 'Let water, wheels, road and ground visibly respond to Mara’s movement.'
+  beat_density: 'Use roughly 16–20 intentional visual beats across 45 seconds as a starting target; adapt to narration and readability.'
+  status: preferred
+visual:
+  style: 'Warm clay 3D with soft continuous geometry, detailed but restrained sets, and believable athletic motion.'
+  palette: 'Teal, coral, gold, ink and cream; preserve the established warm clay palette.'
+  lead_model: 'clay-preview/seamless-mara.glb'
+  default_suit: 'White and ink race suit'
+  alternate_suit: 'Teal and coral, available through clay-preview/wardrobe.js'
+  status: current
+voice_over:
+  language: English
+  engine: Kokoro
+  voice_id: af_heart
+  current_use: 'Used for the current 45-second triathlon explainer.'
+  delivery_preference: 'Warm, clear, conversational and supportive, with moderate energy and natural breathing room.'
+  target_words_per_minute: 130
+  preference_status: 'The voice is a current implementation default; delivery qualities are a working preference, not separately confirmed as a permanent choice.'
+audio:
+  mix: 'Keep narration clear and forward; use music to support motion without competing with the words.'
+  effects: 'Use brief, natural accents for meaningful contact and transitions, such as splash, pedal engagement and footfall.'
+  status: preferred
+captions:
+  placement: 'Lower safe area'
+  style: 'Short, high-contrast phrases; emphasize key action words when helpful.'
+  rule: 'Keep faces, hands, sports equipment and contact points unobstructed.'
+  status: preferred
+assets:
+  preserve_approved_mara_mesh: true
+  preserve_scale_and_limb_proportions: true
+  use_default_white_ink_suit: true
+approval_gates:
+  mesh_changes: 'Ask before changing the approved Mara mesh.'
+  full_film_render: 'Ask before rendering a full film.'
+  preview_revisions: 'Preserve approved previews and give revised exports distinct names.'
+references:
+  sample_sources:
+    - 'https://www.youtube.com/watch?v=WQmHaHAlpY4'
+    - 'https://www.facebook.com/share/v/1CxyGSD5Tg/?mibextid=wwXIfr'
+  use: 'Study directing principles such as action-to-image alignment, varied coverage, motivated camera movement and visual cause-and-effect.'
+  raw_material: 'Keep reference footage and transcripts private under teardown/; do not publish or redistribute them.'
+---
+
+# Multisport direction settings
+
+This is the current creative-settings source for the multisport project. The YAML block gives future tooling a stable configuration shape; the notes below explain how to apply it. These values guide creative work and do not replace approval gates.
+
+## Directing
+
+Build the shot sequence from the narration’s verbs and consequences. A line about swimming should show a swim action; a line about steady effort should show cadence or sustained movement; a finish line should show Mara crossing it. Chapter labels alone do not carry the action.
+
+Use a readable coverage pattern: establish the place, follow the athlete, move in for a detail or point of contact, then show the result. Change shot size or angle when the phrase or action changes. Favor motivated movement over a continuous camera orbit: track with Mara, push toward an important detail, skim the waterline, or rise to an overhead course view when the narration turns to distance.
+
+Use match cuts to connect the disciplines where the shapes or actions support them: a splash ring to a wheel, a rotating wheel to a foot strike, or repeated strokes to cadence. Keep cuts legible and let the main subject remain easy to read.
+
+The 16–20 beat count is a starting preference for a 45-second explainer, not a locked edit rule. Hold a shot longer when the action needs room; shorten it when the narration calls for a quick reveal.
+
+## Visual identity
+
+Keep Mara recognizable, preserve the approved continuous skinned model, and stage believable athletic motion. Use the warm clay look and established palette with restrained, detailed environments. Use white and ink as the default trisuit; teal and coral remain an available alternate.
+
+The recent YouTube story and Facebook reel inform the directing choices: the story uses scene changes and framing to carry the narrative, while the reel visualizes claims through specific actions and close details. Keep our own art direction and original character designs.
+
+## Narration and sound
+
+The current 45-second explainer uses Kokoro `af_heart`. Keep it as the working voice default while the user evaluates the preference. The working delivery is warm, clear and conversational, with enough energy to carry a short explainer without turning into a hard-sell read. Aim near 130 words per minute for this reflective/explanatory voice, leaving space for visible actions to land.
+
+Keep the narration in front of the music. Add short sound accents when they clarify contact or movement; avoid using effects as a substitute for showing the action.
+
+## Captions
+
+Keep captions brief and timed to the phrase they support. Emphasize an action word when it improves comprehension, and preserve the lower safe area without covering Mara’s face, hands or the sport equipment.
+
+## Boundaries and source notes
+
+The approved model, scale, established palette and approved previews remain protected by the workspace instructions. New shot plans can use this file as their default, but require the approvals listed in `approval_gates` when those gates apply.
+
+Reference footage and transcripts stay private under `teardown/`. This settings file records only the directing principles drawn from them, not transcript excerpts or copied material.
+
+## Updating this file
+
+The `videos/` catalog contains one numbered package per planned or created deliverable. Each package has a `SPEC.md` for scope and acceptance criteria, plus a `README.md` for dependencies, outputs and rebuild instructions. Use `videos/README.md` as the package index.
+
+Change this file when a preference should carry into future multisport work. Mark a setting `proposed` or explain that it is inferred when it has not been confirmed. Keep temporary shot choices in the relevant film brief or edit plan, and keep progress and known issues in `PROJECT-STATE.md`.

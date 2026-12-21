@@ -1,0 +1,119 @@
+{
+ "size": 2048,
+ "pxPerMm": 1.5353253584510365,
+ "padPx": 8,
+ "charts": [
+  {
+   "region": 0,
+   "name": "TORSO",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1308,
+    "h": 938
+   },
+   "uMinMm": -420.75772176418633,
+   "uMaxMm": 420.7577217641863,
+   "vMinMm": 0,
+   "vMaxMm": 600,
+   "meanRadiusMm": 133.9313425257092,
+   "circumferenceMm": 841.5154435283725
+  },
+  {
+   "region": 1,
+   "name": "THIGH_R",
+   "rect": {
+    "x": 1308,
+    "y": 0,
+    "w": 740,
+    "h": 661
+   },
+   "uMinMm": -235.61944857098882,
+   "uMaxMm": 235.6194485709888,
+   "vMinMm": 0,
+   "vMaxMm": 420,
+   "meanRadiusMm": 74.99999985731897,
+   "circumferenceMm": 471.2388971419776
+  },
+  {
+   "region": 2,
+   "name": "THIGH_L",
+   "rect": {
+    "x": 0,
+    "y": 938,
+    "w": 740,
+    "h": 661
+   },
+   "uMinMm": -235.61944857098882,
+   "uMaxMm": 235.6194485709888,
+   "vMinMm": 0,
+   "vMaxMm": 420,
+   "meanRadiusMm": 74.99999985731897,
+   "circumferenceMm": 471.2388971419776
+  },
+  {
+   "region": 3,
+   "name": "UPPERARM_R",
+   "rect": {
+    "x": 740,
+    "y": 938,
+    "w": 422,
+    "h": 477
+   },
+   "uMinMm": -131.94689340100038,
+   "uMaxMm": 131.94689340100035,
+   "vMinMm": 0,
+   "vMaxMm": 300,
+   "meanRadiusMm": 42.000000620777186,
+   "circumferenceMm": 263.8937868020007
+  },
+  {
+   "region": 4,
+   "name": "FOREARM_R",
+   "rect": {
+    "x": 1584,
+    "y": 938,
+    "w": 344,
+    "h": 416
+   },
+   "uMinMm": -106.81414864804931,
+   "uMaxMm": 106.8141486480493,
+   "vMinMm": 0,
+   "vMaxMm": 260,
+   "meanRadiusMm": 33.99999949897907,
+   "circumferenceMm": 213.6282972960986
+  },
+  {
+   "region": 5,
+   "name": "UPPERARM_L",
+   "rect": {
+    "x": 1162,
+    "y": 938,
+    "w": 422,
+    "h": 477
+   },
+   "uMinMm": -131.94689340100052,
+   "uMaxMm": 131.9468934010005,
+   "vMinMm": 0,
+   "vMaxMm": 300,
+   "meanRadiusMm": 42.00000062077723,
+   "circumferenceMm": 263.893786802001
+  },
+  {
+   "region": 6,
+   "name": "FOREARM_L",
+   "rect": {
+    "x": 0,
+    "y": 1599,
+    "w": 344,
+    "h": 416
+   },
+   "uMinMm": -106.81414864804916,
+   "uMaxMm": 106.81414864804914,
+   "vMinMm": 0,
+   "vMaxMm": 260,
+   "meanRadiusMm": 33.99999949897902,
+   "circumferenceMm": 213.62829729609828
+  }
+ ]
+}
