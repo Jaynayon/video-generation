@@ -24,8 +24,15 @@ visual:
   style: 'Warm clay 3D with soft continuous geometry, detailed but restrained sets, and believable athletic motion.'
   palette: 'Teal, coral, gold, ink and cream; preserve the established warm clay palette.'
   lead_model: 'clay-preview/seamless-mara.glb'
-  default_suit: 'White and ink race suit'
-  alternate_suit: 'Teal and coral, available through clay-preview/wardrobe.js'
+  default_hair_color: '#171411'
+  default_suit: 'White and ink gradient race trisuit (white-ink-gradient)'
+  alternate_suit: 'Teal and coral; Video 003 Mara and Kai colorways are also available through clay-preview/wardrobe.js'
+  outline:
+    treatment: 'Thin dark ink rim on visible athletes and bicycle meshes; no outline on scenery.'
+    status: preferred
+  shoulder_profile:
+    treatment: 'Slightly broader athletic shoulders, using the Video 003 Gate 2 shoulder widening as the candidate reference.'
+    status: proposed
   status: current
 voice_over:
   language: English
@@ -76,7 +83,9 @@ The 16–20 beat count is a starting preference for a 45-second explainer, not a
 
 ## Visual identity
 
-Keep Mara recognizable, preserve the approved continuous skinned model, and stage believable athletic motion. Use the warm clay look and established palette with restrained, detailed environments. Use white and ink as the default trisuit; teal and coral remain an available alternate.
+Keep Mara recognizable and stage believable athletic motion. Use the warm clay look and established palette with restrained, detailed environments. Set default hair to neutral near-black (`#171411`) so it reads as natural black under clay lighting. Use the white and ink gradient race trisuit (`white-ink-gradient`) as the default; the original white and ink suit (`race-white-ink`), teal and coral suit (`teal-coral`), and Video 003 Mara and Kai colorways (`video-003-mara`, `video-003-kai`) remain available as presets. Apply the shared dark ink rim to visible athletes and bicycle meshes, while keeping scenery unoutlined.
+
+The broader shoulder profile is proposed, not yet the approved model default. Candidate v1 mirrors the small shoulder width edits from Video 003's Gate 2 Kai model without applying Kai's separate 1.05 height scale. Keep the approved Mara GLB in use until the user reviews and approves the candidate. If approved, update the shared generator and default model reference so new characters inherit the same profile.
 
 The recent YouTube story and Facebook reel inform the directing choices: the story uses scene changes and framing to carry the narrative, while the reel visualizes claims through specific actions and close details. Keep our own art direction and original character designs.
 

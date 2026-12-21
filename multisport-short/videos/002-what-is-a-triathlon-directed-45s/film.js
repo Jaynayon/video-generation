@@ -5,11 +5,12 @@ import {prepareRun} from './run-pose.js';
 import {prepareSwim,V} from '../../clay-preview/swim-rig.js';
 import {buildBike} from '../../cycling-study/bikes.js';
 import {createFit} from '../../cycling-study/fit.js';
+import {addBikeOutline,addCharacterOutline} from '../../clay-preview/outlines.js';
 
 const scene=new T.Scene(),loader=new GLTFLoader();
 const load=async()=>{
  const model=(await loader.loadAsync('/clay-preview/seamless-mara.glb')).scene;
- return applyTrisuit(model,'race-white-ink');
+ applyTrisuit(model,'race-white-ink');addCharacterOutline(model);return model;
 };
 const run=prepareRun(await load(),scene);
 const lie=new T.Group(),roll=new T.Group();scene.add(roll);roll.add(lie);
@@ -22,7 +23,7 @@ swim.body.geometry=swim.body.geometry.clone();
 }
 for(const c of swim.get('Head').children)if(c.isMesh)c.visible=false;
 const bikeModel=await load();scene.add(bikeModel);
-const bike=buildBike('road');scene.add(bike.group);const fit=createFit(bikeModel,bike);
+const bike=buildBike('road');addBikeOutline(bike.group);scene.add(bike.group);const fit=createFit(bikeModel,bike);
 
 const mat=(color,roughness=.88)=>new T.MeshStandardMaterial({color,roughness});
 const gold=mat(0xffc85a),ink=mat(0x26384a),cream=mat(0xf8f2e4),teal=mat(0x198e91),coral=mat(0xf1604d);

@@ -19,6 +19,16 @@ coral accents and ink leg panels. Keep the original warm clay palette and
 restrained, detailed environments. Use the first reference board as the
 color and composition guide.
 
+## External object coverage
+
+Garments and gear cover the anatomy they are designed to cover; show skin
+only through intentional openings. A swim cap covers the full scalp from the
+forehead hairline over the crown, sides and back. No scalp skin may show
+through or outside the cap from any camera angle. Keep the face visible below
+the intended cap edge. Eye-worn gear sits outside and in front of the eyes,
+with lenses visibly covering the eye forms. Swim goggles have a strap attached
+to both frames and wrapping around the cap/head.
+
 ## Current running brief
 
 Read mara-run-study/index.html and the attached brief from the current

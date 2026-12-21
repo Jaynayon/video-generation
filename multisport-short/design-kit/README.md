@@ -10,8 +10,10 @@ This kit composites flat fabric graphics into one UV atlas texture. It must not 
 
 ## Suit options
 
-- `race-white-ink` (black and white) is the default trisuit.
+- `white-ink-gradient` is the default white and ink trisuit.
+- `race-white-ink` remains available as the original white and ink preset.
 - `teal-coral` remains available as the alternate trisuit. Its current detailed baked version is `mara-suit-derived.glb` and can be selected in the cycling viewer with `?suit=baked`.
+- `video-003-mara` and `video-003-kai` reproduce the two flat-mask colorways from Video 003.
 - The cycling viewer uses the default wardrobe option when no suit query is supplied.
 
 ## Inputs / outputs

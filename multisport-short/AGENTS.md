@@ -7,7 +7,7 @@ The workspace root `AGENTS.md` applies here. Use [`../VIDEO-GENERATION.md`](../V
 - Run Node commands from `multisport-short/`; the workspace root is `video-generation/`.
 - Keep Node dependencies in the project-level `package.json` and `node_modules/`. Do not create a separate dependency install inside each video package unless a real version conflict requires it.
 - Preserve `clay-preview/seamless-mara.glb`, the approved continuous skinned Mara model. Do not replace it with segmented capsules or scale limbs to fit poses.
-- Mara's default trisuit is the white and ink race suit. The earlier teal and coral suit remains available through `clay-preview/wardrobe.js` (`applyTrisuit(root, 'teal-coral')`). Use the original warm clay palette and restrained, detailed sets.
+- Mara's default trisuit is the white and ink gradient race suit (`white-ink-gradient`). The original white and ink suit (`race-white-ink`), teal and coral suit (`teal-coral`), and both Video 003 colorways (`video-003-mara`, `video-003-kai`) remain available through `clay-preview/wardrobe.js`. Use the original warm clay palette and restrained, detailed sets.
 - Face +X, up +Y, right +Z. A camera at +Z sees Mara's right side.
 - Prefer small, reviewable changes. Preserve approved previews and earlier revisions. Give new exports distinct names when revising a preview.
 - Validate executed poses and contact points numerically as well as visually. Report failed tests and unverified skin limits.
