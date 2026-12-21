@@ -1,0 +1,24 @@
+{
+  "title": "Life in Three Paces — Gate 1 animatic",
+  "fps": 24,
+  "duration_seconds": 32,
+  "total_frames": 768,
+  "bpm": 120,
+  "cut_type_policy": "hard cuts only; each cut frame divisible by 12",
+  "shots": [
+    {"id":"S01","start_frame":0,"end_frame":36,"start_seconds":0,"end_seconds":1.5,"camera_move":"Extreme close-up; 5% push-in","cut_type":"start","action":"Mara snaps goggles down, blinks, locks forward; horn at frame 30","title":"ONE RACE.","voice":"One race."},
+    {"id":"S02","start_frame":36,"end_frame":72,"start_seconds":1.5,"end_seconds":3,"camera_move":"Low static waterline","cut_type":"hard","action":"Dive in slow motion, ramp to full speed; splash at frame 60","title":"SWIM","voice":"Swim."},
+    {"id":"S03","start_frame":72,"end_frame":132,"start_seconds":3,"end_seconds":5.5,"camera_move":"Side tracking at a split waterline","cut_type":"hard","action":"Freestyle stroke; foreground buoy passes at frame 100","title":"","voice":""},
+    {"id":"S04","start_frame":132,"end_frame":180,"start_seconds":5.5,"end_seconds":7.5,"camera_move":"Underwater view looking up; slow 3-degree roll","cut_type":"hard","action":"Mara crosses sun rays; Kai's coral cap enters from frame 150","title":"","voice":""},
+    {"id":"S05","start_frame":180,"end_frame":228,"start_seconds":7.5,"end_seconds":9.5,"camera_move":"Front at chest height, dolly back; 6-frame whip pan out","cut_type":"hard","action":"Run out of shallows; cap off, helmet on by frame 216","title":"","voice":""},
+    {"id":"S06","start_frame":228,"end_frame":300,"start_seconds":9.5,"end_seconds":12.5,"camera_move":"Low front three-quarter bike tracking","cut_type":"hard","action":"Aero tuck, rushing road, speed lines and wind streaks","title":"BIKE","voice":"Bike."},
+    {"id":"S07","start_frame":300,"end_frame":360,"start_seconds":12.5,"end_seconds":15,"camera_move":"Side tracking with a slight dolly forward","cut_type":"hard","action":"Kai pulls alongside; they nod at frame 336","title":"","voice":""},
+    {"id":"S08","start_frame":360,"end_frame":408,"start_seconds":15,"end_seconds":17,"camera_move":"Overhead drone descends","cut_type":"hard","action":"Two riders follow an S-curve through rolling hills","title":"","voice":""},
+    {"id":"S09","start_frame":408,"end_frame":432,"start_seconds":17,"end_seconds":18,"camera_move":"Foot and pedal insert; 6-frame whip pan out","cut_type":"hard","action":"Flying dismount; running shoes land at frame 420","title":"","voice":""},
+    {"id":"S10","start_frame":432,"end_frame":504,"start_seconds":18,"end_seconds":21,"camera_move":"Front three-quarter tracking","cut_type":"hard","action":"Run with barriers and cheering crowd; bib flutters","title":"RUN","voice":"Run."},
+    {"id":"S11","start_frame":504,"end_frame":576,"start_seconds":21,"end_seconds":24,"camera_move":"Side tracking slows; Mara drifts back in frame","cut_type":"hard","action":"Stride shortens, shoulders drop, grade desaturates by frame 540","title":"WHEN IT GETS HARD…","voice":"And when it gets hard…"},
+    {"id":"S12","start_frame":576,"end_frame":624,"start_seconds":24,"end_seconds":26,"camera_move":"Over Kai's shoulder onto Mara","cut_type":"hard","action":"Kai taps shoulder at frame 588; colour and full beat return at frame 600","title":"…YOU DON'T GO ALONE.","voice":"…you don't go alone."},
+    {"id":"S13","start_frame":624,"end_frame":696,"start_seconds":26,"end_seconds":29,"camera_move":"Low wide view behind the finish line","cut_type":"hard","action":"Mara and Kai break tape in slow motion, raise arms; crowd and confetti","title":"","voice":""},
+    {"id":"S14","start_frame":696,"end_frame":768,"start_seconds":29,"end_seconds":32,"camera_move":"Locked medium high-five; ease into S01 face framing","cut_type":"hard","action":"High-five freezes at frame 708; title resolves; final framing matches S01","title":"LIFE IN THREE PACES","title_subtitle":"Swim. Bike. Run.","voice":"Life… in three paces."}
+  ]
+}

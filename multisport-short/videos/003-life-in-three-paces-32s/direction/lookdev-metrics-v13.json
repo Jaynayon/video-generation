@@ -1,0 +1,152 @@
+{
+  "version": 2,
+  "source": "multisport-short-direction-brief.md, section 4.4",
+  "resolution": "1080x1920",
+  "renderer": "three.js 187, ACESFilmic, exposure set per scene",
+  "measurement_method": "Rec.709 weighted luminance on final sRGB output: 0.2126R + 0.7152G + 0.0722B. Character mask uses a white override render; surround is the 42 px outer ring around the subject mask.",
+  "targets": {
+    "mean_luminance": {
+      "min": 0.55,
+      "max": 0.65,
+      "wall_min": 0.45
+    },
+    "pixels_below_0_08_percent": {
+      "max": 3
+    },
+    "character_vs_surround_delta": {
+      "min": 0.15
+    }
+  },
+  "results": {
+    "S03": {
+      "mean_luminance": 0.6096,
+      "pixels_below_0_08_percent": 0.119,
+      "character_mean_luminance": 0.459,
+      "surround_mean_luminance": 0.7509,
+      "character_vs_surround_delta": 0.2919,
+      "visible_rim_and_outline": true,
+      "outlined_bike_count": 0,
+      "pose_metrics": [],
+      "mean_target_pass": true,
+      "dark_pixel_target_pass": true,
+      "separation_target_pass": true,
+      "pose_contact_target_pass": true
+    },
+    "S07": {
+      "mean_luminance": 0.6144,
+      "pixels_below_0_08_percent": 0.283,
+      "character_mean_luminance": 0.4119,
+      "surround_mean_luminance": 0.6578,
+      "character_vs_surround_delta": 0.2459,
+      "visible_rim_and_outline": true,
+      "outlined_bike_count": 2,
+      "pose_metrics": [
+        {
+          "athlete": "mara",
+          "position": "tt",
+          "requestedPhaseDegrees": 125,
+          "selectedPhaseDegrees": 60,
+          "max_hand_error_m": 0,
+          "max_pedal_error_m": 0,
+          "hand_limit_m": 0.010834,
+          "pedal_limit_m": 0.0021668,
+          "pass": true
+        },
+        {
+          "athlete": "kai",
+          "position": "tt",
+          "requestedPhaseDegrees": 305,
+          "selectedPhaseDegrees": 85,
+          "max_hand_error_m": 0,
+          "max_pedal_error_m": 0,
+          "hand_limit_m": 0.010834,
+          "pedal_limit_m": 0.0021668,
+          "pass": true
+        }
+      ],
+      "mean_target_pass": true,
+      "dark_pixel_target_pass": true,
+      "separation_target_pass": true,
+      "pose_contact_target_pass": true
+    },
+    "S10": {
+      "mean_luminance": 0.6372,
+      "pixels_below_0_08_percent": 0.235,
+      "character_mean_luminance": 0.3685,
+      "surround_mean_luminance": 0.685,
+      "character_vs_surround_delta": 0.3165,
+      "visible_rim_and_outline": true,
+      "outlined_bike_count": 0,
+      "pose_metrics": [],
+      "mean_target_pass": true,
+      "dark_pixel_target_pass": true,
+      "separation_target_pass": true,
+      "pose_contact_target_pass": true
+    },
+    "S11": {
+      "mean_luminance": 0.6434,
+      "pixels_below_0_08_percent": 0.149,
+      "character_mean_luminance": 0.402,
+      "surround_mean_luminance": 0.6895,
+      "character_vs_surround_delta": 0.2874,
+      "visible_rim_and_outline": true,
+      "outlined_bike_count": 0,
+      "pose_metrics": [],
+      "mean_target_pass": true,
+      "dark_pixel_target_pass": true,
+      "separation_target_pass": true,
+      "pose_contact_target_pass": true
+    },
+    "S13": {
+      "mean_luminance": 0.6351,
+      "pixels_below_0_08_percent": 0.218,
+      "character_mean_luminance": 0.3806,
+      "surround_mean_luminance": 0.5722,
+      "character_vs_surround_delta": 0.1916,
+      "visible_rim_and_outline": true,
+      "outlined_bike_count": 0,
+      "pose_metrics": [],
+      "mean_target_pass": true,
+      "dark_pixel_target_pass": true,
+      "separation_target_pass": true,
+      "pose_contact_target_pass": true
+    }
+  },
+  "models": {
+    "mara_animations": [
+      "run",
+      "swim",
+      "cycle"
+    ],
+    "kai_animations": [
+      "run",
+      "swim",
+      "cycle"
+    ],
+    "mara_mesh": "MaraContinuousGate2V4",
+    "kai_mesh": "KaiContinuousGate2V4",
+    "kai_skin_hex": "#7C4B35",
+    "kai_uniform_root_scale": 1.05,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "renderer": "three.js 187, ACESFilmic, exposure set per scene"
+  },
+  "files": [
+    "hero-S03-swim-v13.png",
+    "hero-S07-bike-v13.png",
+    "hero-S10-run-v13.png",
+    "hero-S11-wall-v13.png",
+    "hero-S13-finish-v13.png",
+    "outline-hand-chainring-v13.png",
+    "suit-front-v13.png",
+    "suit-back-v13.png",
+    "kai-front-v13.png",
+    "kai-side-v13.png",
+    "kai-back-v13.png",
+    "suit-front-back-v13.png",
+    "face-expressions-v13.png",
+    "kai-turnaround-v13.png"
+  ]
+}

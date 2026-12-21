@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "source": "multisport-short-direction-brief.md, section 4.4",
+  "resolution": "1080x1920",
+  "renderer": "three.js, ACESFilmic, exposure 1.15",
+  "measurement_method": "Rec.709 weighted luminance on final sRGB output: 0.2126R + 0.7152G + 0.0722B. Character mask uses a white override render; surround is the 42 px outer ring around the subject mask.",
+  "targets": {
+    "mean_luminance": {
+      "min": 0.55,
+      "max": 0.65,
+      "wall_min": 0.45
+    },
+    "pixels_below_0_08_percent": {
+      "max": 3
+    },
+    "character_vs_surround_delta": {
+      "min": 0.15
+    }
+  },
+  "results": {
+    "S03": {
+      "mean_luminance": 0.6452,
+      "pixels_below_0_08_percent": 0.011,
+      "character_mean_luminance": 0.6901,
+      "surround_mean_luminance": 0.7786,
+      "character_vs_surround_delta": 0.0885,
+      "visible_rim_and_outline": true,
+      "mean_target_pass": true,
+      "dark_pixel_target_pass": true,
+      "separation_target_pass": true
+    },
+    "S07": {
+      "mean_luminance": 0.6135,
+      "pixels_below_0_08_percent": 0.238,
+      "character_mean_luminance": 0.4245,
+      "surround_mean_luminance": 0.6684,
+      "character_vs_surround_delta": 0.2438,
+      "visible_rim_and_outline": true,
+      "mean_target_pass": true,
+      "dark_pixel_target_pass": true,
+      "separation_target_pass": true
+    },
+    "S10": {
+      "mean_luminance": 0.6476,
+      "pixels_below_0_08_percent": 0.198,
+      "character_mean_luminance": 0.3858,
+      "surround_mean_luminance": 0.6944,
+      "character_vs_surround_delta": 0.3086,
+      "visible_rim_and_outline": true,
+      "mean_target_pass": true,
+      "dark_pixel_target_pass": true,
+      "separation_target_pass": true
+    },
+    "S11": {
+      "mean_luminance": 0.6434,
+      "pixels_below_0_08_percent": 0.149,
+      "character_mean_luminance": 0.402,
+      "surround_mean_luminance": 0.6895,
+      "character_vs_surround_delta": 0.2874,
+      "visible_rim_and_outline": true,
+      "mean_target_pass": true,
+      "dark_pixel_target_pass": true,
+      "separation_target_pass": true
+    },
+    "S13": {
+      "mean_luminance": 0.6358,
+      "pixels_below_0_08_percent": 0.212,
+      "character_mean_luminance": 0.3821,
+      "surround_mean_luminance": 0.5684,
+      "character_vs_surround_delta": 0.1863,
+      "visible_rim_and_outline": true,
+      "mean_target_pass": true,
+      "dark_pixel_target_pass": true,
+      "separation_target_pass": true
+    }
+  },
+  "models": {
+    "mara_animations": [
+      "run",
+      "swim",
+      "cycle"
+    ],
+    "kai_animations": [
+      "run",
+      "swim",
+      "cycle"
+    ],
+    "mara_mesh": "MaraContinuousGate2V4",
+    "kai_mesh": "KaiContinuousGate2V4",
+    "kai_skin_hex": "#7C4B35",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "renderer": "three.js, ACESFilmic, exposure 1.15"
+  },
+  "files": [
+    "hero-S03-swim-v4.png",
+    "hero-S07-bike-v4.png",
+    "hero-S10-run-v4.png",
+    "hero-S11-wall-v4.png",
+    "hero-S13-finish-v4.png",
+    "outline-hand-chainring-v4.png",
+    "suit-front-back-v4.png",
+    "face-expressions-v4.png",
+    "kai-turnaround-v4.png"
+  ]
+}

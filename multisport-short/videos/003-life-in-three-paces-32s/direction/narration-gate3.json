@@ -1,0 +1,14 @@
+{
+  "voice": "af_heart",
+  "delivery": "warm, confident, slightly breathy; 10% faster than the default; pitch raised one semitone; light room reverb",
+  "logical_line_count": 6,
+  "segments": [
+    {"file":"voice-g3-01.wav","line":1,"text":"One race.","start_frame":0},
+    {"file":"voice-g3-02.wav","line":2,"text":"Swim.","start_frame":39},
+    {"file":"voice-g3-03.wav","line":3,"text":"Bike.","start_frame":230},
+    {"file":"voice-g3-04.wav","line":4,"text":"Run.","start_frame":434},
+    {"file":"voice-g3-05.wav","line":5,"text":"And when it gets hard…","start_frame":506},
+    {"file":"voice-g3-06.wav","line":5,"text":"You don't go alone.","start_frame":578},
+    {"file":"voice-g3-07.wav","line":6,"text":"Life… in three paces.","start_frame":700}
+  ]
+}

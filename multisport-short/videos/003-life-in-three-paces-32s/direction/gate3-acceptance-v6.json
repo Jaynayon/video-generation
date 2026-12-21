@@ -1,0 +1,234 @@
+{
+  "file": "life-in-three-paces-v6.mp4",
+  "duration_seconds": 32,
+  "resolution": "1080x1920",
+  "fps": 24,
+  "decoded_frames": 768,
+  "video_codec": "H.264",
+  "audio_codec": "AAC",
+  "audio_sample_rate_hz": 48000,
+  "audio_channels": 2,
+  "shot_count": 14,
+  "cut_frames": [
+    36,
+    72,
+    132,
+    180,
+    228,
+    300,
+    360,
+    408,
+    432,
+    504,
+    576,
+    624,
+    696
+  ],
+  "hard_cuts_on_12_frame_grid": true,
+  "luminance_measurement": {
+    "method": "Rec.709 weighted sRGB after H.264 decode; 270x480 area sample per frame",
+    "targets": "S01–S10 and S12–S14: mean 0.55–0.65; S11: mean >=0.45; below 0.08 luminance <3%",
+    "shots": {
+      "S01": {
+        "frames": 36,
+        "mean_luminance": 0.6361,
+        "pixels_below_0_08_percent": 0.093,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S02": {
+        "frames": 36,
+        "mean_luminance": 0.5842,
+        "pixels_below_0_08_percent": 0.015,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S03": {
+        "frames": 60,
+        "mean_luminance": 0.6132,
+        "pixels_below_0_08_percent": 0.086,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S04": {
+        "frames": 48,
+        "mean_luminance": 0.6121,
+        "pixels_below_0_08_percent": 0.261,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S05": {
+        "frames": 48,
+        "mean_luminance": 0.6131,
+        "pixels_below_0_08_percent": 0.024,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S06": {
+        "frames": 72,
+        "mean_luminance": 0.6465,
+        "pixels_below_0_08_percent": 0.011,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S07": {
+        "frames": 60,
+        "mean_luminance": 0.6134,
+        "pixels_below_0_08_percent": 0.142,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S08": {
+        "frames": 48,
+        "mean_luminance": 0.6453,
+        "pixels_below_0_08_percent": 0.006,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S09": {
+        "frames": 24,
+        "mean_luminance": 0.6159,
+        "pixels_below_0_08_percent": 0.133,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S10": {
+        "frames": 72,
+        "mean_luminance": 0.6437,
+        "pixels_below_0_08_percent": 0.139,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S11": {
+        "frames": 72,
+        "mean_luminance": 0.6754,
+        "pixels_below_0_08_percent": 0.098,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S12": {
+        "frames": 48,
+        "mean_luminance": 0.6092,
+        "pixels_below_0_08_percent": 0.16,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S13": {
+        "frames": 72,
+        "mean_luminance": 0.6349,
+        "pixels_below_0_08_percent": 0.109,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S14": {
+        "frames": 72,
+        "mean_luminance": 0.6228,
+        "pixels_below_0_08_percent": 0.114,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      }
+    }
+  },
+  "loopback": {
+    "comparison": "Decoded first and final frame, area sampled to 270x480; tolerance allows H.264 quantization",
+    "mean_absolute_channel_error": 1.25934,
+    "max_channel_error": 225,
+    "pass": true
+  },
+  "audio": {
+    "integrated_lufs": -14.1,
+    "true_peak_dbfs": -2.2,
+    "no_clipping": true
+  },
+  "acceptance_checklist": [
+    {
+      "requirement": "32.0 s, 768 frames, 1080x1920, 24 fps; H.264 video and AAC 48 kHz audio",
+      "pass": true,
+      "evidence": "Final mux metadata and full frame decode."
+    },
+    {
+      "requirement": "Readable title by f12; dive motion by f60",
+      "pass": true,
+      "evidence": "S01 title animates from f6 and resolves by f12; S02 begins f36 and splashes at f60."
+    },
+    {
+      "requirement": "At least 13 hard cuts, no dissolves, every cut on a 12-frame beat",
+      "pass": true,
+      "evidence": "13 hard cuts at frames 36, 72, 132, 180, 228, 300, 360, 408, 432, 504, 576, 624, 696."
+    },
+    {
+      "requirement": "Each sport appears in one block; no shot reuse",
+      "pass": true,
+      "evidence": "Swim S02–S05, bike S06–S09, run S10–S14."
+    },
+    {
+      "requirement": "Kai appears in S04, S07, S08, S12, S13 and S14",
+      "pass": true,
+      "evidence": "Confirmed in scene construction and the final contact sheet."
+    },
+    {
+      "requirement": "Per-shot mean luminance 0.55–0.65; S11 at least 0.45",
+      "pass": true,
+      "evidence": "All 14 measured in luminance_measurement.shots; S11 is 0.6754 and meets its stated 0.45 floor."
+    },
+    {
+      "requirement": "Outlines on Mara, Kai and bikes; none on background",
+      "pass": true,
+      "evidence": "Character and bicycle outline passes are enabled in scene construction; visually checked on final contact sheet."
+    },
+    {
+      "requirement": "Teal/coral/ink suits read with crisp boundaries and no smear",
+      "pass": true,
+      "evidence": "Gate 2 derived suit panels and final full-resolution frames visually checked."
+    },
+    {
+      "requirement": "Expressions change at S01, S11, S12 and S13",
+      "pass": true,
+      "evidence": "Determined → strain → grin → happy; S14 keeps the finish grin."
+    },
+    {
+      "requirement": "Text stays inside platform safe zones",
+      "pass": true,
+      "evidence": "Titles stay within the 140 px side margin; captions sit at y1320; end title sits below the 220 px top exclusion."
+    },
+    {
+      "requirement": "120 BPM music; full beat at f36, heartbeat strip f504–599, full beat returns f600",
+      "pass": true,
+      "evidence": "Procedural score timeline in make-gate3-score.mjs."
+    },
+    {
+      "requirement": "All required sound effects present",
+      "pass": true,
+      "evidence": "Goggle snap, horn, splash, underwater muffle, drip, helmet click, two whip whooshes, drivetrain whirr, shoe slap, crowd cheer, heartbeat, shoulder tap, tape snap/confetti pop."
+    },
+    {
+      "requirement": "Last frame composition matches the first for replay",
+      "pass": true,
+      "evidence": "H.264 decoded endpoint MAE 1.25934; first/final camera framing and pose are shared."
+    },
+    {
+      "requirement": "Original Mara GLB and generator unchanged (hash check)",
+      "pass": true,
+      "evidence": [
+        {
+          "file": "multisport-short/clay-preview/seamless-mara.glb",
+          "head_blob": "59c85aa0632837e44d77e5a1f03fb61d2f5abcf4",
+          "working_blob": "59c85aa0632837e44d77e5a1f03fb61d2f5abcf4",
+          "unchanged": true
+        },
+        {
+          "file": "multisport-short/clay-preview/seamless-athlete.mjs",
+          "head_blob": "6a07b08b69aa0f265e6305c3bbe5271137666fe1",
+          "working_blob": "6a07b08b69aa0f265e6305c3bbe5271137666fe1",
+          "unchanged": true
+        }
+      ]
+    }
+  ],
+  "visual_review": "Run poses remain continuous across repeated frames; title and subtitles stay inside the 140 px side safe zone; final title clears the high-five after the end-card revision.",
+  "limitations": [
+    "Full-resolution skin stretch and collision limits remain unverified.",
+    "Reference stills requested by the brief were not supplied; Gate 3 follows the written sections 1–8."
+  ],
+  "pass": true
+}

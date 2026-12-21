@@ -1,0 +1,30 @@
+{
+  "file": "life-in-three-paces-v6.mp4",
+  "duration_seconds": 32,
+  "voice": "af_heart",
+  "logical_voice_lines": 6,
+  "rendered_voice_segments": 7,
+  "voice_pitch_semitones": 1,
+  "voice_generation_speed": 1.1,
+  "voice_reverb": "aecho, 2.5% return",
+  "music_duck_db": 6,
+  "music_bpm": 120,
+  "music_key": "D major",
+  "master_target_lufs": -14,
+  "required_sound_effects": [
+    "goggle snap",
+    "starting horn",
+    "dive splash",
+    "underwater muffle",
+    "water drip",
+    "helmet click",
+    "two whip-pan whooshes",
+    "freewheel/chain whirr",
+    "shoe slap",
+    "crowd cheer",
+    "heartbeat",
+    "shoulder tap",
+    "tape snap/confetti pop"
+  ],
+  "integrated_loudness_measurement": "Measured on the final AAC mux with ffmpeg ebur128; see gate3-acceptance-v6.json."
+}

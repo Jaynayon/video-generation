@@ -1,0 +1,149 @@
+{
+  "file": "life-in-three-paces-v6.mp4",
+  "duration_seconds": 32,
+  "resolution": "1080x1920",
+  "fps": 24,
+  "decoded_frames": 768,
+  "video_codec": "H.264",
+  "audio_codec": "AAC",
+  "audio_sample_rate_hz": 48000,
+  "audio_channels": 2,
+  "shot_count": 14,
+  "cut_frames": [
+    36,
+    72,
+    132,
+    180,
+    228,
+    300,
+    360,
+    408,
+    432,
+    504,
+    576,
+    624,
+    696
+  ],
+  "hard_cuts_on_12_frame_grid": true,
+  "luminance_measurement": {
+    "method": "Rec.709 weighted sRGB after H.264 decode; 270x480 area sample per frame",
+    "targets": "S01–S10 and S12–S14: mean 0.55–0.65; S11: mean >=0.45; below 0.08 luminance <3%",
+    "shots": {
+      "S01": {
+        "frames": 36,
+        "mean_luminance": 0.6361,
+        "pixels_below_0_08_percent": 0.093,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S02": {
+        "frames": 36,
+        "mean_luminance": 0.5842,
+        "pixels_below_0_08_percent": 0.015,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S03": {
+        "frames": 60,
+        "mean_luminance": 0.6132,
+        "pixels_below_0_08_percent": 0.086,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S04": {
+        "frames": 48,
+        "mean_luminance": 0.6121,
+        "pixels_below_0_08_percent": 0.261,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S05": {
+        "frames": 48,
+        "mean_luminance": 0.6131,
+        "pixels_below_0_08_percent": 0.024,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S06": {
+        "frames": 72,
+        "mean_luminance": 0.6465,
+        "pixels_below_0_08_percent": 0.011,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S07": {
+        "frames": 60,
+        "mean_luminance": 0.6134,
+        "pixels_below_0_08_percent": 0.142,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S08": {
+        "frames": 48,
+        "mean_luminance": 0.6453,
+        "pixels_below_0_08_percent": 0.006,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S09": {
+        "frames": 24,
+        "mean_luminance": 0.6159,
+        "pixels_below_0_08_percent": 0.133,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S10": {
+        "frames": 72,
+        "mean_luminance": 0.6437,
+        "pixels_below_0_08_percent": 0.139,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S11": {
+        "frames": 72,
+        "mean_luminance": 0.6754,
+        "pixels_below_0_08_percent": 0.098,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S12": {
+        "frames": 48,
+        "mean_luminance": 0.6092,
+        "pixels_below_0_08_percent": 0.16,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S13": {
+        "frames": 72,
+        "mean_luminance": 0.6349,
+        "pixels_below_0_08_percent": 0.109,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      },
+      "S14": {
+        "frames": 72,
+        "mean_luminance": 0.6228,
+        "pixels_below_0_08_percent": 0.114,
+        "mean_target_pass": true,
+        "dark_pixel_target_pass": true
+      }
+    }
+  },
+  "loopback": {
+    "comparison": "Decoded first and final frame, area sampled to 270x480; tolerance allows H.264 quantization",
+    "mean_absolute_channel_error": 1.25934,
+    "max_channel_error": 225,
+    "pass": true
+  },
+  "audio": {
+    "integrated_lufs": -14.1,
+    "true_peak_dbfs": -2.2,
+    "no_clipping": true
+  },
+  "visual_review": "Run poses remain continuous across repeated frames; title and subtitles stay inside the 140 px side safe zone; final title clears the high-five after the end-card revision.",
+  "limitations": [
+    "Full-resolution skin stretch and collision limits remain unverified.",
+    "Reference stills requested by the brief were not supplied; Gate 3 follows the written sections 1–8."
+  ],
+  "pass": true
+}
