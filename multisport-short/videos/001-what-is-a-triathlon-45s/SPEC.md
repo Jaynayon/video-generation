@@ -35,7 +35,7 @@ This table describes the current export. Use the project direction settings to g
 - Mara uses the approved model at the established scale and proportions.
 - Shared run, swim and cycling inputs resolve from the multisport project root.
 - Keep the three disciplines understandable at vertical-phone size and keep titles/captions in the safe area.
-- Report known fit or skin-validation limitations from the root `PROJECT-STATE.md` when evaluating new motion.
+- Report known fit or skin-validation limitations from the project `PROJECT-STATE.md` when evaluating new motion.
 
 ## Build and source
 

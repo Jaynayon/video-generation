@@ -25,4 +25,4 @@ Follow [`WORKFLOW.md`](WORKFLOW.md) for every new video. In short:
 
 ## Current workspace state
 
-The current registered project is `multisport-short/`. Its creative and voice settings are in `multisport-short/PROJECT-DIRECTION.md`; its local workflow and protected assets are documented in `multisport-short/AGENTS.md`. The existing root `PROJECT-STATE.md` is its current checkpoint. New project types should use their own project folder and local settings, instructions and state, then be added to `VIDEO-GENERATION.md`.
+The current registered project is `multisport-short/`. Its creative and voice settings are in `multisport-short/PROJECT-DIRECTION.md`; its local workflow and protected assets are documented in `multisport-short/AGENTS.md`. `multisport-short/PROJECT-STATE.md` is its current checkpoint. New project types should use their own project folder and local settings, instructions and state, then be added to `VIDEO-GENERATION.md`.

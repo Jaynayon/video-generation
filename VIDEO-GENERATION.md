@@ -6,7 +6,7 @@ This file is the workspace index for multiple video projects and their configura
 
 | Project | Type | Project guide | Direction settings | Video catalog | Current state |
 | --- | --- | --- | --- | --- |
-| `multisport-short/` | Animated multisport explainer | [`multisport-short/README.md`](multisport-short/README.md) | [`multisport-short/PROJECT-DIRECTION.md`](multisport-short/PROJECT-DIRECTION.md) | [`multisport-short/videos/README.md`](multisport-short/videos/README.md) | [`PROJECT-STATE.md`](PROJECT-STATE.md) |
+| `multisport-short/` | Animated multisport explainer | [`multisport-short/README.md`](multisport-short/README.md) | [`multisport-short/PROJECT-DIRECTION.md`](multisport-short/PROJECT-DIRECTION.md) | [`multisport-short/videos/README.md`](multisport-short/videos/README.md) | [`multisport-short/PROJECT-STATE.md`](multisport-short/PROJECT-STATE.md) |
 
 When a new project type is added, give it a dedicated folder and a `PROJECT-DIRECTION.md`, then add a row here. Examples could include creator content, horror or comedy; their tone and voice settings belong to those projects rather than the workspace-wide defaults.
 
@@ -25,11 +25,11 @@ When a new project type is added, give it a dedicated folder and a `PROJECT-DIRE
 | `<project>/design-kit/` | Project-level print and texture utilities; current scope is described by its README |
 | `<project>/src/` | Project-specific rendering engine and compositions |
 | `<project>/videos/` | Numbered packages for video deliverables of every format |
-| `PROJECT-STATE.md` | Current multisport checkpoint, approved assets, known issues and next steps |
+| `<project>/PROJECT-STATE.md` | Current project state only: active work, approved assets, known limits and next step |
 | `<video package>/BRIEF.md` and shot list | Requirements for one specific deliverable |
 | `<video package>/STATUS-HANDOFF.md` | That video's current stage, approvals and unverified items; current state only |
 
-The root `PROJECT-STATE.md` is the existing multisport checkpoint. Keep it in place. Future projects should keep their own state file in their project folder and register it here.
+Each project keeps its own state file in its project folder and registers it here.
 
 ## Video package location
 

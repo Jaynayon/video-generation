@@ -7,7 +7,6 @@ This folder contains the shared swim rig and stroke motion, recovery timing expe
 - `swim-rig.js` — swim pose and stroke cycle.
 - `swim-motion.js` — standalone browser motion review.
 - `swim-audit.mjs` and `swim-rig-report.md` — measurements and review notes.
-- `studies/triathlon-short/` — earlier swim animation studies and exports.
 - `mara-swim-*.mp4`, `swim-*.png`, and JSON reports — retained previews and evidence.
 
 ## Review

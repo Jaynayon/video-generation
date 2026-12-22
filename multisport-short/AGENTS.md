@@ -1,6 +1,6 @@
 # Multisport project guide
 
-The workspace root `AGENTS.md` applies here. Start with [`README.md`](README.md) for the project architecture and folder map. Use [`../VIDEO-GENERATION.md`](../VIDEO-GENERATION.md) for the workspace registry, [`PROJECT-DIRECTION.md`](PROJECT-DIRECTION.md) for creative and voice settings, and [`../PROJECT-STATE.md`](../PROJECT-STATE.md) for the current checkpoint.
+The workspace root `AGENTS.md` applies here. Start with [`README.md`](README.md) for the project architecture and folder map. Use [`../VIDEO-GENERATION.md`](../VIDEO-GENERATION.md) for the workspace registry, [`PROJECT-DIRECTION.md`](PROJECT-DIRECTION.md) for creative and voice settings, and [`PROJECT-STATE.md`](PROJECT-STATE.md) for the current checkpoint.
 
 ## Working conventions
 
@@ -24,10 +24,9 @@ The workspace root `AGENTS.md` applies here. Start with [`README.md`](README.md)
 - `videos/` is the catalog of numbered video deliverables. Each package contains its spec, video-specific build files, assets and output instructions; shared sport motion code lives in `animations/`. Every new deliverable, including a Short, Reel, or long-form video, gets the next stable numbered package here and an entry in `videos/README.md`.
 - `design-kit/` is a project-level print and UV texture toolkit. Its trisuit prototype has an unresolved Gate A failure and a first-pass Gate B compositor; see its status handoff for approval limits. Keep it separate from the character-model directory.
 - `src/` contains the Remotion engine and film compositions; it is separate from the shared character and sport animation library.
-- The older root planning notes are historical context. Use `PROJECT-DIRECTION.md` and `../PROJECT-STATE.md` for current direction and status.
 - `teardown/` is private reference material. Do not publish or redistribute it.
-- `PROJECT-DIRECTION.md` is the current creative and voice settings source. `DRAFTS.md`, `STYLE.md` and `ANIMATION-HANDOFF.md` contain earlier story, visual and animation studies.
-- Read `../PROJECT-STATE.md` before relying on older draft documents or historical previews.
+- `PROJECT-DIRECTION.md` is the current creative and voice settings source. `ANIMATION-HANDOFF.md` holds the running-animation brief and the external-object coverage rules.
+- Read `PROJECT-STATE.md` for the current state before relying on any package handoff or historical preview.
 
 ## Verification
 
