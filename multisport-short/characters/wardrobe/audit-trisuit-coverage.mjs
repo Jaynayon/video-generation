@@ -41,8 +41,9 @@ for(let i=0;i<p.count;i++){
   for(const [region,isCovered] of Object.entries(regions))if(isCovered)covered[region]++;
   if(!coveredHere)continue;
   coveredVertices++;
-  if(Math.abs(color.getX(i)-skin.r)<1e-4&&Math.abs(color.getY(i)-skin.g)<1e-4&&Math.abs(color.getZ(i)-skin.b)<1e-4)skinColorLeaks++;
+  // A per-pixel suit paints fabric in the shader; its vertex colours are skin by design.
+  if(!TRISUITS[suit].perPixel&&Math.abs(color.getX(i)-skin.r)<1e-4&&Math.abs(color.getY(i)-skin.g)<1e-4&&Math.abs(color.getZ(i)-skin.b)<1e-4)skinColorLeaks++;
 }
-const result={suit,covered,coveredVertices,skinColorLeaks};
+const result={suit,perPixel:Boolean(TRISUITS[suit].perPixel),covered,coveredVertices,skinColorLeaks};
 console.log(JSON.stringify(result,null,2));
 if(skinColorLeaks)process.exitCode=1;

@@ -1,16 +1,20 @@
 import * as T from 'three';
 
-// Garments are vertex-color presets on the approved continuous skinned mesh.
+// Garments are looks applied to the approved continuous skinned mesh.
 // No geometry or skin weights change when switching a suit.
-export const DEFAULT_TRISUIT = 'white-ink-gradient';
+// Most presets store one colour per vertex. A preset marked perPixel is drawn
+// by the fragment shader from each pixel's bind-pose position instead, so it
+// can carry dots, panels and lettering finer than the mesh triangles.
+export const DEFAULT_TRISUIT = 'triscript-uniform';
 export const TRISUITS = Object.freeze({
+  'triscript-uniform': Object.freeze({
+    label: 'TriScript uniform trisuit',
+    perPixel: true,
+    colors: Object.freeze({ white: 0xf7f5f0, ink: 0x121417, lightGray: 0xa9afb6 }),
+  }),
   'race-white-ink': Object.freeze({
     label: 'White and ink race trisuit',
     colors: Object.freeze({ white: 0xf8f2e4, ink: 0x182536, seam: 0x586778 }),
-  }),
-  'white-ink-gradient': Object.freeze({
-    label: 'White and ink gradient race trisuit',
-    colors: Object.freeze({ white: 0xf8f2e4, ink: 0x182536, lightGray: 0xd5dbe0, seam: 0x586778 }),
   }),
   'video-003-mara': Object.freeze({
     label: 'Video 003 Mara teal and coral trisuit',
@@ -152,68 +156,6 @@ const smooth = (a, b, x) => {
 };
 const mix = (a, b, t) => a.clone().lerp(b, t);
 
-function sampleWhiteInkGradientSuit(x, y, z, coverage) {
-  const skin = hexColor(0xa96340), white = hexColor(0xf8f2e4);
-  const ink = hexColor(0x182536), lightGray = hexColor(0xd5dbe0), seam = hexColor(0x586778);
-  const az = Math.abs(z);
-  if (y < -.95) return hexColor(0xf8f2e4);
-
-  const torso = coverage.torso > .18 && y <= .57;
-  const shorts = coverage.thigh > .2 && y >= -.54;
-  const sleeve = coverage.upperArm > .2;
-  if (!torso && !shorts && !sleeve) return skin;
-
-  // Flat mask pass: establish the major garment regions before adding graphics.
-  const torsoSide = torso && y > -.08 && y < .53 && Math.abs(az - .188) < .04;
-  const legSide = shorts && y <= .04 && Math.abs(az - .137) < .038;
-  const sidePanel = torsoSide || legSide;
-  const sideCenter = torsoSide ? .188 : .137;
-  const sidePipe = sidePanel && Math.abs(az - (sideCenter - .044)) < .0055;
-
-  let c = skin.clone();
-  if (torso) c = y < .105 ? ink.clone() : white.clone();
-  if (shorts) c = ink.clone();
-  if (sleeve) c = white.clone();
-  if (sidePanel) c = white.clone();
-  if (sidePipe) c = seam.clone();
-
-  // Nuance pass: a white-to-ink fade and perforation field across the torso.
-  if (torso && !sidePanel) c = mix(ink, white, smooth(.045, .325, y));
-  const frontBack = smooth(.105, .15, Math.abs(x));
-  const chestFade = torso && !sidePanel
-    ? smooth(.045, .105, y) * (1 - smooth(.285, .365, y)) * frontBack
-    : 0;
-  const dotX = Math.abs(Math.sin(az * 118) * Math.cos(y * 87));
-  const dotZ = Math.abs(Math.sin(x * 132 + y * 19));
-  const dots = smooth(.75, .93, dotX * dotZ) * chestFade;
-  c = mix(c, y < .17 ? white : ink, dots * .68);
-
-  // Reflective shoulder slashes echo the reference's panel direction without its branding.
-  const shoulderOne = Math.exp(-Math.pow((y - (.492 - .30 * az)) / .012, 2));
-  const shoulderTwo = Math.exp(-Math.pow((y - (.454 - .30 * az)) / .012, 2));
-  const shoulderBands = torso * frontBack * Math.max(shoulderOne, shoulderTwo) * (sidePanel ? .2 : 1);
-  c = mix(c, lightGray, shoulderBands * .82);
-
-  // Short sleeve cuff and short-leg hem are narrow fabric accents.
-  const cuff = sleeve * Math.exp(-Math.pow((az - .492) / .014, 2));
-  c = mix(c, lightGray, cuff * .72);
-  const hem = shorts * Math.exp(-Math.pow((y + .505) / .012, 2));
-  c = mix(c, lightGray, hem * .65);
-
-  // Keep a fine front zipper and understated rear pocket seam in the color pass.
-  const front = smooth(.105, .15, x);
-  const zipper = torso * front * Math.exp(-Math.pow(z / .007, 2)) * smooth(.18, .22, y);
-  c = mix(c, seam, zipper * .78);
-  const back = smooth(.105, .15, -x);
-  const pocketTop = torso * back * (1 - smooth(.13, .16, az)) * Math.exp(-Math.pow((y - .035) / .008, 2));
-  const pocketSides = torso * back * (1 - smooth(.13, .16, az))
-    * smooth(-.035, -.015, y) * (1 - smooth(.045, .065, y))
-    * Math.exp(-Math.pow((az - .064) / .005, 2));
-  c = mix(c, seam, Math.max(pocketTop, pocketSides) * .72);
-
-  return c;
-}
-
 function sampleVideo003Suit(suit, x, y, z, coverage) {
   const skin = hexColor(0xa96340), teal = hexColor(0x2a9d8f);
   const coral = hexColor(0xe76f51), ink = hexColor(0x264653), cream = hexColor(0xfff4e0);
@@ -253,7 +195,6 @@ function sampleSuit(suit, x, y, z, coverage) {
   const sleeveT = coverage.upperArm > .2 ? 1 : 0;
   if (!torsoT && !legT && !sleeveT) return skin;
 
-  if (suit === 'white-ink-gradient') return sampleWhiteInkGradientSuit(x, y, z, coverage);
   if (suit === 'video-003-mara' || suit === 'video-003-kai') {
     return sampleVideo003Suit(suit, x, y, z, coverage);
   }
@@ -318,9 +259,234 @@ function sampleSuit(suit, x, y, z, coverage) {
   return c;
 }
 
+// --- Per-pixel suit ----------------------------------------------------------
+// The TriScript uniform is drawn in the fragment shader. Each pixel reads its
+// bind-pose position (the mesh's own position attribute, before skinning), so
+// the artwork is as sharp as the screen and stays attached to the body in any
+// pose. Vertex colours only carry skin and shoes. No UV atlas is involved.
+const SUIT_NECK_Y = .57, SUIT_HEM_Y = -.54, SUIT_SLEEVE_Z = .43; // garment cut lines, bind-pose units
+const PROFILE_BINS = 48, PROFILE_Y0 = -.62, PROFILE_Y1 = .60;    // height range of the body profile
+
+let suitMasks = null;
+// White artwork on black, read by the shader as a mask. Built on first render,
+// so importing this module needs no canvas (Node audits stay usable).
+function suitMaskTextures(renderer) {
+  if (suitMasks) return suitMasks;
+  const finish = canvas => {
+    const t = new T.CanvasTexture(canvas);
+    t.colorSpace = T.NoColorSpace;
+    t.wrapS = t.wrapT = T.ClampToEdgeWrapping;
+    t.minFilter = T.LinearMipmapLinearFilter;
+    t.anisotropy = renderer?.capabilities?.getMaxAnisotropy?.() || 1;
+    return t;
+  };
+  const word = document.createElement('canvas'); word.width = 1024; word.height = 200;
+  let g = word.getContext('2d');
+  g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 200);
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.font = 'italic 800 168px "Segoe UI","Arial",sans-serif';
+  g.fillText('TriScript', 512, 152, 960);
+  const mark = document.createElement('canvas'); mark.width = 128; mark.height = 128;
+  g = mark.getContext('2d');
+  g.fillStyle = '#000'; g.fillRect(0, 0, 128, 128); g.fillStyle = '#fff';
+  for (const x of [22, 62]) {
+    g.beginPath(); g.moveTo(x + 26, 14); g.lineTo(x + 48, 14); g.lineTo(x + 18, 114); g.lineTo(x - 4, 114);
+    g.closePath(); g.fill();
+  }
+  suitMasks = { word: finish(word), mark: finish(mark) };
+  return suitMasks;
+}
+
+// Garment coverage per vertex (torso, upper arm, thigh skin weight) and three
+// body measurements per height band: half-width, depth centre, leg centre.
+function measureSuitBody(mesh) {
+  const g = mesh.geometry, p = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight;
+  const groups = mesh.skeleton.bones.map(b => b.name === 'Pelvis' || b.name === 'Chest' ? 0
+    : /^UpperArm/.test(b.name) ? 1 : /^Thigh/.test(b.name) ? 2 : -1);
+  const N = PROFILE_BINS, cov = new Float32Array(p.count * 3);
+  const sil = new Float32Array(N).fill(-1), xmin = new Float32Array(N).fill(9), xmax = new Float32Array(N).fill(-9);
+  const legIn = new Float32Array(N).fill(9), legOut = new Float32Array(N).fill(-1);
+  for (let i = 0; i < p.count; i++) {
+    for (let j = 0; j < si.itemSize; j++) {
+      const k = groups[si.array[i * si.itemSize + j]];
+      if (k >= 0) cov[i * 3 + k] += sw.array[i * sw.itemSize + j];
+    }
+    const torso = cov[i * 3], arm = cov[i * 3 + 1], thigh = cov[i * 3 + 2];
+    if (torso < .18 && thigh < .2) continue;
+    const b = Math.round((p.getY(i) - PROFILE_Y0) / (PROFILE_Y1 - PROFILE_Y0) * (N - 1));
+    if (b < 0 || b >= N) continue;
+    const x = p.getX(i), az = Math.abs(p.getZ(i));
+    // Depth centre comes from the middle of the body, so the arms cannot skew it.
+    if (az < .12) { xmin[b] = Math.min(xmin[b], x); xmax[b] = Math.max(xmax[b], x); }
+    if (arm > .05) continue;
+    sil[b] = Math.max(sil[b], az);
+    if (thigh > torso) { legIn[b] = Math.min(legIn[b], az); legOut[b] = Math.max(legOut[b], az); }
+  }
+  const fill = (a, ok) => {
+    let last = null;
+    for (let i = 0; i < N; i++) { if (ok(a[i])) last = a[i]; else if (last !== null) a[i] = last; }
+    last = null;
+    for (let i = N - 1; i >= 0; i--) { if (ok(a[i])) last = a[i]; else if (last !== null) a[i] = last; }
+    return a;
+  };
+  const blur = a => Float32Array.from(a, (v, i) => (a[Math.max(0, i - 1)] + 2 * v + a[Math.min(N - 1, i + 1)]) / 4);
+  const xc = new Float32Array(N), legZ = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    xc[i] = xmax[i] >= xmin[i] ? (xmin[i] + xmax[i]) / 2 : NaN;
+    legZ[i] = legOut[i] >= legIn[i] ? (legIn[i] + legOut[i]) / 2 : NaN;
+  }
+  g.setAttribute('suitCov', new T.BufferAttribute(cov, 3));
+  return {
+    sil: blur(fill(sil, v => v >= 0)),
+    xc: blur(fill(xc, v => !Number.isNaN(v))),
+    legZ: blur(fill(legZ, v => !Number.isNaN(v))),
+  };
+}
+
+const TRISCRIPT_SUIT_GLSL = /* glsl */`
+uniform sampler2D uSuitWord,uSuitMark;
+uniform vec3 uSuitWhite,uSuitInk,uSuitGray;
+uniform vec3 uSuitCut;                   // neck y, leg hem y, sleeve end |z|
+uniform float uSuitSil[${PROFILE_BINS}],uSuitXc[${PROFILE_BINS}],uSuitLegZ[${PROFILE_BINS}];
+varying vec3 vSuitRest;varying vec3 vSuitRestN;varying vec3 vSuitCov;
+const float SUIT_CELL=.007;              // halftone dot pitch in bind-pose units
+const float SUIT_TORSO_R=.14023;         // 89 dot columns wrap the torso with no seam
+float suitBox(vec2 uv){return step(0.,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);}
+float suitWord(vec2 uv){return texture2D(uSuitWord,uv).r*suitBox(uv);}
+float suitMark(vec2 uv){return texture2D(uSuitMark,uv).r*suitBox(uv);}
+vec4 triscriptSuit(vec3 p,vec3 n,vec3 cov){
+  float az=abs(p.z),sgn=p.z<0.?-1.:1.;
+  bool torsoM=cov.x>.18&&p.y<=uSuitCut.x;
+  bool thighM=cov.z>.2&&p.y>=uSuitCut.y;
+  bool sleeveM=cov.y>.2&&az<uSuitCut.z;
+  if(!(torsoM||thighM||sleeveM))return vec4(0.);
+  float t=clamp((p.y-(${PROFILE_Y0.toFixed(3)}))/(${(PROFILE_Y1 - PROFILE_Y0).toFixed(3)}),0.,1.)*${(PROFILE_BINS - 1).toFixed(1)};
+  int i=int(min(floor(t),${(PROFILE_BINS - 2).toFixed(1)}));float f=t-float(i);
+  float sil=mix(uSuitSil[i],uSuitSil[i+1],f),xc=mix(uSuitXc[i],uSuitXc[i+1],f),legZ=mix(uSuitLegZ[i],uSuitLegZ[i+1],f);
+  bool arm=cov.y>max(cov.x,cov.z);
+  bool leg=!arm&&cov.z>cov.x;
+  bool body=!arm&&!leg;
+  float px=max(length(dFdx(p)),length(dFdy(p)));   // size of one pixel on the body
+
+  // 1. Tone: how much ink the fabric carries here, before it is screened into dots.
+  float tone=0.;vec2 st=vec2(0.);
+  if(leg){tone=smoothstep(uSuitCut.y-.05,uSuitCut.y+.14,p.y);st=vec2(atan(az-legZ,p.x-xc)*.09,p.y);}
+  else if(body){float side=min(az/max(sil,.12),1.);tone=1.-smoothstep(.02,.24,p.y-.035*side*side);st=vec2(atan(p.z,p.x-xc)*SUIT_TORSO_R,p.y);}
+
+  // 2. Halftone screen: dots grow until they merge. Where dots would be smaller
+  //    than a pixel, fall back to the plain tone so distant shots do not shimmer.
+  vec2 q=mat2(.7071,-.7071,.7071,.7071)*st/SUIT_CELL;
+  float h=(cos(6.2832*q.x)+cos(6.2832*q.y))*.25+.5;
+  float fine=px/SUIT_CELL;
+  float k=smoothstep(-1.6*fine,1.6*fine,tone-h);
+  k=mix(k,tone,smoothstep(.3,.65,fine));
+  k=tone<=.002?0.:tone>=.998?1.:k;
+
+  // 3. White side panel from under the arm to the leg hem.
+  float hw=mix(.044,.032,smoothstep(-.18,.05,p.y))*(1.-smoothstep(.24,.40,p.y));
+  float pc=xc+mix(.012,0.,smoothstep(-.18,.05,p.y));
+  bool outer=leg?az>legZ:az>.55*sil;
+  float panel=(!arm&&outer)?1.-smoothstep(hw-px,hw+px,abs(p.x-pc)):0.;
+  k=mix(k,0.,panel);
+  vec3 col=mix(uSuitWhite,uSuitInk,k);
+
+  // 4. Three tapered reflective slashes on each shoulder, front and back.
+  if(body){
+    float taper=smoothstep(.025,.10,az)*(1.-smoothstep(.125,.14,az));
+    float s=p.y+az,th=.014*taper;
+    float d=min(min(abs(s-.575),abs(s-.530)),abs(s-.485));
+    float bars=taper>0.?(1.-smoothstep(th-px,th+px,d))*(1.-panel):0.;
+    col=mix(col,uSuitGray,bars*.9*(1.-k));
+  }
+
+  bool front=p.x>xc;
+  if(body&&front){
+    // 5. Front zip and chest wordmark. Seen from the front, screen right is -Z.
+    float zip=(1.-smoothstep(.0032-px,.0032+px,az))*step(-.12,p.y);
+    col=mix(col,uSuitInk,zip);
+    const float W=.16;float H=W*200./1024.;
+    col=mix(col,uSuitInk,suitWord(vec2((.5*W-p.z)/W,(p.y-.355)/H)));
+  }
+  if(body&&!front){
+    // 6. Back: small white wordmark on the pocket, dark mark between the shoulders.
+    const float W=.09;float H=W*200./1024.;
+    col=mix(col,uSuitWhite,suitWord(vec2((p.z+.5*W)/W,(p.y-.015)/H)));
+    col=mix(col,uSuitInk,suitMark(vec2((p.z+.02)/.04,(p.y-.46)/.04)));
+  }
+  if(!arm&&panel>0.){
+    // 7. Vertical wordmark on each side panel, reading upward from outside.
+    const float L=.30;float H=L*200./1024.;
+    col=mix(col,uSuitInk,panel*suitWord(vec2((p.y+.45)/L,.5-sgn*(p.x-pc)/H)));
+  }
+  if(arm&&p.z<0.&&n.y>.25){
+    // 8. Mark on the left sleeve. The top of the bind-pose arm faces outward once the arm hangs.
+    col=mix(col,uSuitInk,suitMark(vec2(.5-(p.x-xc-.012)/.04,.5+(p.z+.335)/.04)));
+  }
+  if(leg&&front&&p.z>0.){
+    // 9. White mark on the front of the right thigh, above the fade.
+    col=mix(col,uSuitWhite,suitMark(vec2(.5-(p.z-legZ-.012)/.04,.5+(p.y-uSuitCut.y-.19)/.04)));
+  }
+  return vec4(col,1.);
+}`;
+
+const plainCompile = T.Material.prototype.onBeforeCompile;
+const plainCacheKey = T.Material.prototype.customProgramCacheKey;
+function clearPerPixelSuit(material) {
+  if (!material.userData.perPixelSuit) return;
+  material.onBeforeCompile = plainCompile;
+  material.customProgramCacheKey = plainCacheKey;
+  delete material.userData.perPixelSuit;
+  material.needsUpdate = true;
+}
+
+function applyPerPixelSuit(mesh, suit, { skin, keep }) {
+  const palette = TRISUITS[suit].colors, profile = measureSuitBody(mesh);
+  const p = mesh.geometry.attributes.position;
+  let color = mesh.geometry.attributes.color;
+  const stored = keep && color && color.count === p.count ? color.array.slice() : null;
+  if (!color || color.count !== p.count) {
+    color = new T.BufferAttribute(new Float32Array(p.count * 3), 3);
+    mesh.geometry.setAttribute('color', color);
+  }
+  // Skin everywhere above the shoes, so no fabric colour bleeds across a hem.
+  const skinColor = hexColor(skin === null ? 0xa96340 : skin), shoe = hexColor(0xf8f2e4);
+  for (let i = 0; i < p.count; i++) {
+    if (stored && keep(p.getX(i), p.getY(i), p.getZ(i))) {
+      color.setXYZ(i, stored[i * 3], stored[i * 3 + 1], stored[i * 3 + 2]);
+    } else {
+      const c = p.getY(i) < -.95 ? shoe : skinColor;
+      color.setXYZ(i, c.r, c.g, c.b);
+    }
+  }
+  color.needsUpdate = true;
+  const material = mesh.material;
+  material.vertexColors = true;
+  material.onBeforeCompile = (shader, renderer) => {
+    const masks = suitMaskTextures(renderer);
+    Object.assign(shader.uniforms, {
+      uSuitWord: { value: masks.word }, uSuitMark: { value: masks.mark },
+      uSuitWhite: { value: hexColor(palette.white) }, uSuitInk: { value: hexColor(palette.ink) },
+      uSuitGray: { value: hexColor(palette.lightGray) },
+      uSuitCut: { value: new T.Vector3(SUIT_NECK_Y, SUIT_HEM_Y, SUIT_SLEEVE_Z) },
+      uSuitSil: { value: profile.sil }, uSuitXc: { value: profile.xc }, uSuitLegZ: { value: profile.legZ },
+    });
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute vec3 suitCov;varying vec3 vSuitRest;varying vec3 vSuitRestN;varying vec3 vSuitCov;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSuitRest=position;vSuitRestN=normal;vSuitCov=suitCov;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\n' + TRISCRIPT_SUIT_GLSL)
+      .replace('#include <color_fragment>', '#include <color_fragment>\n{vec4 suitPaint=triscriptSuit(vSuitRest,normalize(vSuitRestN),vSuitCov);diffuseColor.rgb=mix(diffuseColor.rgb,suitPaint.rgb,suitPaint.a);}');
+  };
+  material.customProgramCacheKey = () => `per-pixel-suit:${suit}:v1`;
+  material.userData.perPixelSuit = suit;
+  material.needsUpdate = true;
+}
+
 // options.skin: hex colour for uncovered skin (default is Mara's tone).
 // options.keep(x, y, z): return true for bind-pose vertices that keep the
 // colour already stored in the mesh, such as shoes.
+// A per-pixel suit lives on the mesh material. Code that clones that material
+// must copy onBeforeCompile and customProgramCacheKey to the clone.
 export function applyTrisuit(root, suit = DEFAULT_TRISUIT, { skin = null, keep = null } = {}) {
   if (!TRISUITS[suit]) throw new Error(`Unknown trisuit: ${suit}`);
   let updated = 0;
@@ -332,6 +498,12 @@ export function applyTrisuit(root, suit = DEFAULT_TRISUIT, { skin = null, keep =
     if (!skinIndex || !skinWeight || !object.skeleton) {
       throw new Error('MaraContinuous needs skin weights to place trisuit coverage');
     }
+    if (TRISUITS[suit].perPixel) {
+      applyPerPixelSuit(object, suit, { skin, keep });
+      updated++;
+      return;
+    }
+    clearPerPixelSuit(object.material);
     const boneGroups = object.skeleton.bones.map(bone => ({
       torso: bone.name === 'Pelvis' || bone.name === 'Chest',
       upperArm: /^UpperArm/.test(bone.name),

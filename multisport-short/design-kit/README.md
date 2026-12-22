@@ -10,7 +10,7 @@
 
 ## Current trisuit prototype
 
-- `white-ink-gradient` is the default white and ink trisuit.
+- `triscript-uniform` is the default trisuit. It is drawn per pixel in bind-pose space by `characters/wardrobe/wardrobe.js` and does not use the UV atlas or this kit.
 - `race-white-ink` remains available as the original white and ink preset.
 - `teal-coral` remains available as the alternate trisuit. Its current detailed baked version is `mara-suit-derived.glb` and can be selected in the cycling viewer with `?suit=baked`.
 - `video-003-mara` and `video-003-kai` reproduce the two flat-mask colorways from Video 003.

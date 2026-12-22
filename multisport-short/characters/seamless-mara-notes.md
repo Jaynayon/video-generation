@@ -9,11 +9,12 @@ pose clips.
 ## Athlete wardrobe
 
 `seamless-mara.glb` carries the original white and ink race colors. The runtime
-wardrobe now defaults to the white and ink gradient trisuit (`white-ink-gradient`);
+wardrobe now defaults to the TriScript uniform trisuit (`triscript-uniform`), which the
+body material's shader draws per pixel from bind-pose position;
 the original white and ink (`race-white-ink`), teal and coral (`teal-coral`),
 and both Video 003 flat-mask colorways (`video-003-mara`, `video-003-kai`) remain
-available as presets. These looks recolor the continuous mesh's vertex colors;
-they do not add a clothing shell or change the mesh, rig, or skin weights.
+available as presets. Those looks recolor the continuous mesh's vertex colors. None of them
+adds a clothing shell or changes the mesh, rig, or skin weights.
 
 For a scene using Three.js, import `applyTrisuit` from `./wardrobe.js` and call
 `applyTrisuit(athleteRoot, 'teal-coral')` after loading the GLB to select the

@@ -20,13 +20,27 @@ direction:
   environment_response: 'Let water, wheels, road and ground visibly respond to Mara’s movement.'
   beat_density: 'Use roughly 16–20 intentional visual beats across 45 seconds as a starting target; adapt to narration and readability.'
   status: preferred
+  proposed_travelling_camera:
+    status: proposed
+    proposed_on: '2026-12-22'
+    test: 'videos/004-five-things-first-triathlon-65s/x-sequence-test-shotlist-v1.md'
+    beat_types: 'Hero beats hold 2–3 s on a full stroke, pedal or stride cycle. Insert beats run 0.4–0.8 s on a prop, a face or a point of contact.'
+    rhythm: 'Two to four inserts, then one hero hold. About 26–30 beats in 45 seconds; would replace the 16–20 beat_density target if approved.'
+    transitions: 'Inside one location, travel to the next beat with a fast motion-blurred camera move of 0.3–0.6 s. Between disciplines, use shape match cuts. Hard cuts only for a punchline or a time jump.'
+    camera_in_shot: 'One simple move per shot, usually a slow push-in or a track with the athlete. No orbits or crane descents.'
+    shot_size: 'Never two shots of the same size in a row; rotate wide, medium, extreme close-up and top-down.'
+    depth: 'Every wide and medium shot has a foreground layer such as a barrier, bike rack, buoy or crowd shoulder.'
+    chapter_light: 'Teal dawn for the swim, gold midday for the bike, coral late light for the run.'
+    captions: 'One to three words at a time, heavier weight with a dark outline, still in the lower third.'
+    bookend: 'Open on one strong object and return to it in the last frame.'
+    sets: 'Needs one connected race venue (beach, transition area, road, finish chute) instead of a separate set per shot.'
 visual:
   style: 'Warm clay 3D with soft continuous geometry, detailed but restrained sets, and believable athletic motion.'
   palette: 'Teal, coral, gold, ink and cream; preserve the established warm clay palette.'
   lead_model: 'characters/seamless-mara.glb'
   default_hair_color: '#171411'
   athlete_head: 'Keep all athlete heads smooth and earless. Hair, helmets and caps must cover the scalp at the crown, temples and back with no skin gaps or protrusions outside the intended edge. Exposed scalp is allowed only for an intentional bald/no-hair design; keep the face clear below the intended hairline or gear edge.'
-  default_suit: 'White and ink gradient race trisuit (white-ink-gradient)'
+  default_suit: 'TriScript uniform trisuit (triscript-uniform)'
   alternate_suit: 'Teal and coral; Video 003 Mara and Kai colorways are also available through characters/wardrobe/wardrobe.js'
   outline:
     treatment: 'Thin dark ink rim on visible athletes and bicycle meshes; no outline on scenery.'
@@ -88,9 +102,21 @@ Use match cuts to connect the disciplines where the shapes or actions support th
 
 The 16–20 beat count is a starting preference for a 45-second explainer, not a locked edit rule. Hold a shot longer when the action needs room; shorten it when the narration calls for a quick reveal.
 
+### Proposed: travelling camera and insert rhythm
+
+Proposed on 2026-12-22 and not approved. Until the user approves it, the settings above remain the default.
+
+The idea is a hybrid: keep realistic athletic motion as the anchor, and wrap it in a faster, insert-driven rhythm with a camera that travels between beats. It comes from a third reference, a 78.6-second story reel that runs roughly 55–60 beats (about 1.3 seconds each, median hold about 0.9 seconds) and joins most of them with motion-blurred camera moves through connected sets instead of cuts. Its simple characters can be read in under a second; ours cannot, so the hero holds stay long and the speed goes into inserts and transitions.
+
+The `proposed_travelling_camera` block in the settings lists the rules. Three things to know when applying it:
+
+- Hero holds of 2–3 seconds need narration slow enough to leave room for them. At Video 004's measured pace (about 160–178 words per minute) most hero holds come out near 1.5 seconds. The 130 words-per-minute target matters more under this approach, not less.
+- The travelling camera only works across physically connected sets. Budget for the connected venue before planning a film around it.
+- It is being tested on Video 004's transition-area sequence (X1–X4) before it becomes a default. If the user approves the test's look frame and motion, move these values into the main `direction`, `visual` and `captions` settings and remove this block.
+
 ## Visual identity
 
-Keep Mara recognizable and stage believable athletic motion. Use the warm clay look and established palette with restrained, detailed environments. Set default hair to neutral near-black (`#171411`) so it reads as natural black under clay lighting. Use the white and ink gradient race trisuit (`white-ink-gradient`) as the default; the original white and ink suit (`race-white-ink`), teal and coral suit (`teal-coral`), and Video 003 Mara and Kai colorways (`video-003-mara`, `video-003-kai`) remain available as presets. Apply the shared dark ink rim to visible athletes and bicycle meshes, while keeping scenery unoutlined.
+Keep Mara recognizable and stage believable athletic motion. Use the warm clay look and established palette with restrained, detailed environments. Set default hair to neutral near-black (`#171411`) so it reads as natural black under clay lighting. Use the TriScript uniform trisuit (`triscript-uniform`) as the default; the original white and ink suit (`race-white-ink`), teal and coral suit (`teal-coral`), and Video 003 Mara and Kai colorways (`video-003-mara`, `video-003-kai`) remain available as presets. Apply the shared dark ink rim to visible athletes and bicycle meshes, while keeping scenery unoutlined.
 
 The broader shoulder profile is proposed, not yet the approved model default. Candidate v1 mirrors the small shoulder width edits from Video 003's Gate 2 Kai model without applying Kai's separate 1.05 height scale. Keep the approved Mara GLB in use until the user reviews and approves the candidate. If approved, update the shared generator and default model reference so new characters inherit the same profile.
 

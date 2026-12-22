@@ -48,7 +48,7 @@ function ghost(on,bike){
  bike.group.traverse(o=>{
   if(!o.isMesh||!o.material||Array.isArray(o.material))return;
   if(!originals.has(o))originals.set(o,o.material);
-  if(on){if(o.material===originals.get(o))o.material=o.material.clone();o.material.transparent=true;o.material.opacity=.3;}
+  if(on){if(o.material===originals.get(o)){const m=originals.get(o);o.material=m.clone();o.material.onBeforeCompile=m.onBeforeCompile;o.material.customProgramCacheKey=m.customProgramCacheKey;}o.material.transparent=true;o.material.opacity=.3;}
   else o.material=originals.get(o);
  });
 }
