@@ -318,11 +318,14 @@ function sampleSuit(suit, x, y, z, coverage) {
   return c;
 }
 
-export function applyTrisuit(root, suit = DEFAULT_TRISUIT) {
+// options.skin: hex colour for uncovered skin (default is Mara's tone).
+// options.keep(x, y, z): return true for bind-pose vertices that keep the
+// colour already stored in the mesh, such as shoes.
+export function applyTrisuit(root, suit = DEFAULT_TRISUIT, { skin = null, keep = null } = {}) {
   if (!TRISUITS[suit]) throw new Error(`Unknown trisuit: ${suit}`);
   let updated = 0;
   root.traverse(object => {
-    if (!object.isSkinnedMesh || object.name !== 'MaraContinuous') return;
+    if (!object.isSkinnedMesh || !/^(Mara|Kai)Continuous/.test(object.name)) return;
     const p = object.geometry.attributes.position;
     const skinIndex = object.geometry.attributes.skinIndex;
     const skinWeight = object.geometry.attributes.skinWeight;
@@ -335,6 +338,7 @@ export function applyTrisuit(root, suit = DEFAULT_TRISUIT) {
       thigh: /^Thigh/.test(bone.name),
     }));
     let color = object.geometry.attributes.color;
+    const stored = keep && color && color.count === p.count ? color.array.slice() : null;
     if (!color || color.count !== p.count) {
       color = new T.BufferAttribute(new Float32Array(p.count * 3), 3);
       object.geometry.setAttribute('color', color);
@@ -379,6 +383,17 @@ export function applyTrisuit(root, suit = DEFAULT_TRISUIT) {
           }
         }
         for (let q = 0; q < 3; q++) color.setXYZ(i + q, c.r, c.g, c.b);
+      }
+    }
+    if (skin !== null || stored) {
+      const baseSkin = hexColor(0xa96340), ownSkin = skin === null ? baseSkin : hexColor(skin);
+      for (let i = 0; i < p.count; i++) {
+        if (stored && keep(p.getX(i), p.getY(i), p.getZ(i))) {
+          color.setXYZ(i, stored[i * 3], stored[i * 3 + 1], stored[i * 3 + 2]);
+        } else if (Math.abs(color.getX(i) - baseSkin.r) < 1e-5 && Math.abs(color.getY(i) - baseSkin.g) < 1e-5
+          && Math.abs(color.getZ(i) - baseSkin.b) < 1e-5) {
+          color.setXYZ(i, ownSkin.r, ownSkin.g, ownSkin.b);
+        }
       }
     }
     color.needsUpdate = true;

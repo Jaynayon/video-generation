@@ -3,7 +3,7 @@
 <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff4e0}canvas{display:block}</style>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
 </head><body><script type="module">
-import '/videos/003-life-in-three-paces-32s/direction/lookdev.js';
+import {setDefaultSuit} from '/render/runtime.js';setDefaultSuit('baked'); // this review was made on the video 003 suit
 for(let i=0;i<600&&!window.gate3Runtime;i++)await new Promise(r=>setTimeout(r,50));
 if(!window.gate3Runtime)throw new Error('Shared athlete runtime failed to load');
 const R=window.gate3Runtime,T=R.THREE,ctx=R.setupScene({cameraPosition:[3.2,.42,0],target:[0,.42,0],fov:34,exposure:1.12});

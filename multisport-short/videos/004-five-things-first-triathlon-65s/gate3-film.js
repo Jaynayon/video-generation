@@ -1,4 +1,4 @@
-import '../../videos/003-life-in-three-paces-32s/direction/lookdev.js';
+import '../../render/runtime.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
@@ -8,6 +8,8 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 for(let i=0;i<900&&!window.gate3Runtime;i++)await wait(100);
 if(!window.gate3Runtime)throw new Error('Shared Mara renderer did not load');
 const R=window.gate3Runtime,T=R.THREE,{W,H,C}=R,fps=24;
+// Suit for this video. Names are in characters/wardrobe/wardrobe.js; 'baked' is the video 003 teal and coral.
+R.setDefaultSuit(R.DEFAULT_TRISUIT);
 const shotlist=await fetch('/videos/004-five-things-first-triathlon-65s/shotlist-v1.json').then(r=>r.json());
 const narration=await fetch('/videos/004-five-things-first-triathlon-65s/narration-script.json').then(r=>r.json());
 const lineMap=new Map(shotlist.narration_lines.map(x=>[x.id,x]));

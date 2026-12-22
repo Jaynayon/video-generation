@@ -189,7 +189,7 @@ globalThis.FileReader=class{
  readAsDataURL(blob){blob.arrayBuffer().then(x=>{this.result='data:'+blob.type+';base64,'+Buffer.from(x).toString('base64');this.onloadend?.();});}
 };
 const glb=await new GLTFExporter().parseAsync(scene,{binary:true,animations:clips});
-const out=new URL('./kai-gate2-v5.glb',import.meta.url);
+const out=new URL('../../../characters/kai-gate2-v5.glb',import.meta.url);
 await fs.writeFile(out,Buffer.from(glb));
 console.log('Saved kai-gate2-v5.glb',count,'vertices');
 
