@@ -4,9 +4,9 @@ This file is the workspace index for multiple video projects and their configura
 
 ## Current projects
 
-| Project | Type | Direction settings | Video catalog | Current state |
+| Project | Type | Project guide | Direction settings | Video catalog | Current state |
 | --- | --- | --- | --- | --- |
-| `multisport-short/` | Animated multisport explainer | [`multisport-short/PROJECT-DIRECTION.md`](multisport-short/PROJECT-DIRECTION.md) | [`multisport-short/videos/README.md`](multisport-short/videos/README.md) | [`PROJECT-STATE.md`](PROJECT-STATE.md) |
+| `multisport-short/` | Animated multisport explainer | [`multisport-short/README.md`](multisport-short/README.md) | [`multisport-short/PROJECT-DIRECTION.md`](multisport-short/PROJECT-DIRECTION.md) | [`multisport-short/videos/README.md`](multisport-short/videos/README.md) | [`PROJECT-STATE.md`](PROJECT-STATE.md) |
 
 When a new project type is added, give it a dedicated folder and a `PROJECT-DIRECTION.md`, then add a row here. Examples could include creator content, horror or comedy; their tone and voice settings belong to those projects rather than the workspace-wide defaults.
 
@@ -16,12 +16,24 @@ When a new project type is added, give it a dedicated folder and a `PROJECT-DIRE
 | --- | --- |
 | `AGENTS.md` | Workspace-wide working rules and navigation |
 | `VIDEO-GENERATION.md` | Project registry and settings architecture |
+| `<project>/README.md` | Project architecture and folder navigation |
 | `<project>/PROJECT-DIRECTION.md` | Long-lived creative, directing, voice-over and delivery preferences |
 | `<project>/AGENTS.md` | Project instructions and pointers inherited by its subfolders |
+| `<project>/characters/` | Reusable character models, wardrobe and appearance work |
+| `<project>/animations/` | Shared animation systems, discipline studies, review tools and evidence |
+| `<project>/design-kit/` | Project-level print and texture utilities; current scope is described by its README |
+| `<project>/src/` | Project-specific rendering engine and compositions |
+| `<project>/videos/` | Numbered packages for video deliverables of every format |
 | `PROJECT-STATE.md` | Current multisport checkpoint, approved assets, known issues and next steps |
 | A project brief or shot plan | Requirements for one specific deliverable |
 
 The root `PROJECT-STATE.md` is the existing multisport checkpoint. Keep it in place. Future projects should keep their own state file in their project folder and register it here.
+
+## Video package location
+
+Every video deliverable belongs in its project's `videos/` folder, in its own numbered package. This applies to Shorts, Reels, long-form videos, and any other video format. Do not create format-specific sibling folders such as `shorts/` or `reels/`. Keep shared models, rigs, tools and studies in their dedicated project folders; keep each deliverable's brief, shot plan, source, assets, outputs and rebuild instructions together in its `videos/` package. Short preview renders that document a reusable animation system stay with that system as review evidence; they are not separate video deliverable packages.
+
+Existing pre-rule packages can remain at their recorded locations for historical continuity, but must not receive new deliverable work. Before resuming one, create/register its numbered package under `videos/` and migrate the active work while preserving the handoff and links.
 
 ## Settings format
 

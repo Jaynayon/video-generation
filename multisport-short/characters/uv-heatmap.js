@@ -1,0 +1,6 @@
+import * as T from 'three';
+const W=1500,H=1000,r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.setClearColor(0x1c2630);document.body.appendChild(r.domElement);
+const d=await(await fetch('/design-kit/uv-heatmap-data.json')).json(),g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(d.position,3));g.setAttribute('color',new T.Float32BufferAttribute(d.color,3));g.computeVertexNormals();const m=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));
+const panels=[['FRONT',[1,0,0],[0,0,0],[-.5,.42,0,.65]],['BACK',[-1,0,0],[0,0,0],[-.5,.42,0,.65]],['RIGHT',[0,0,1],[0,0,0],[-.5,.42,0,.65]],['LEFT',[0,0,-1],[0,0,0],[-.5,.42,0,.65]],['RIGHT SHOULDER',[1,0,0],[.04,.46,.3],[.55,.55,0,.25]],['RIGHT HIP',[1,0,0],[0,-.27,.13],[.4,.4,0,.3]]];
+for(let i=0;i<panels.length;i++){const [label,dir,target,box]=panels[i],x=i%3*500,y=Math.floor(i/3)*500;const scene=new T.Scene();scene.background=new T.Color(0x1c2630);scene.add(m);const cam=new T.OrthographicCamera(-box[0],box[0],box[1],-box[1],.01,20);cam.position.set(target[0]+dir[0]*4,target[1]+dir[1]*4,target[2]+dir[2]*4);cam.up.set(0,1,0);cam.lookAt(...target);r.setViewport(x,y,500,500);r.setScissor(x,y,500,500);r.setScissorTest(true);r.render(scene,cam);}
+window.heatImage=()=>r.domElement.toDataURL('image/png');window.heatReady=true;

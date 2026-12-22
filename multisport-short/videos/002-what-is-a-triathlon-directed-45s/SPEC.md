@@ -36,6 +36,6 @@ Rendered review export based on the current multisport direction settings. This 
 
 ## Shared inputs and revision notes
 
-The scene uses shared run, swim and cycling sources from `clay-preview/` and `cycling-study/`. The trisuit is applied to the existing mesh at runtime; no mesh or skin-weight changes are made in this package.
+The scene uses shared running, swimming, and cycling sources from `animations/` and character assets from `characters/`. The trisuit is applied to the existing mesh at runtime; no mesh or skin-weight changes are made in this package.
 
 The bike-to-run transition is communicated as a match cut from pedal rotation to a footfall. The current model does not animate an equipment change or shoe lacing, so the narration does not claim those actions occur on screen.

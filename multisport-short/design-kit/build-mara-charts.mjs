@@ -3,7 +3,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import fs from 'node:fs/promises';
 import {buildCharts,describeRegions,axisToRegionCentroid,diagnosticGeometry,fitRegionAxis,axisAngleDeg,stretchProfile,reassignByPlane} from './uvcharts.mjs';
-const root='../clay-preview/';
+const root='../characters/';
 const bytes=await fs.readFile(root+'seamless-mara.glb');
 const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
 let body;gltf.scene.traverse(o=>{if(o.isSkinnedMesh)body=o;});

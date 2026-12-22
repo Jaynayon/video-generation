@@ -1,0 +1,513 @@
+{
+  "title": "Short #2 Gate 2: New assets and gags",
+  "gate": "Gate 2",
+  "created_utc": "2026-12-22T04:40:16.832Z",
+  "source": "short2-5-things-first-tri-plan.md §6, §7, §9, §10, §11",
+  "clips": [
+    {
+      "file": "wetsuit-turntable-v6.mp4",
+      "frames": 96,
+      "duration_seconds": 4,
+      "video_codec": "h264",
+      "width": 810,
+      "height": 1440,
+      "fps": "24/1",
+      "audio_codec": null,
+      "sample_rate": null,
+      "channels": null
+    },
+    {
+      "file": "wetsuit-w1-w4-v6.mp4",
+      "frames": 144,
+      "duration_seconds": 6,
+      "video_codec": "h264",
+      "width": 810,
+      "height": 1440,
+      "fps": "24/1",
+      "audio_codec": null,
+      "sample_rate": null,
+      "channels": null
+    },
+    {
+      "file": "zip-cord-v6.mp4",
+      "frames": 108,
+      "duration_seconds": 4.5,
+      "video_codec": "h264",
+      "width": 810,
+      "height": 1440,
+      "fps": "24/1",
+      "audio_codec": null,
+      "sample_rate": null,
+      "channels": null
+    },
+    {
+      "file": "swim-crowd-v6.mp4",
+      "frames": 120,
+      "duration_seconds": 5,
+      "video_codec": "h264",
+      "width": 810,
+      "height": 1440,
+      "fps": "24/1",
+      "audio_codec": null,
+      "sample_rate": null,
+      "channels": null
+    },
+    {
+      "file": "transition-wide-v6.mp4",
+      "frames": 120,
+      "duration_seconds": 5,
+      "video_codec": "h264",
+      "width": 810,
+      "height": 1440,
+      "fps": "24/1",
+      "audio_codec": null,
+      "sample_rate": null,
+      "channels": null
+    },
+    {
+      "file": "brick-crackoff-v6.mp4",
+      "frames": 96,
+      "duration_seconds": 4,
+      "video_codec": "h264",
+      "width": 810,
+      "height": 1440,
+      "fps": "24/1",
+      "audio_codec": null,
+      "sample_rate": null,
+      "channels": null
+    },
+    {
+      "file": "r2-three-word-sound-v6.mp4",
+      "frames": 96,
+      "duration_seconds": 4,
+      "video_codec": "h264",
+      "width": 810,
+      "height": 1440,
+      "fps": "24/1",
+      "audio_codec": "aac",
+      "sample_rate": "48000",
+      "channels": 2
+    }
+  ],
+  "checks": [
+    {
+      "id": "wetsuit-turntable-v6.mp4:geometry",
+      "status": "pass",
+      "summary": "Clip frame count, 810×1440 geometry and 24 fps match the Gate 2 render spec.",
+      "evidence": {
+        "expected": {
+          "frames": 96,
+          "width": 810,
+          "height": 1440,
+          "fps": "24/1"
+        },
+        "actual": {
+          "frames": 96,
+          "width": 810,
+          "height": 1440,
+          "fps": "24/1"
+        }
+      }
+    },
+    {
+      "id": "wetsuit-turntable-v6.mp4:audio",
+      "status": "pass",
+      "summary": "Visual test clip is intentionally silent.",
+      "evidence": {
+        "expected_audio": false,
+        "actual_codec": null,
+        "sample_rate": null,
+        "channels": null
+      }
+    },
+    {
+      "id": "wetsuit-w1-w4-v6.mp4:geometry",
+      "status": "pass",
+      "summary": "Clip frame count, 810×1440 geometry and 24 fps match the Gate 2 render spec.",
+      "evidence": {
+        "expected": {
+          "frames": 144,
+          "width": 810,
+          "height": 1440,
+          "fps": "24/1"
+        },
+        "actual": {
+          "frames": 144,
+          "width": 810,
+          "height": 1440,
+          "fps": "24/1"
+        }
+      }
+    },
+    {
+      "id": "wetsuit-w1-w4-v6.mp4:audio",
+      "status": "pass",
+      "summary": "Visual test clip is intentionally silent.",
+      "evidence": {
+        "expected_audio": false,
+        "actual_codec": null,
+        "sample_rate": null,
+        "channels": null
+      }
+    },
+    {
+      "id": "zip-cord-v6.mp4:geometry",
+      "status": "pass",
+      "summary": "Clip frame count, 810×1440 geometry and 24 fps match the Gate 2 render spec.",
+      "evidence": {
+        "expected": {
+          "frames": 108,
+          "width": 810,
+          "height": 1440,
+          "fps": "24/1"
+        },
+        "actual": {
+          "frames": 108,
+          "width": 810,
+          "height": 1440,
+          "fps": "24/1"
+        }
+      }
+    },
+    {
+      "id": "zip-cord-v6.mp4:audio",
+      "status": "pass",
+      "summary": "Visual test clip is intentionally silent.",
+      "evidence": {
+        "expected_audio": false,
+        "actual_codec": null,
+        "sample_rate": null,
+        "channels": null
+      }
+    },
+    {
+      "id": "swim-crowd-v6.mp4:geometry",
+      "status": "pass",
+      "summary": "Clip frame count, 810×1440 geometry and 24 fps match the Gate 2 render spec.",
+      "evidence": {
+        "expected": {
+          "frames": 120,
+          "width": 810,
+          "height": 1440,
+          "fps": "24/1"
+        },
+        "actual": {
+          "frames": 120,
+          "width": 810,
+          "height": 1440,
+          "fps": "24/1"
+        }
+      }
+    },
+    {
+      "id": "swim-crowd-v6.mp4:audio",
+      "status": "pass",
+      "summary": "Visual test clip is intentionally silent.",
+      "evidence": {
+        "expected_audio": false,
+        "actual_codec": null,
+        "sample_rate": null,
+        "channels": null
+      }
+    },
+    {
+      "id": "transition-wide-v6.mp4:geometry",
+      "status": "pass",
+      "summary": "Clip frame count, 810×1440 geometry and 24 fps match the Gate 2 render spec.",
+      "evidence": {
+        "expected": {
+          "frames": 120,
+          "width": 810,
+          "height": 1440,
+          "fps": "24/1"
+        },
+        "actual": {
+          "frames": 120,
+          "width": 810,
+          "height": 1440,
+          "fps": "24/1"
+        }
+      }
+    },
+    {
+      "id": "transition-wide-v6.mp4:audio",
+      "status": "pass",
+      "summary": "Visual test clip is intentionally silent.",
+      "evidence": {
+        "expected_audio": false,
+        "actual_codec": null,
+        "sample_rate": null,
+        "channels": null
+      }
+    },
+    {
+      "id": "brick-crackoff-v6.mp4:geometry",
+      "status": "pass",
+      "summary": "Clip frame count, 810×1440 geometry and 24 fps match the Gate 2 render spec.",
+      "evidence": {
+        "expected": {
+          "frames": 96,
+          "width": 810,
+          "height": 1440,
+          "fps": "24/1"
+        },
+        "actual": {
+          "frames": 96,
+          "width": 810,
+          "height": 1440,
+          "fps": "24/1"
+        }
+      }
+    },
+    {
+      "id": "brick-crackoff-v6.mp4:audio",
+      "status": "pass",
+      "summary": "Visual test clip is intentionally silent.",
+      "evidence": {
+        "expected_audio": false,
+        "actual_codec": null,
+        "sample_rate": null,
+        "channels": null
+      }
+    },
+    {
+      "id": "r2-three-word-sound-v6.mp4:geometry",
+      "status": "pass",
+      "summary": "Clip frame count, 810×1440 geometry and 24 fps match the Gate 2 render spec.",
+      "evidence": {
+        "expected": {
+          "frames": 96,
+          "width": 810,
+          "height": 1440,
+          "fps": "24/1"
+        },
+        "actual": {
+          "frames": 96,
+          "width": 810,
+          "height": 1440,
+          "fps": "24/1"
+        }
+      }
+    },
+    {
+      "id": "r2-three-word-sound-v6.mp4:audio",
+      "status": "pass",
+      "summary": "The isolated R2 gag has stereo 48 kHz AAC sound.",
+      "evidence": {
+        "expected_audio": true,
+        "actual_codec": "aac",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    },
+    {
+      "id": "wetsuit_shell_offset",
+      "status": "pass",
+      "summary": "Derived wetsuit shell is pushed out 4 mm along the cloned body normals.",
+      "evidence": {
+        "min_m": 0.003999999809039973,
+        "max_m": 0.004000000162896672
+      }
+    },
+    {
+      "id": "wetsuit_shader_masks",
+      "status": "pass",
+      "summary": "W1 stuck-at-knee and W4 peel masks evaluate on the preserved weighted body mesh.",
+      "evidence": {
+        "original_body_preserved": true,
+        "w1": {
+          "covered_vertices": 6649,
+          "uncovered_vertices": 25283,
+          "total_vertices": 31932,
+          "shader_threshold": 0.24
+        },
+        "w4_start": {
+          "covered_vertices": 22254,
+          "uncovered_vertices": 9678,
+          "total_vertices": 31932,
+          "shader_threshold": 0.24
+        },
+        "w4_end": {
+          "covered_vertices": 10431,
+          "uncovered_vertices": 21501,
+          "total_vertices": 31932,
+          "shader_threshold": 0.24
+        }
+      }
+    },
+    {
+      "id": "earless_headwear_coverage",
+      "status": "pass",
+      "summary": "Run, bike and swim headwear metadata marks athletes earless and gives each covered scalp a fitted outer shell.",
+      "evidence": {
+        "run": {
+          "earless": true,
+          "scalp_coverage": "crown-side-rear",
+          "coverage_shells": 1
+        },
+        "swim": {
+          "earless": true,
+          "scalp_coverage": "forehead-hairline-crown-temples-back",
+          "coverage_shells": 1
+        },
+        "bike": {
+          "earless": true,
+          "scalp_coverage": "crown-side-rear",
+          "coverage_shells": 1
+        }
+      }
+    },
+    {
+      "id": "zip_anchor_and_segments",
+      "status": "pass",
+      "summary": "Eight fixed-length Verlet segments remain attached to the upper-back anchor with at least 8 mm clearance from the body.",
+      "evidence": {
+        "segments": 8,
+        "anchor_error_max_m": 0,
+        "segment_length_error_max_m": 2.2211399386407038e-14,
+        "back_clearance_min_m": 0.024999999999999994
+      }
+    },
+    {
+      "id": "zip_miss_and_grip",
+      "status": "pass",
+      "summary": "W2 misses within 3 cm; W4 holds within 2 cm without the hand crossing the cord centerline.",
+      "evidence": {
+        "w2_miss_m": [
+          0.026253198012234868,
+          0.02799986965616636
+        ],
+        "w4_grip_m": [
+          0.011251370576671922,
+          0.011999944138357076
+        ],
+        "hand_ik_reachable": true
+      }
+    },
+    {
+      "id": "swim_crowd",
+      "status": "pass",
+      "summary": "Thirty varied swimmers use six cap colours, ±15% speed and splash entries while remaining at least 0.4 m from Mara by centre distance.",
+      "evidence": {
+        "swimmers": 30,
+        "cap_colours": 6,
+        "speed_min": 0.854553567385301,
+        "speed_max": 1.1483422491233797,
+        "speed_spread_from_one": 0.14834224912337968,
+        "min_mara_crowd_center_distance_m": 0.8795870354125483,
+        "splash_entries": 75,
+        "splash_entry_events_last_update": 0
+      }
+    },
+    {
+      "id": "transition_wide",
+      "status": "pass",
+      "summary": "Transition-wide test includes 120 racked bikes, four colour variants, six row signs and a mount line.",
+      "evidence": {
+        "bike_count": 120,
+        "frame_colour_variants": 4,
+        "row_end_signs": 6,
+        "adjacent_colour_pairs_different": true,
+        "mount_line": true,
+        "all_bikes_racked": true
+      }
+    },
+    {
+      "id": "brick_crackoff",
+      "status": "pass",
+      "summary": "Twenty to thirty clay chunks spawn and bounce without crossing below the ground.",
+      "evidence": {
+        "chunk_count": 26,
+        "spawn_frame": 12,
+        "spawned": 26,
+        "minimum_ground_clearance_m": 0,
+        "gravity_m_s2": 9.81,
+        "restitution": 0.36
+      }
+    },
+    {
+      "id": "r2_three_word_timing",
+      "status": "pass",
+      "summary": "R2 heavy, wobbly and wrong actions retain their frame windows, with 0.5-second music stops before each word.",
+      "evidence": {
+        "word_start_frames": [
+          12,
+          34,
+          56
+        ],
+        "heavy": {
+          "anticipation": 2,
+          "thuds": [
+            4,
+            4,
+            4
+          ],
+          "hold": 8,
+          "camera_shake_frames": 2
+        },
+        "wobbly": {
+          "anticipation": 2,
+          "bend": 12,
+          "settle": 6
+        },
+        "wrong": {
+          "anticipation": 2,
+          "turnout": 6,
+          "look_down_hold": 12
+        },
+        "voice_offset_frames": 12,
+        "music_stop_frames": [
+          [
+            0,
+            12
+          ],
+          [
+            22,
+            34
+          ],
+          [
+            44,
+            56
+          ]
+        ],
+        "sfx_marks": [
+          14,
+          18,
+          22,
+          34,
+          56
+        ]
+      }
+    },
+    {
+      "id": "manual_visual_review",
+      "status": "pass",
+      "summary": "Reviewed the v6 Gate 2 contact sheet, the unchanged v5 headwear board, and the v6 W4 grip still. The shared run phase wraps cleanly across cycles; the arm pose no longer extrapolates out of range.",
+      "evidence": {
+        "contact_sheet": "qc-contact-v6.png",
+        "headwear_sheet": "../../../../videos/003-life-in-three-paces-32s/direction/headwear-coverage-v5.png",
+        "detail": "zip-cord-grip-v6.png",
+        "notes": {
+          "run_motion": "W1/W4 and the other run-driven previews use normalized cyclic phase values for both arms.",
+          "headwear": "Mara and Kai show side and crown views in run, bike and swim headwear.",
+          "zip_cord": "The 8-link pull remains visible beside the hand in the W4 grip still.",
+          "other_previews": "Swim crowd, transition racks, brick fall and R2 phases remain readable."
+        }
+      }
+    },
+    {
+      "id": "body_depth_and_surface_collision",
+      "status": "pending",
+      "summary": "Per-pixel skin leak, body-depth collision and final wetsuit ring fit remain a scene/depth validation step.",
+      "evidence": {
+        "reason": "Gate 2 uses a derived shader test shell and blocking test rig; these checks must be repeated in the production render."
+      }
+    }
+  ],
+  "loudness_lufs": -18.6,
+  "summary": {
+    "pass": 24,
+    "pending": 1,
+    "fail": 0
+  }
+}

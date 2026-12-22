@@ -1,4 +1,4 @@
-// Gate 2 derived copy of clay-preview/seamless-athlete.mjs. Do not edit the approved source.
+// Gate 2 derived copy of characters/seamless-athlete.mjs. Do not edit the approved source.
 import * as T from 'three';
 import {MarchingCubes} from 'three/addons/objects/MarchingCubes.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
@@ -79,7 +79,7 @@ for(let i=0;i<count;i++){
  const sum=scores.reduce((v,s)=>v+s[1],0);
  for(let j=0;j<4;j++){indices[i*4+j]=scores[j][0];weights[i*4+j]=scores[j][1]/sum;}
  // Default is the new white and ink race trisuit; other wardrobe presets are
- // applied at runtime by clay-preview/wardrobe.js.
+ // applied at runtime by characters/wardrobe/wardrobe.js.
  let c=y<-.95?new T.Color(0xf8f2e4):y>.62||Math.abs(z)>.245?skin:y<-.57?skin:y<-.035?new T.Color(0x182536):new T.Color(0xf8f2e4);
  // Restore the latest approved white race suit with ink chest bands and restrained team accents.
  const torso=y>-.035&&y<.53;

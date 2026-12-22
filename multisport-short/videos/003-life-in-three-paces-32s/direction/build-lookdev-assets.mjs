@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const sourcePath = path.resolve(here, '../../../clay-preview/seamless-athlete.mjs');
+const sourcePath = path.resolve(here, '../../../characters/seamless-athlete.mjs');
 const source = await fs.readFile(sourcePath, 'utf8');
 const triColorPass = `
 // Gate 2 short-term suit fix: one opaque color per triangle, so no zone-border interpolation.
@@ -60,7 +60,7 @@ function derive({name, output, modelName, kai = false}) {
   } else {
     text = text.replaceAll('__TORSO__', 'suitTeal').replaceAll('__ACCENT__', 'suitCoral');
   }
-  return `// Gate 2 derived copy of clay-preview/seamless-athlete.mjs. Do not edit the approved source.\n${text}`;
+  return `// Gate 2 derived copy of characters/seamless-athlete.mjs. Do not edit the approved source.\n${text}`;
 }
 
 const jobs = [

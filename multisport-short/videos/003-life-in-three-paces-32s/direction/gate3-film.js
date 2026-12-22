@@ -38,8 +38,8 @@ function addBubbles(ctx,count=22,{x=0,y=.55,z=.2,spread=1.5,color=0xd9f5e9}={}){
 }
 function addHelmet(head,color=C.teal){
   const dome=new T.SphereGeometry(1,40,22,0,Math.PI*2,0,Math.PI/2);
-  const mesh=R.addMesh(head,dome,new T.MeshStandardMaterial({color,roughness:.58}),[-.01,.27,0],[.242,.15,.228]);
-  mesh.userData.headwear='bike';mesh.visible=false;return mesh;
+  const mesh=R.addMesh(head,dome,new T.MeshStandardMaterial({color,roughness:.58}),[-.01,.28,0],[.248,.17,.236]);
+  mesh.userData.headwear='bike';mesh.userData.scalpCoverage='crown-side-rear';mesh.userData.earless=true;mesh.visible=false;return mesh;
 }
 function actor(ctx,kind,options){return R.addPerson(ctx,kind,options);}
 function rider(ctx,kind,options){return R.addFittedCyclist(ctx,kind,options);}

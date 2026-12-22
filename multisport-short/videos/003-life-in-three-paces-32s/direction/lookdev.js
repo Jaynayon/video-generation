@@ -1,19 +1,19 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
-import {setupRig} from '../../../clay-preview/mara-static-rig.js';
-import {prepareSwim} from '../../../clay-preview/swim-rig.js';
-import {buildBike} from '../../../cycling-study/bikes.js';
-import {createFit} from '../../../cycling-study/fit.js';
-import {attachSwimCap,attachSwimGoggles} from '../../../clay-preview/wardrobe.js';
-import {addBikeOutline,addCharacterOutline as addOutline} from '../../../clay-preview/outlines.js';
+import {setupRig} from '../../../animations/shared/mara-static-rig.js';
+import {prepareSwim} from '../../../animations/swimming/swim-rig.js';
+import {buildBike} from '../../../animations/cycling/bikes.js';
+import {createFit} from '../../../animations/cycling/fit.js';
+import {attachSwimCap,attachSwimGoggles} from '../../../characters/wardrobe/wardrobe.js';
+import {addBikeOutline,addCharacterOutline as addOutline} from '../../../characters/outlines.js';
 
 const W=1080,H=1920;
 const C={teal:0x2a9d8f,coral:0xe76f51,gold:0xe9c46a,ink:0x264653,cream:0xfff4e0,sky:0xbfe6e0,skin:0xa96340,kaiSkin:0x7c4b35,road:0x697e83,water:0x3ba9a8};
 const loader=new GLTFLoader();
 const [maraAsset,kaiAsset]=await Promise.all([
-  loader.loadAsync('./mara-gate2-v4.glb'),
-  loader.loadAsync('./kai-gate2-v4.glb'),
+  loader.loadAsync('./mara-gate2-v5.glb'),
+  loader.loadAsync('./kai-gate2-v5.glb'),
 ]);
 const assets={mara:maraAsset,kai:kaiAsset};
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true,precision:'highp'});
@@ -125,7 +125,8 @@ function faceExpression(head,expression){
 }
 function headAccessory(head,kind,which){
   for(const child of [...head.children])if(child.isMesh)child.visible=false;
-  if(kind==='none')return;
+  head.userData.earless=true;
+  if(kind==='none'){head.userData.scalpCoverage='intentional-bald';return;}
   const p=(x,y,z)=>[x-.05,y-.66,z];
   const dark=material(C.ink,.65),accent=which==='kai'?C.coral:C.gold;
   const dome=new THREE.SphereGeometry(1,40,22,0,Math.PI*2,0,Math.PI/2);
@@ -134,9 +135,11 @@ function headAccessory(head,kind,which){
   if(kind==='swim')headwear=attachSwimCap(head,{color:gearColor,position:p(.04,.85,0)});
   else{
     const capMaterial=material(gearColor,.58);
-    headwear=addMesh(head,dome,capMaterial,p(.04,.93,0),kind==='bike'?[.242,.15,.228]:[.231,.135,.218]);
+    // The shell overlaps the full scalp crown slightly, so the head's skin cannot show above or through it.
+    headwear=addMesh(head,dome,capMaterial,p(.04,.94,0),kind==='bike'?[.248,.17,.236]:[.246,.16,.233]);
   }
-  headwear.userData.headwear=kind;
+  headwear.userData.headwear=kind;headwear.userData.scalpCoverage=headwear.userData.scalpCoverage||'crown-side-rear';headwear.userData.earless=true;
+  head.userData.scalpCoverage=headwear.userData.scalpCoverage;
   if(kind==='swim'){
     const goggles=attachSwimGoggles(head);
     goggles.userData.headwear='swim-goggles';
@@ -146,9 +149,6 @@ function headAccessory(head,kind,which){
       const frame=addMesh(head,new THREE.SphereGeometry(1,20,16),dark,p(.268,.858,z),[.009,.028,.041]);lens.userData.goggles=true;frame.userData.goggles=true;lens.renderOrder=2;
     }
     const bridge=tube(head,[p(.267,.857,-.08),p(.275,.868,0),p(.267,.857,.08)],.006,dark,14);bridge.userData.goggles=true;
-  }else{
-    ellipse(head,C.ink,p(-.085,.941,0),[.19,.068,.2]);
-    rod(head,p(-.16,.92,0),p(-.28,.82,0),.052,material(which==='kai'?C.ink:C.coral));
   }
   if(which==='kai'&&kind==='turn')ellipse(head,C.ink,p(.015,.949,0),[.215,.105,.22]);
 }
@@ -470,6 +470,16 @@ function defaultSwimCapFrontScene(id){
   addPerson(ctx,kind,{pose:'run',phase:.15,position:[0,0,0],scale:1,expression:'determined',gear:'swim',outlined:false});
   return ctx;
 }
+function headwearCoverageScene(athlete,gear,view){
+  const target=[0,1.89,0],cameraByView={
+    side:{cameraPosition:[0,1.89,2.55],target,fov:28},
+    top:{cameraPosition:[0,4.35,0],target,fov:25},
+  };
+  const ctx=setupScene(cameraByView[view]);
+  if(view==='top'){ctx.camera.up.set(0,0,-1);ctx.camera.lookAt(0,1.89,0);}
+  const person=addPerson(ctx,athlete,{pose:'rest',position:[0,1.02,0],scale:1,expression:'neutral',gear,outlined:false});
+  ctx.subjects=[person];return ctx;
+}
 function closeupLook(id){
   if(id==='outline')return outlineScene();
   return staticPersonScene(id);
@@ -560,6 +570,16 @@ window.renderLookdevBoard=async(type)=>{
   }else if(type==='kai'){
     const items=[['kai-front','FRONT'],['kai-side','SIDE'],['kai-back','BACK']];
     for(let i=0;i<items.length;i++){const {data}=renderContext(makeScene(items[i][0]));await tileImage(sheet,data,0,i*640,W,640,items[i][1]);}
+  }
+  return sheet.toDataURL('image/png');
+};
+window.renderHeadwearCoverageBoard=async()=>{
+  const sheet=document.createElement('canvas');sheet.width=2160;sheet.height=2880;
+  const c=sheet.getContext('2d');c.fillStyle='#fff4e0';c.fillRect(0,0,sheet.width,sheet.height);
+  const gear=['run','bike','swim'],columns=[['mara','side'],['mara','top'],['kai','side'],['kai','top']];
+  for(let row=0;row<gear.length;row++)for(let col=0;col<columns.length;col++){
+    const [athlete,view]=columns[col],kind=gear[row],{data}=renderContext(headwearCoverageScene(athlete,kind,view));
+    await tileImage(sheet,data,col*540,row*960,540,960,`${athlete.toUpperCase()} • ${kind.toUpperCase()} • ${view.toUpperCase()}`);
   }
   return sheet.toDataURL('image/png');
 };

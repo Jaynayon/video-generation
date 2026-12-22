@@ -1,0 +1,290 @@
+{
+  "bodyBounds": {
+    "min": [
+      -0.185,
+      -1.0628,
+      -1.005
+    ],
+    "max": [
+      0.285,
+      1.0849,
+      1.005
+    ],
+    "height": 2.1477
+  },
+  "tree": [
+    {
+      "name": "Pelvis",
+      "parent": null,
+      "position": [
+        0,
+        -0.08,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "length": 0.3007
+    },
+    {
+      "name": "Chest",
+      "parent": "Pelvis",
+      "position": [
+        0.02,
+        0.22,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "length": 0.3106
+    },
+    {
+      "name": "Neck",
+      "parent": "Chest",
+      "position": [
+        0.04,
+        0.53,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "length": 0.1304
+    },
+    {
+      "name": "Head",
+      "parent": "Neck",
+      "position": [
+        0.05,
+        0.66,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "length": 0
+    },
+    {
+      "name": "UpperArm-1",
+      "parent": "Chest",
+      "position": [
+        0.04,
+        0.46,
+        -0.19
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "length": 0.3315
+    },
+    {
+      "name": "Forearm-1",
+      "parent": "UpperArm-1",
+      "position": [
+        0.05,
+        0.43,
+        -0.52
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "length": 0.3022
+    },
+    {
+      "name": "Hand-1",
+      "parent": "Forearm-1",
+      "position": [
+        0.07,
+        0.4,
+        -0.82
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "length": 0
+    },
+    {
+      "name": "Thigh-1",
+      "parent": "Pelvis",
+      "position": [
+        0,
+        -0.12,
+        -0.105
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "length": 0.431
+    },
+    {
+      "name": "Shin-1",
+      "parent": "Thigh-1",
+      "position": [
+        0.015,
+        -0.55,
+        -0.13
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "length": 0.4103
+    },
+    {
+      "name": "Foot-1",
+      "parent": "Shin-1",
+      "position": [
+        0,
+        -0.96,
+        -0.13
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "length": 0
+    },
+    {
+      "name": "UpperArm1",
+      "parent": "Chest",
+      "position": [
+        0.04,
+        0.46,
+        0.19
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "length": 0.3315
+    },
+    {
+      "name": "Forearm1",
+      "parent": "UpperArm1",
+      "position": [
+        0.05,
+        0.43,
+        0.52
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "length": 0.3022
+    },
+    {
+      "name": "Hand1",
+      "parent": "Forearm1",
+      "position": [
+        0.07,
+        0.4,
+        0.82
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "length": 0
+    },
+    {
+      "name": "Thigh1",
+      "parent": "Pelvis",
+      "position": [
+        0,
+        -0.12,
+        0.105
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "length": 0.431
+    },
+    {
+      "name": "Shin1",
+      "parent": "Thigh1",
+      "position": [
+        0.015,
+        -0.55,
+        0.13
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "length": 0.4103
+    },
+    {
+      "name": "Foot1",
+      "parent": "Shin1",
+      "position": [
+        0,
+        -0.96,
+        0.13
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "length": 0
+    }
+  ],
+  "measurements": {
+    "heightIncludingAccessories": 2.1668,
+    "ankleToSole": 0.1028,
+    "hipHalfWidth": 0.105,
+    "hipHeight": 0.9428,
+    "sternumHeight": 1.2828,
+    "approximateBallPoint": [
+      0.1633,
+      -1.0071,
+      0.13
+    ]
+  },
+  "limitations": [
+    "No clavicle, toe or twist bones",
+    "Arms rest laterally in a T-like pose",
+    "Body bounds exclude hair and eyes; crown height needs accessory bounds"
+  ]
+}

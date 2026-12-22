@@ -76,7 +76,7 @@ if(!Number.isFinite(integrated)||!Number.isFinite(truePeak))throw new Error('Cou
 
 const cuts=shotlist.shots.slice(1).map(s=>s.start_frame);
 const workspace=path.resolve(here,'../../../../');
-const modelFiles=['multisport-short/clay-preview/seamless-mara.glb','multisport-short/clay-preview/seamless-athlete.mjs'];
+const modelFiles=['multisport-short/characters/seamless-mara.glb','multisport-short/characters/seamless-athlete.mjs'];
 const modelHashes=modelFiles.map(file=>{
   const head=collect('git',['rev-parse',`HEAD:${file}`],{cwd:workspace,maxBuffer:1000}).stdout.trim();
   const working=collect('git',['hash-object',file],{cwd:workspace,maxBuffer:1000}).stdout.trim();

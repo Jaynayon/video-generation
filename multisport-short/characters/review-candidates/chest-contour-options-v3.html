@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff4e0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><script type="module">
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const scene=new T.Scene();scene.background=new T.Color(0xbfe6e0);
+scene.add(new T.HemisphereLight(0xfff1dc,0x9ab4aa,1.8));
+const key=new T.DirectionalLight(0xffe2b8,2.6);key.position.set(3,4,5);scene.add(key);
+const fill=new T.DirectionalLight(0xcff3ff,1.1);fill.position.set(-3,2,-4);scene.add(fill);
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:false});
+renderer.setPixelRatio(1);renderer.setSize(480,480,false);renderer.outputColorSpace=T.SRGBColorSpace;
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+const camera=new T.OrthographicCamera(-.62,.62,.62,-.62,.1,30);
+const loader=new GLTFLoader();
+const entries=[
+ ['Current shared torso','../seamless-mara.glb'],
+ ['Rounded-cylinder torso','./mara-rounded-torso-v1.glb'],
+ ['Aligned shoulder root','./mara-aligned-shoulder-root-v1.glb'],
+];
+const output=document.createElement('canvas');output.width=1440;output.height=1040;const ctx=output.getContext('2d');
+ctx.fillStyle='#fff4e0';ctx.fillRect(0,0,output.width,output.height);
+const drawLabel=(text,x,y,w,h,bg='#264653')=>{ctx.fillStyle=bg;ctx.fillRect(x,y,w,h);ctx.fillStyle='#fff4e0';ctx.font='bold 24px Arial';ctx.textBaseline='middle';ctx.fillText(text,x+14,y+h/2);};
+drawLabel('FRONT',0,0,1440,40);drawLabel('THREE-QUARTER',0,520,1440,40);
+for(let i=0;i<entries.length;i++){
+ const [label,url]=entries[i],gltf=await loader.loadAsync(url),model=gltf.scene;
+ model.traverse(object=>{if(object.isSkinnedMesh)object.material=new T.MeshStandardMaterial({color:0x66827b,roughness:.84});});
+ scene.add(model);model.updateMatrixWorld(true);
+ drawLabel(label,i*480,40,480,42,'#386b67');
+ camera.position.set(4,.40,0);camera.lookAt(0,.40,0);camera.updateProjectionMatrix();
+ renderer.render(scene,camera);ctx.drawImage(renderer.domElement,i*480,82,480,420);
+ camera.position.set(3.5,.40,3.5);camera.lookAt(0,.40,0);camera.updateProjectionMatrix();
+ renderer.render(scene,camera);ctx.drawImage(renderer.domElement,i*480,562,480,420);
+ scene.remove(model);
+}
+window.chestReviewReady=true;window.chestReviewPng=output.toDataURL('image/png');
+</script></body></html>
+
+

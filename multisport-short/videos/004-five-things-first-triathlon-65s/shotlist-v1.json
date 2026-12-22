@@ -1,0 +1,1195 @@
+{
+  "title": "5 Things I Wish I Knew Before My First Triathlon",
+  "gate": "Gate 1 animatic",
+  "fps": 24,
+  "duration_frames": 1570,
+  "duration_seconds": 65.417,
+  "resolution": "1080x1920",
+  "cut_policy": "Hard cuts on phrase boundaries; number cards wipe in over 8 frames; no dissolves.",
+  "narration_voice": "af_heart",
+  "narration_audio": "narration-v1-24k.wav",
+  "shots": [
+    {
+      "id": "H1",
+      "start_frame": 0,
+      "end_frame": 87,
+      "start_seconds": 0,
+      "end_seconds": 3.625,
+      "duration_frames": 87,
+      "old_start_frame": 0,
+      "old_end_frame": 60,
+      "camera": "Waterline ECU; slow push-in",
+      "action": "Mid-panic, eyes wide, goggles askew, mouth gasping; water and swimmers flick through foreground.",
+      "on_screen_extras": "Hook title from frame 0; panic acting; caption chunks.",
+      "line_id": "H1",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "H1"
+      },
+      "start_offset_frames": 0,
+      "end_anchor": null
+    },
+    {
+      "id": "H2",
+      "start_frame": 87,
+      "end_frame": 148,
+      "start_seconds": 3.625,
+      "end_seconds": 6.167,
+      "duration_frames": 61,
+      "old_start_frame": 60,
+      "old_end_frame": 120,
+      "camera": "Side medium; slight dolly",
+      "action": "Tease item 4: Mara runs off the bike, knees buckle, she wobbles and looks down baffled.",
+      "on_screen_extras": "Hook title fades; captions.",
+      "line_id": "H2",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "H2"
+      },
+      "start_offset_frames": 0,
+      "end_anchor": null
+    },
+    {
+      "id": "P1",
+      "start_frame": 148,
+      "end_frame": 202,
+      "start_seconds": 6.167,
+      "end_seconds": 8.417,
+      "duration_frames": 54,
+      "old_start_frame": 120,
+      "old_end_frame": 168,
+      "camera": "Wide, low from water toward beach",
+      "action": "Horn; the swim pack charges in; Mara is in the middle.",
+      "on_screen_extras": "Number card 1; counter 1/5; first two narration chunks.",
+      "line_id": "S1",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "S1"
+      },
+      "start_offset_frames": -8,
+      "end_anchor": {
+        "type": "chunk",
+        "line_id": "S1",
+        "chunk_index": 2,
+        "offset_frames": 0
+      }
+    },
+    {
+      "id": "P2",
+      "start_frame": 202,
+      "end_frame": 252,
+      "start_seconds": 8.417,
+      "end_seconds": 10.5,
+      "duration_frames": 50,
+      "old_start_frame": 168,
+      "old_end_frame": 240,
+      "camera": "Inside pack at waterline; handheld ±3 px",
+      "action": "Arm across lens on “Arms”; foot splash on “Feet”; Mara shivers on “Cold water”.",
+      "on_screen_extras": "Captions; repeated splash/arm beats.",
+      "line_id": "S1",
+      "start_anchor": {
+        "type": "chunk",
+        "line_id": "S1",
+        "chunk_index": 2
+      },
+      "start_offset_frames": 0,
+      "end_anchor": {
+        "type": "line",
+        "line_id": "S2",
+        "offset_frames": 0
+      }
+    },
+    {
+      "id": "P3",
+      "start_frame": 252,
+      "end_frame": 294,
+      "start_seconds": 10.5,
+      "end_seconds": 12.25,
+      "duration_frames": 42,
+      "old_start_frame": 240,
+      "old_end_frame": 300,
+      "camera": "ECU, head up out of water",
+      "action": "Three gasping chest beats; eyes dart; foggy goggles; heartbeat accent.",
+      "on_screen_extras": "Keyword “the panic”; captions.",
+      "line_id": "S2",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "S2"
+      },
+      "start_offset_frames": 0,
+      "end_anchor": null
+    },
+    {
+      "id": "P4",
+      "start_frame": 294,
+      "end_frame": 418,
+      "start_seconds": 12.25,
+      "end_seconds": 17.417,
+      "duration_frames": 124,
+      "old_start_frame": 300,
+      "old_end_frame": 384,
+      "camera": "Wide side at field edge, then underwater side view",
+      "action": "Rewind scrub; Mara waits aside and starts easy; internal cut to long exhale bubbles and relaxed stroke.",
+      "on_screen_extras": "Pills START WIDE and BREATHE OUT; captions.",
+      "line_id": "S3",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "S3"
+      },
+      "start_offset_frames": 0,
+      "end_anchor": null
+    },
+    {
+      "id": "W1",
+      "start_frame": 418,
+      "end_frame": 503,
+      "start_seconds": 17.417,
+      "end_seconds": 20.958,
+      "duration_frames": 85,
+      "old_start_frame": 384,
+      "old_end_frame": 444,
+      "camera": "Grass near beach; medium-wide, static",
+      "action": "Wetsuit stuck at knee; wobble, topple, hold, bounce; Kai laughs behind.",
+      "on_screen_extras": "Number card 2; counter 2/5; captions.",
+      "line_id": "W1",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "W1"
+      },
+      "start_offset_frames": -8,
+      "end_anchor": null
+    },
+    {
+      "id": "W2",
+      "start_frame": 503,
+      "end_frame": 562,
+      "start_seconds": 20.958,
+      "end_seconds": 23.417,
+      "duration_frames": 59,
+      "old_start_frame": 444,
+      "old_end_frame": 516,
+      "camera": "Front tracking backwards",
+      "action": "Mara misses zip cord and spins one full turn, then dizzy sway.",
+      "on_screen_extras": "Keyword “the wrestle”; captions.",
+      "line_id": "W2",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "W2"
+      },
+      "start_offset_frames": 0,
+      "end_anchor": null
+    },
+    {
+      "id": "W3",
+      "start_frame": 562,
+      "end_frame": 610,
+      "start_seconds": 23.417,
+      "end_seconds": 25.417,
+      "duration_frames": 48,
+      "old_start_frame": 516,
+      "old_end_frame": 588,
+      "camera": "Warm sunrise medium; slow push-in",
+      "action": "Calm early wetsuit routine; smooths shoulders and zips; Kai thumbs up.",
+      "on_screen_extras": "Pill PUT IT ON EARLY; 0.6 s pause; captions.",
+      "line_id": "W3-W4",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "W3-W4"
+      },
+      "start_offset_frames": 0,
+      "end_anchor": {
+        "type": "chunk",
+        "line_id": "W3-W4",
+        "chunk_index": 1,
+        "offset_frames": 0
+      }
+    },
+    {
+      "id": "W4",
+      "start_frame": 610,
+      "end_frame": 678,
+      "start_seconds": 25.417,
+      "end_seconds": 28.25,
+      "duration_frames": 68,
+      "old_start_frame": 588,
+      "old_end_frame": 648,
+      "camera": "Front tracking as she exits water",
+      "action": "Pulls zip while running; suit peels to waist mid-stride.",
+      "on_screen_extras": "Pill UNZIP ON THE RUN; captions.",
+      "line_id": "W3-W4",
+      "start_anchor": {
+        "type": "chunk",
+        "line_id": "W3-W4",
+        "chunk_index": 1
+      },
+      "start_offset_frames": 0,
+      "end_anchor": {
+        "type": "line",
+        "line_id": "X1",
+        "offset_frames": -8
+      }
+    },
+    {
+      "id": "X1",
+      "start_frame": 678,
+      "end_frame": 788,
+      "start_seconds": 28.25,
+      "end_seconds": 32.833,
+      "duration_frames": 110,
+      "old_start_frame": 648,
+      "old_end_frame": 720,
+      "camera": "High crane over transition rows; slow descent",
+      "action": "120+ near-identical racked bikes; Mara jogs down the wrong row.",
+      "on_screen_extras": "Number card 3; counter 3/5; captions.",
+      "line_id": "X1",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "X1"
+      },
+      "start_offset_frames": -8,
+      "end_anchor": {
+        "type": "line",
+        "line_id": "X2",
+        "offset_frames": -12
+      }
+    },
+    {
+      "id": "X2",
+      "start_frame": 788,
+      "end_frame": 851,
+      "start_seconds": 32.833,
+      "end_seconds": 35.458,
+      "duration_frames": 63,
+      "old_start_frame": 720,
+      "old_end_frame": 792,
+      "camera": "Ground-level slow 360° orbit",
+      "action": "Lost among similar bikes; left, right, hands on head.",
+      "on_screen_extras": "Keyword “the bike maze”; 0.6 s marked pause; captions.",
+      "line_id": "X2",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "X2"
+      },
+      "start_offset_frames": -12,
+      "end_anchor": {
+        "type": "line",
+        "line_id": "X3",
+        "offset_frames": 0
+      }
+    },
+    {
+      "id": "X3",
+      "start_frame": 851,
+      "end_frame": 911,
+      "start_seconds": 35.458,
+      "end_seconds": 37.958,
+      "duration_frames": 60,
+      "old_start_frame": 792,
+      "old_end_frame": 852,
+      "camera": "Medium at dawn then race-time match cut",
+      "action": "Mara lays coral towel, points to ROW D, then spots the sign in race grade.",
+      "on_screen_extras": "Pill PICK A LANDMARK; captions.",
+      "line_id": "X3",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "X3"
+      },
+      "start_offset_frames": 0,
+      "end_anchor": null
+    },
+    {
+      "id": "X4",
+      "start_frame": 911,
+      "end_frame": 989,
+      "start_seconds": 37.958,
+      "end_seconds": 41.208,
+      "duration_frames": 78,
+      "old_start_frame": 852,
+      "old_end_frame": 912,
+      "camera": "Chin-strap insert into medium tracking",
+      "action": "Buckle click, then lifts bike and runs toward mount line.",
+      "on_screen_extras": "Pill HELMET FIRST; no riding in transition; captions.",
+      "line_id": "X4",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "X4"
+      },
+      "start_offset_frames": 0,
+      "end_anchor": {
+        "type": "line",
+        "line_id": "R1",
+        "offset_frames": -8
+      }
+    },
+    {
+      "id": "R1",
+      "start_frame": 989,
+      "end_frame": 1111,
+      "start_seconds": 41.208,
+      "end_seconds": 46.292,
+      "duration_frames": 122,
+      "old_start_frame": 912,
+      "old_end_frame": 984,
+      "camera": "Side at dismount line",
+      "action": "Racks bike, starts running; first steps alien and wobbly.",
+      "on_screen_extras": "Number card 4; counter 4/5; captions.",
+      "line_id": "R1",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "R1"
+      },
+      "start_offset_frames": -8,
+      "end_anchor": {
+        "type": "line",
+        "line_id": "R2",
+        "offset_frames": -12
+      }
+    },
+    {
+      "id": "R2",
+      "start_frame": 1111,
+      "end_frame": 1187,
+      "start_seconds": 46.292,
+      "end_seconds": 49.458,
+      "duration_frames": 76,
+      "old_start_frame": 984,
+      "old_end_frame": 1056,
+      "camera": "Side tracking, camera slows as Mara drifts back",
+      "action": "Heavy brick legs; wobbly knees; duck-foot turn-out and disbelief. Preserve each §7 beat.",
+      "on_screen_extras": "Keyword brick legs; three distinct music-stop beats; captions.",
+      "line_id": "R2",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "R2"
+      },
+      "start_offset_frames": -12,
+      "end_anchor": {
+        "type": "line",
+        "line_id": "R3",
+        "offset_frames": 0
+      }
+    },
+    {
+      "id": "R3",
+      "start_frame": 1187,
+      "end_frame": 1240,
+      "start_seconds": 49.458,
+      "end_seconds": 51.667,
+      "duration_frames": 53,
+      "old_start_frame": 1056,
+      "old_end_frame": 1176,
+      "camera": "Front 3/4 tracking; slow dolly back",
+      "action": "Shorter, quicker cadence; clay cracks away; normal stride and smile return.",
+      "on_screen_extras": "Pill SHORT, QUICK STEPS; metronome; captions.",
+      "line_id": "R3",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "R3"
+      },
+      "start_offset_frames": 0,
+      "end_anchor": {
+        "type": "line",
+        "line_id": "F1",
+        "offset_frames": -8
+      }
+    },
+    {
+      "id": "F1",
+      "start_frame": 1240,
+      "end_frame": 1309,
+      "start_seconds": 51.667,
+      "end_seconds": 54.542,
+      "duration_frames": 69,
+      "old_start_frame": 1176,
+      "old_end_frame": 1248,
+      "camera": "Low wide in finishing chute",
+      "action": "Crowd, GO MARA sign and bib; Mara reaches finish with arms up.",
+      "on_screen_extras": "Number card 5; counter 5/5; captions.",
+      "line_id": "F1",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "F1"
+      },
+      "start_offset_frames": -8,
+      "end_anchor": null
+    },
+    {
+      "id": "F2",
+      "start_frame": 1309,
+      "end_frame": 1386,
+      "start_seconds": 54.542,
+      "end_seconds": 57.75,
+      "duration_frames": 77,
+      "old_start_frame": 1248,
+      "old_end_frame": 1320,
+      "camera": "Side tracking along barrier",
+      "action": "Kids hold out hands; Mara high-fives three hands in rhythm.",
+      "on_screen_extras": "Captions; high-five contacts.",
+      "line_id": "F2",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "F2"
+      },
+      "start_offset_frames": 0,
+      "end_anchor": null
+    },
+    {
+      "id": "F3",
+      "start_frame": 1386,
+      "end_frame": 1431,
+      "start_seconds": 57.75,
+      "end_seconds": 59.625,
+      "duration_frames": 45,
+      "old_start_frame": 1320,
+      "old_end_frame": 1392,
+      "camera": "Low front; 0.5x slow-motion line crossing",
+      "action": "Arms in V, tape break, medal, Kai towel and hug.",
+      "on_screen_extras": "Keyword winning; captions; slow motion.",
+      "line_id": "F3",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "F3"
+      },
+      "start_offset_frames": 0,
+      "end_anchor": null
+    },
+    {
+      "id": "B1",
+      "start_frame": 1431,
+      "end_frame": 1467,
+      "start_seconds": 59.625,
+      "end_seconds": 61.125,
+      "duration_frames": 36,
+      "old_start_frame": 1392,
+      "old_end_frame": 1464,
+      "camera": "Medium on grass after race",
+      "action": "Medal on; Mara scrolls phone; Kai lies flat, exhausted.",
+      "on_screen_extras": "Gold 6? card lands on “six”; record scratch and sparkle; no progress counter.",
+      "line_id": "B1",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "B1"
+      },
+      "start_offset_frames": -6,
+      "end_anchor": null
+    },
+    {
+      "id": "B2",
+      "start_frame": 1467,
+      "end_frame": 1570,
+      "start_seconds": 61.125,
+      "end_seconds": 65.417,
+      "duration_frames": 103,
+      "old_start_frame": 1464,
+      "old_end_frame": 1536,
+      "camera": "Phone over-shoulder then pull back",
+      "action": "Generic race sign-up page; Mara taps REGISTER; Kai sits, laughs and facepalms.",
+      "on_screen_extras": "End title; final frame holds in a moving composition; captions.",
+      "line_id": "B2",
+      "start_anchor": {
+        "type": "line",
+        "line_id": "B2"
+      },
+      "start_offset_frames": 0,
+      "end_anchor": null
+    }
+  ],
+  "narration_lines": [
+    {
+      "id": "H1",
+      "text": "Five things I wish I knew before my first triathlon.",
+      "start_frame": 0,
+      "end_frame": 81,
+      "words": 10,
+      "words_per_second": 2.963,
+      "voice_duration_s": 3.375,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 0,
+      "number_card": null,
+      "hook": true,
+      "chunks": [
+        {
+          "text": "Five things",
+          "lowercase": "five things",
+          "start_frame": 0,
+          "end_frame": 20,
+          "words": 2
+        },
+        {
+          "text": "I wish I knew",
+          "lowercase": "i wish i knew",
+          "start_frame": 20,
+          "end_frame": 39,
+          "words": 4
+        },
+        {
+          "text": "before my first",
+          "lowercase": "before my first",
+          "start_frame": 39,
+          "end_frame": 61,
+          "words": 3
+        },
+        {
+          "text": "triathlon.",
+          "lowercase": "triathlon.",
+          "start_frame": 61,
+          "end_frame": 81,
+          "words": 1
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "text": "Number four is the weirdest feeling ever.",
+      "start_frame": 87,
+      "end_frame": 148,
+      "words": 7,
+      "words_per_second": 2.772,
+      "voice_duration_s": 2.525,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Number four",
+          "lowercase": "number four",
+          "start_frame": 87,
+          "end_frame": 106,
+          "words": 2
+        },
+        {
+          "text": "is the weirdest",
+          "lowercase": "is the weirdest",
+          "start_frame": 106,
+          "end_frame": 127,
+          "words": 3
+        },
+        {
+          "text": "feeling ever.",
+          "lowercase": "feeling ever.",
+          "start_frame": 127,
+          "end_frame": 148,
+          "words": 2
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "text": "One. The swim start is chaos. Arms. Feet. Cold water.",
+      "start_frame": 156,
+      "end_frame": 246,
+      "words": 10,
+      "words_per_second": 2.685,
+      "voice_duration_s": 3.725,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 8,
+      "number_card": 1,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "One. The swim",
+          "lowercase": "one. the swim",
+          "start_frame": 156,
+          "end_frame": 179,
+          "words": 3
+        },
+        {
+          "text": "start is chaos.",
+          "lowercase": "start is chaos.",
+          "start_frame": 179,
+          "end_frame": 202,
+          "words": 3
+        },
+        {
+          "text": "Arms. Feet.",
+          "lowercase": "arms. feet.",
+          "start_frame": 202,
+          "end_frame": 225,
+          "words": 2
+        },
+        {
+          "text": "Cold water.",
+          "lowercase": "cold water.",
+          "start_frame": 225,
+          "end_frame": 245,
+          "words": 2
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "text": "Suddenly, you can't breathe.",
+      "start_frame": 252,
+      "end_frame": 288,
+      "words": 4,
+      "words_per_second": 2.712,
+      "voice_duration_s": 1.475,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Suddenly, you can't breathe.",
+          "lowercase": "suddenly, you can't breathe.",
+          "start_frame": 252,
+          "end_frame": 287,
+          "words": 4
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "text": "Totally normal. Start wide or at the back, breathe out slowly, and ease in.",
+      "start_frame": 294,
+      "end_frame": 418,
+      "words": 14,
+      "words_per_second": 2.718,
+      "voice_duration_s": 5.15,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Totally normal.",
+          "lowercase": "totally normal.",
+          "start_frame": 294,
+          "end_frame": 319,
+          "words": 2
+        },
+        {
+          "text": "Start wide or at",
+          "lowercase": "start wide or at",
+          "start_frame": 319,
+          "end_frame": 346,
+          "words": 4
+        },
+        {
+          "text": "the back, breathe",
+          "lowercase": "the back, breathe",
+          "start_frame": 346,
+          "end_frame": 373,
+          "words": 3
+        },
+        {
+          "text": "out slowly, and",
+          "lowercase": "out slowly, and",
+          "start_frame": 373,
+          "end_frame": 395,
+          "words": 3
+        },
+        {
+          "text": "ease in.",
+          "lowercase": "ease in.",
+          "start_frame": 395,
+          "end_frame": 418,
+          "words": 2
+        }
+      ]
+    },
+    {
+      "id": "W1",
+      "text": "Two. The wetsuit. Getting in is a workout.",
+      "start_frame": 426,
+      "end_frame": 497,
+      "words": 8,
+      "words_per_second": 2.735,
+      "voice_duration_s": 2.925,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 8,
+      "number_card": 2,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Two. The wetsuit.",
+          "lowercase": "two. the wetsuit.",
+          "start_frame": 426,
+          "end_frame": 452,
+          "words": 3
+        },
+        {
+          "text": "Getting in is",
+          "lowercase": "getting in is",
+          "start_frame": 452,
+          "end_frame": 475,
+          "words": 3
+        },
+        {
+          "text": "a workout.",
+          "lowercase": "a workout.",
+          "start_frame": 475,
+          "end_frame": 496,
+          "words": 2
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "text": "Getting out is a wrestling match.",
+      "start_frame": 503,
+      "end_frame": 556,
+      "words": 6,
+      "words_per_second": 2.759,
+      "voice_duration_s": 2.175,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Getting out is a",
+          "lowercase": "getting out is a",
+          "start_frame": 503,
+          "end_frame": 530,
+          "words": 4
+        },
+        {
+          "text": "wrestling match.",
+          "lowercase": "wrestling match.",
+          "start_frame": 530,
+          "end_frame": 555,
+          "words": 2
+        }
+      ]
+    },
+    {
+      "id": "W3-W4",
+      "text": "Put it on early. And unzip it while you're still running.",
+      "start_frame": 562,
+      "end_frame": 678,
+      "words": 11,
+      "words_per_second": 2.604,
+      "voice_duration_s": 4.225,
+      "marked_internal_pause_s": 0.6,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Put it on early.",
+          "lowercase": "put it on early.",
+          "start_frame": 562,
+          "end_frame": 596,
+          "words": 4
+        },
+        {
+          "text": "And unzip it while",
+          "lowercase": "and unzip it while",
+          "start_frame": 610,
+          "end_frame": 644,
+          "words": 4
+        },
+        {
+          "text": "you're still running.",
+          "lowercase": "you're still running.",
+          "start_frame": 644,
+          "end_frame": 678,
+          "words": 3
+        }
+      ]
+    },
+    {
+      "id": "X1",
+      "text": "Three. Transition. A sea of bikes that all look like yours.",
+      "start_frame": 686,
+      "end_frame": 785,
+      "words": 11,
+      "words_per_second": 2.667,
+      "voice_duration_s": 4.125,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 8,
+      "number_card": 3,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Three. Transition.",
+          "lowercase": "three. transition.",
+          "start_frame": 686,
+          "end_frame": 715,
+          "words": 2
+        },
+        {
+          "text": "A sea of bikes",
+          "lowercase": "a sea of bikes",
+          "start_frame": 715,
+          "end_frame": 739,
+          "words": 4
+        },
+        {
+          "text": "that all look like",
+          "lowercase": "that all look like",
+          "start_frame": 739,
+          "end_frame": 763,
+          "words": 4
+        },
+        {
+          "text": "yours.",
+          "lowercase": "yours.",
+          "start_frame": 763,
+          "end_frame": 785,
+          "words": 1
+        }
+      ]
+    },
+    {
+      "id": "X2",
+      "text": "Where… is… mine?",
+      "start_frame": 800,
+      "end_frame": 845,
+      "words": 5,
+      "words_per_second": 2.703,
+      "voice_duration_s": 1.85,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 15,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Where… is… mine?",
+          "lowercase": "where… is… mine?",
+          "start_frame": 800,
+          "end_frame": 844,
+          "words": 5
+        }
+      ]
+    },
+    {
+      "id": "X3",
+      "text": "Pick a landmark for your row.",
+      "start_frame": 851,
+      "end_frame": 905,
+      "words": 6,
+      "words_per_second": 2.667,
+      "voice_duration_s": 2.25,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Pick a landmark",
+          "lowercase": "pick a landmark",
+          "start_frame": 851,
+          "end_frame": 878,
+          "words": 3
+        },
+        {
+          "text": "for your row.",
+          "lowercase": "for your row.",
+          "start_frame": 878,
+          "end_frame": 905,
+          "words": 3
+        }
+      ]
+    },
+    {
+      "id": "X4",
+      "text": "And buckle your helmet before you touch the bike.",
+      "start_frame": 911,
+      "end_frame": 989,
+      "words": 9,
+      "words_per_second": 2.791,
+      "voice_duration_s": 3.225,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "And buckle your helmet",
+          "lowercase": "and buckle your helmet",
+          "start_frame": 911,
+          "end_frame": 939,
+          "words": 4
+        },
+        {
+          "text": "before you touch",
+          "lowercase": "before you touch",
+          "start_frame": 939,
+          "end_frame": 966,
+          "words": 3
+        },
+        {
+          "text": "the bike.",
+          "lowercase": "the bike.",
+          "start_frame": 966,
+          "end_frame": 988,
+          "words": 2
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "text": "Four. The first run off the bike. Your legs feel like someone else's.",
+      "start_frame": 997,
+      "end_frame": 1111,
+      "words": 13,
+      "words_per_second": 2.751,
+      "voice_duration_s": 4.725,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 8,
+      "number_card": 4,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Four. The first run",
+          "lowercase": "four. the first run",
+          "start_frame": 997,
+          "end_frame": 1027,
+          "words": 4
+        },
+        {
+          "text": "off the bike. Your",
+          "lowercase": "off the bike. your",
+          "start_frame": 1027,
+          "end_frame": 1056,
+          "words": 4
+        },
+        {
+          "text": "legs feel like",
+          "lowercase": "legs feel like",
+          "start_frame": 1056,
+          "end_frame": 1082,
+          "words": 3
+        },
+        {
+          "text": "someone else's.",
+          "lowercase": "someone else's.",
+          "start_frame": 1082,
+          "end_frame": 1110,
+          "words": 2
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "text": "Heavy. Wobbly. Wrong.",
+      "start_frame": 1123,
+      "end_frame": 1177,
+      "words": 3,
+      "words_per_second": 2.449,
+      "voice_duration_s": 1.225,
+      "marked_internal_pause_s": 1,
+      "gap_before_frames": 12,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Heavy.",
+          "lowercase": "heavy.",
+          "start_frame": 1123,
+          "end_frame": 1133,
+          "words": 1
+        },
+        {
+          "text": "Wobbly.",
+          "lowercase": "wobbly.",
+          "start_frame": 1145,
+          "end_frame": 1155,
+          "words": 1
+        },
+        {
+          "text": "Wrong.",
+          "lowercase": "wrong.",
+          "start_frame": 1167,
+          "end_frame": 1176,
+          "words": 1
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "text": "Take short, quick steps. It passes.",
+      "start_frame": 1187,
+      "end_frame": 1240,
+      "words": 6,
+      "words_per_second": 2.727,
+      "voice_duration_s": 2.2,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 10,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Take short, quick",
+          "lowercase": "take short, quick",
+          "start_frame": 1187,
+          "end_frame": 1211,
+          "words": 3
+        },
+        {
+          "text": "steps. It passes.",
+          "lowercase": "steps. it passes.",
+          "start_frame": 1211,
+          "end_frame": 1240,
+          "words": 3
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "text": "Five. Nobody cares about your time.",
+      "start_frame": 1248,
+      "end_frame": 1303,
+      "words": 6,
+      "words_per_second": 2.637,
+      "voice_duration_s": 2.275,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 8,
+      "number_card": 5,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Five. Nobody cares",
+          "lowercase": "five. nobody cares",
+          "start_frame": 1248,
+          "end_frame": 1278,
+          "words": 3
+        },
+        {
+          "text": "about your time.",
+          "lowercase": "about your time.",
+          "start_frame": 1278,
+          "end_frame": 1303,
+          "words": 3
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "text": "Strangers will cheer your name like you're winning.",
+      "start_frame": 1309,
+      "end_frame": 1380,
+      "words": 8,
+      "words_per_second": 2.735,
+      "voice_duration_s": 2.925,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Strangers will cheer",
+          "lowercase": "strangers will cheer",
+          "start_frame": 1309,
+          "end_frame": 1335,
+          "words": 3
+        },
+        {
+          "text": "your name like you're",
+          "lowercase": "your name like you're",
+          "start_frame": 1335,
+          "end_frame": 1359,
+          "words": 4
+        },
+        {
+          "text": "winning.",
+          "lowercase": "winning.",
+          "start_frame": 1359,
+          "end_frame": 1379,
+          "words": 1
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "text": "Because finishing… is winning.",
+      "start_frame": 1386,
+      "end_frame": 1431,
+      "words": 5,
+      "words_per_second": 2.667,
+      "voice_duration_s": 1.875,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Because finishing…",
+          "lowercase": "because finishing…",
+          "start_frame": 1386,
+          "end_frame": 1410,
+          "words": 3
+        },
+        {
+          "text": "is winning.",
+          "lowercase": "is winning.",
+          "start_frame": 1410,
+          "end_frame": 1431,
+          "words": 2
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "text": "And six?",
+      "start_frame": 1437,
+      "end_frame": 1456,
+      "words": 2,
+      "words_per_second": 2.581,
+      "voice_duration_s": 0.775,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "And",
+          "lowercase": "and",
+          "start_frame": 1437,
+          "end_frame": 1445,
+          "words": 1
+        },
+        {
+          "text": "six?",
+          "lowercase": "six?",
+          "start_frame": 1445,
+          "end_frame": 1456,
+          "words": 1
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "text": "You'll sign up for the next one before you've even showered.",
+      "start_frame": 1467,
+      "end_frame": 1570,
+      "words": 11,
+      "words_per_second": 2.573,
+      "voice_duration_s": 4.275,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 11,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "You'll sign up for",
+          "lowercase": "you'll sign up for",
+          "start_frame": 1467,
+          "end_frame": 1499,
+          "words": 4
+        },
+        {
+          "text": "the next one before",
+          "lowercase": "the next one before",
+          "start_frame": 1499,
+          "end_frame": 1533,
+          "words": 4
+        },
+        {
+          "text": "you've even showered.",
+          "lowercase": "you've even showered.",
+          "start_frame": 1533,
+          "end_frame": 1570,
+          "words": 3
+        }
+      ]
+    }
+  ],
+  "extra_gap_frames": {
+    "R3": 4,
+    "B2": 5
+  }
+}

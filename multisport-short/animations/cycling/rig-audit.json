@@ -1,0 +1,108 @@
+{
+  "thigh": 0.430987238790199,
+  "shin": 0.41027429848821867,
+  "upperArm": 0.33151168908501555,
+  "forearm": 0.3021588985947624,
+  "torso": 0.5813776741499453,
+  "shoulderHalfWidth": 0.19,
+  "hipHalfWidth": 0.105,
+  "footBallVectorEstimate": [
+    0.1633,
+    -0.0471,
+    0
+  ],
+  "ankleSoleEstimate": 0.1028,
+  "headSizeEstimate": [
+    0.47,
+    0.49,
+    0.45
+  ],
+  "wristGripEstimate": 0.12,
+  "signs": [
+    {
+      "bone": "Thigh-1",
+      "type": "hip",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "Shin-1",
+      "type": "knee",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "UpperArm-1",
+      "type": "shoulder",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "Forearm-1",
+      "type": "elbow",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "Thigh1",
+      "type": "hip",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "Shin1",
+      "type": "knee",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "UpperArm1",
+      "type": "shoulder",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "Forearm1",
+      "type": "elbow",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    }
+  ],
+  "stress": [
+    {
+      "type": "knee",
+      "angle": -110,
+      "minEdgeRatio": 0.14769335317761578,
+      "maxEdgeRatio": 3.7780833725343066
+    },
+    {
+      "type": "hip",
+      "angle": -20,
+      "minEdgeRatio": 0.4735725362033763,
+      "maxEdgeRatio": 3.7780833725343066
+    },
+    {
+      "type": "hip",
+      "angle": 45,
+      "minEdgeRatio": 0.4735725362033763,
+      "maxEdgeRatio": 3.7780833725343066
+    },
+    {
+      "type": "shoulder",
+      "angle": 45,
+      "minEdgeRatio": 0.5185333196107088,
+      "maxEdgeRatio": 3.962646515496736
+    },
+    {
+      "type": "shoulder",
+      "angle": -50,
+      "minEdgeRatio": 0.4490873488124553,
+      "maxEdgeRatio": 3.950984045260619
+    }
+  ],
+  "limitations": [
+    "Foot ball, sole, head and grip dimensions are estimates from source geometry.",
+    "Stress ratios are coarse samples; visual skin caps remain unverified.",
+    "No separate lumbar or thoracic bones."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "5 Things I Wish I Knew Before My First Triathlon",
+  "voice": "af_heart",
+  "delivery_target_words_per_second": [2.4, 2.8],
+  "hook_max_words_per_second": 3.2,
+  "lines": [
+    {"id":"H1","start_shot":"H1","chunks":["Five things","I wish I knew","before my first","triathlon."],"hook":true,"tts_speed":1.99},
+    {"id":"H2","start_shot":"H2","chunks":["Number four","is the weirdest","feeling ever."],"tts_speed":1.89},
+    {"id":"S1","start_shot":"P1","split_after_chunk":2,"chunks":["One. The swim","start is chaos.","Arms. Feet.","Cold water."],"number_card":1,"tts_speed":1.97},
+    {"id":"S2","start_shot":"P3","chunks":["Suddenly, you can't breathe."],"tts_speed":1.40},
+    {"id":"S3","start_shot":"P4","chunks":["Totally normal.","Start wide or at","the back, breathe","out slowly, and","ease in."],"tts_speed":1.58},
+    {"id":"W1","start_shot":"W1","chunks":["Two. The wetsuit.","Getting in is","a workout."],"number_card":2,"tts_speed":1.72},
+    {"id":"W2","start_shot":"W2","chunks":["Getting out is a","wrestling match."],"tts_speed":1.56},
+    {"id":"W3-W4","start_shot":"W3","split_after_chunk":1,"chunks":["Put it on early.","And unzip it while","you're still running."],"pauses_after":{"0":0.6},"tts_speed":1.26},
+    {"id":"X1","start_shot":"X1","chunks":["Three. Transition.","A sea of bikes","that all look like","yours."],"number_card":3,"tts_speed":1.66},
+    {"id":"X2","start_shot":"X2","chunks":["Where… is… mine?"],"pause_before":0.6,"tts_speed":0.97},
+    {"id":"X3","start_shot":"X3","chunks":["Pick a landmark","for your row."],"tts_speed":1.38},
+    {"id":"X4","start_shot":"X4","chunks":["And buckle your helmet","before you touch","the bike."],"tts_speed":1.42},
+    {"id":"R1","start_shot":"R1","chunks":["Four. The first run","off the bike. Your","legs feel like","someone else's."],"number_card":4,"tts_speed":1.43},
+    {"id":"R2","start_shot":"R2","chunks":["Heavy.","Wobbly.","Wrong."],"pause_before":0.5,"pauses_after":{"0":0.5,"1":0.5},"music_stop_before_each_chunk":0.5,"tts_speed":3.87},
+    {"id":"R3","start_shot":"R3","chunks":["Take short, quick","steps. It passes."],"tts_speed":1.59},
+    {"id":"F1","start_shot":"F1","chunks":["Five. Nobody cares","about your time."],"number_card":5,"tts_speed":1.73},
+    {"id":"F2","start_shot":"F2","chunks":["Strangers will cheer","your name like you're","winning."],"tts_speed":1.66},
+    {"id":"F3","start_shot":"F3","chunks":["Because finishing…","is winning."],"tts_speed":1.74},
+    {"id":"B1","start_shot":"B1","chunks":["And","six?"],"surprise_card":true,"music_stop_before_last_chunk":0.5,"tts_speed":3.51},
+    {"id":"B2","start_shot":"B2","chunks":["You'll sign up for","the next one before","you've even showered."],"tts_speed":1.25}
+  ]
+}

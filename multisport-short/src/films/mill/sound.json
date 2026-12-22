@@ -1,5 +1,5 @@
 {
- "_about": "The mix for scripts/mix.py: the narration, one music bed under it, and a few effects on story actions. Times in seconds. Each event: [file in public/<film>/sfx/, when its peak lands, the peak's offset in the file, gain dB, trim [from, to] or null, fade-out s].",
+ "_about": "Audio plan: the narration, one music bed under it, and a few effects on story actions. Times in seconds. Each event: [file in public/<film>/sfx/, when its peak lands, the peak's offset in the file, gain dB, trim [from, to] or null, fade-out s].",
  "end": 54.1,
  "music": "music.mp3",
  "bed_under": 17.7,

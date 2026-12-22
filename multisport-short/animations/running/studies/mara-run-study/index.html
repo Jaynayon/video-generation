@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mara · Running pose study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#2b394d;color:#f8f2e4;font:14px system-ui}
+header{padding:14px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{background:#17b0a4;color:#172d36;border:0;border-radius:8px;padding:9px 14px;font-weight:650;cursor:pointer}
+button.active{background:#ffc85a}#view{height:calc(100vh - 68px);min-height:340px}canvas{display:block}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","lil-gui":"https://cdn.jsdelivr.net/npm/lil-gui@0.19.2/dist/lil-gui.esm.js"}}
+</script></head><body>
+<header><b>Mara / pose study</b><button data-p="0">Contact</button><button data-p="1">Midstance</button><button data-p="2">Toe-off</button><button data-p="3">Mid swing</button><button data-p="-1">Neutral</button></header>
+<div id="view"></div>
+<script type="module">
+import * as T from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GUI} from 'lil-gui';
+const C={teal:0x17b0a4,coral:0xf9604b,gold:0xffc85a,ink:0x2b394d,cream:0xf8f2e4,skin:0xa96340,hair:0x253443};
+const scene=new T.Scene();scene.background=new T.Color(0x687e7b);
+const camera=new T.PerspectiveCamera(32,1,.01,50);
+camera.position.set(0,.57,1.9);camera.lookAt(0,.49,0);
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;
+document.querySelector('#view').append(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.49,0);controls.enableDamping=true;
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.9});
+const M=Object.fromEntries(Object.entries(C).map(([k,c])=>[k,mat(c)]));
+function group(parent,x=0,y=0,z=0){let g=new T.Group();parent.add(g);g.position.set(x,y,z);return g;}
+function mesh(parent,geo,m,x,y,z){let o=new T.Mesh(geo,m);parent.add(o);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;return o;}
+function oval(p,m,x,y,z,a,b,c){let o=mesh(p,new T.SphereGeometry(1,40,28),m,x,y,z);o.scale.set(a,b,c);return o;}
+function limb(p,m,len,r){
+ // Overlap the rounded ends slightly at each pivot to close joint gaps.
+ return mesh(p,new T.CapsuleGeometry(r,Math.max(.001,len-.65*r),12,32),m,0,-len/2,0);
+}
+const root=group(scene),hips=group(root),spine=group(hips,0,.035,0),chest=group(spine,0,.115,0);
+oval(hips,M.ink,0,0,0,.066,.053,.083);
+oval(spine,M.teal,0,.064,0,.06,.11,.077);
+oval(chest,M.teal,.002,.035,0,.062,.089,.089);
+const neck=group(chest,0,.102,0);limb(neck,M.skin,.036,.026).position.y=.018;
+const head=group(neck,0,.045,0);
+oval(head,M.skin,0,.107,0,.142,.15,.139);
+oval(head,M.hair,-.018,.207,0,.137,.062,.141);
+oval(head,M.hair,-.132,.19,0,.061,.068,.072);
+for(let s of [-1,1])oval(head,M.ink,.126,.115,s*.055,.012,.017,.012);
+const legs=[],arms=[],axes=group(scene);
+for(let s of [-1,1]){
+ const thigh=group(hips,0,-.015,s*.045);limb(thigh,M.ink,.17,.041);
+ const shin=group(thigh,0,-.17,0);limb(shin,M.skin,.17,.03);
+ const foot=group(shin,0,-.17,0);
+ oval(foot,M.cream,.025,-.012,0,.061,.025,.031);
+ oval(foot,M.gold,.025,-.032,0,.061,.009,.032);
+ legs.push({thigh,shin,foot});
+ const shoulder=group(chest,.0,.06,s*.078);
+ const upper=group(shoulder);limb(upper,M.skin,.12,.026);
+ const fore=group(upper,0,-.12,0);limb(fore,M.skin,.12,.023);
+ const hand=group(fore,0,-.12,0);oval(hand,M.skin,0,-.018,0,.024,.035,.023);
+ arms.push({shoulder,upper,fore,hand});
+}
+const helpers=[];
+for(const j of [hips,spine,chest,neck,head,...legs.flatMap(l=>[l.thigh,l.shin,l.foot]),...arms.flatMap(a=>[a.shoulder,a.upper,a.fore,a.hand])]){
+ const h=new T.AxesHelper(.045);j.add(h);helpers.push(h);
+}
+const floor=mesh(scene,new T.PlaneGeometry(20,12),mat(C.coral),0,-.002,0);
+floor.rotation.x=-Math.PI/2;floor.castShadow=false;
+for(let z=-4;z<=4;z+=.55){
+ const l=mesh(scene,new T.PlaneGeometry(20,.008),mat(C.cream),0,.001,z);
+ l.rotation.x=-Math.PI/2;l.castShadow=false;
+}
+scene.add(new T.HemisphereLight(0xffe7ce,0xa5d4e5,1.7));
+const key=new T.DirectionalLight(0xffd29b,2.5);key.position.set(3,2,2);key.castShadow=true;
+key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-2;key.shadow.camera.right=2;
+key.shadow.camera.top=2;key.shadow.camera.bottom=-2;key.shadow.normalBias=.002;scene.add(key);
+const rim=new T.DirectionalLight(0x9ddfff,1.2);rim.position.set(-2,2,-3);scene.add(rim);
+const poses=[
+ {phi:0,hip:25,knee:15,ankle:5},
+ {phi:.15,hip:5,knee:40,ankle:20},
+ {phi:.35,hip:-15,knee:25,ankle:-20},
+ {phi:.70,hip:35,knee:85,ankle:0}
+];
+const cfg={cadence:172,lean:8,exaggeration:1.25,slow:1,twos:false,axes:false,angle:'Side',pose:0,phase:0,paused:true};
+const rad=d=>d*Math.PI/180;
+let current=0;
+function applyPose(i){
+ current=i;cfg.pose=i;const neutral=i<0;
+ const p=neutral?{hip:0,knee:0,ankle:0}:poses[i];
+ const other=neutral? p : [{hip:-15,knee:45,ankle:-10},{hip:15,knee:85,ankle:0},{hip:30,knee:45,ankle:5},{hip:-12,knee:30,ankle:-10}][i];
+ root.rotation.z=neutral?0:-rad(cfg.lean);hips.rotation.set(0,0,0);
+ // Lean the whole chain from the ground, keeping the gaze level.
+ spine.rotation.z=0;
+ chest.rotation.z=0;head.rotation.z=neutral?0:rad(cfg.lean);
+ hips.rotation.y=neutral?0:rad(5)*Math.cos(2*Math.PI*(p.phi||0));
+ chest.rotation.y=-hips.rotation.y*1.2;
+ legs.forEach((l,j)=>{
+  const k=j?p:other,f=cfg.exaggeration;
+  l.thigh.rotation.z=rad(k.hip*f);l.shin.rotation.z=-rad(Math.max(0,k.knee*f));
+  l.foot.rotation.z=rad(k.ankle*f);
+ });
+ arms.forEach((a,j)=>{
+  const forward=j===0,amount=neutral?0:rad(forward?35:-40);
+  a.upper.rotation.z=amount;a.fore.rotation.z=neutral?0:-rad(forward?80:110);
+  a.upper.rotation.x=(j?1:-1)*.07;
+ });
+ root.updateMatrixWorld(true);
+ // Place the lowest sole on the track for each static pose.
+ let min=Infinity;for(const l of legs){l.foot.traverse(o=>{if(o.isMesh){
+  const box=new T.Box3().setFromObject(o);min=Math.min(min,box.min.y);
+ }});}
+ hips.position.y-=0; // Hips are repositioned from a fixed baseline below.
+ root.position.y-=min;root.updateMatrixWorld(true);
+ document.querySelectorAll('button[data-p]').forEach(b=>b.classList.toggle('active',+b.dataset.p===i));
+}
+hips.position.y=.42;
+function setPose(i){root.position.y=0;applyPose(i);}
+document.querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>setPose(+b.dataset.p));
+const gui=new GUI({title:'Pose controls'});
+gui.add(cfg,'lean',0,15,.5).onChange(()=>setPose(current));
+gui.add(cfg,'exaggeration',.75,1.5,.05).onChange(()=>setPose(current));
+gui.add(cfg,'axes').onChange(v=>helpers.forEach(h=>h.visible=v));
+gui.add(cfg,'angle',['Side','Three-quarter']).onChange(v=>{
+ camera.position.set(v==='Side'?0:1,.57,v==='Side'?1.9:1.6);controls.target.set(0,.49,0);
+});
+helpers.forEach(h=>h.visible=false);
+function resize(){const el=document.querySelector('#view'),w=el.clientWidth,h=el.clientHeight;
+ renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();setPose(0);
+window.setStudyPose=setPose;
+window.studyImage=i=>{
+ setPose(i);controls.update();renderer.setSize(1000,700);camera.aspect=1000/700;camera.updateProjectionMatrix();
+ renderer.render(scene,camera);const image=renderer.domElement.toDataURL('image/png');resize();return image;
+};
+function draw(){controls.update();renderer.render(scene,camera);requestAnimationFrame(draw);}draw();
+window.studyReady=true;
+</script></body></html>

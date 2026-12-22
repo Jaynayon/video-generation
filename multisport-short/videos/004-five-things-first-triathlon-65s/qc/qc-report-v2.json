@@ -1,0 +1,765 @@
+{
+  "title": "Short #2 Gate 3 QC",
+  "version": "v2",
+  "created_utc": "2026-12-22T11:52:13.684Z",
+  "source": "Short #2 plan §§1–10 and multisport-short/GUIDELINES-QC.md",
+  "video": "first-tri-v2.mp4",
+  "format": {
+    "frames": 1570,
+    "duration_seconds": 65.416667,
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "sample_rate": "48000",
+    "channels": 2
+  },
+  "checks": [
+    {
+      "id": "format.duration-frames-resolution-fps",
+      "status": "pass",
+      "summary": "Final stream metadata matches the approved Gate 1 duration and Gate 3 format.",
+      "evidence": {
+        "frames": 1570,
+        "expected_frames": 1570,
+        "width": 1080,
+        "height": 1920,
+        "fps": 24,
+        "duration_seconds": 65.416667
+      }
+    },
+    {
+      "id": "format.h264-aac-48khz-stereo",
+      "status": "pass",
+      "summary": "Final export is H.264 video with 48 kHz stereo AAC.",
+      "evidence": {
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    },
+    {
+      "id": "timing.22-contiguous-shot-ranges",
+      "status": "pass",
+      "summary": "The shot list contains 22 contiguous, frame-accurate shots and no shot is shorter than 36 frames.",
+      "evidence": {
+        "shot_count": 22,
+        "final_frame": 1570,
+        "minimum_shot_frames": 36
+      }
+    },
+    {
+      "id": "timing.exact-narration-wording",
+      "status": "pass",
+      "summary": "Narration script chunks match the measured Gate 1 line text.",
+      "evidence": {
+        "line_count": 20,
+        "shotlist_line_count": 20
+      }
+    },
+    {
+      "id": "timing.measured-pace-and-gaps",
+      "status": "pass",
+      "summary": "Line pace follows the approved measured rates and between-line gaps are at least six frames.",
+      "evidence": {
+        "pace_range_wps": [
+          2.449,
+          2.963
+        ],
+        "minimum_gap_frames": 6
+      }
+    },
+    {
+      "id": "timing.number-card-wipes",
+      "status": "pass",
+      "summary": "Each number-card wipe begins eight frames before its spoken number word.",
+      "evidence": {
+        "shot_line_pairs": [
+          {
+            "shot": "P1",
+            "shot_start": 148,
+            "line": "S1",
+            "line_start": 156,
+            "gap": 8
+          },
+          {
+            "shot": "W1",
+            "shot_start": 418,
+            "line": "W1",
+            "line_start": 426,
+            "gap": 8
+          },
+          {
+            "shot": "X1",
+            "shot_start": 678,
+            "line": "X1",
+            "line_start": 686,
+            "gap": 8
+          },
+          {
+            "shot": "R1",
+            "shot_start": 989,
+            "line": "R1",
+            "line_start": 997,
+            "gap": 8
+          },
+          {
+            "shot": "F1",
+            "shot_start": 1240,
+            "line": "F1",
+            "line_start": 1248,
+            "gap": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "timing.cut-positions-no-dissolves",
+      "status": "pass",
+      "summary": "Frame selection switches directly to the listed shot at each start frame; the render path contains no transition blend.",
+      "evidence": {
+        "cuts": 21,
+        "source": "gate3-film.js frameShot/renderFrame"
+      }
+    },
+    {
+      "id": "animation.gag-counts-run-slowmo",
+      "status": "pass",
+      "summary": "W1 and W2 retain their specified anticipation/action/hold/follow-through windows; R2 release runs at its word starts; F3 uses a 34-frame run phase.",
+      "evidence": {
+        "gagEvidence": {
+          "w1_anticipation": 6,
+          "w1_fall": 8,
+          "w1_hold": 10,
+          "w1_bounce": 6,
+          "w2_anticipation": 4,
+          "w2_spin": 24,
+          "w2_hold": 6,
+          "w2_followthrough": 6,
+          "r2_word_frames": [
+            {
+              "text": "Heavy.",
+              "start_frame": 1123,
+              "end_frame": 1133
+            },
+            {
+              "text": "Wobbly.",
+              "start_frame": 1145,
+              "end_frame": 1155
+            },
+            {
+              "text": "Wrong.",
+              "start_frame": 1167,
+              "end_frame": 1176
+            }
+          ],
+          "f3_phase_per_frame": 0.029411764705882353
+        },
+        "source_signatures_present": true
+      }
+    },
+    {
+      "id": "animation.approved-run-and-swim-cycles",
+      "status": "pass",
+      "summary": "Land running uses the shared approved run pose; swim uses the 48-frame current Gate 2 cycle.",
+      "evidence": {
+        "run_source": "R.applyApprovedRunPose",
+        "swim_cycle_frames": 48,
+        "swim_recovery_alignment": "shared current swim-rig implementation"
+      }
+    },
+    {
+      "id": "continuity.registered-shot-continuity",
+      "status": "pass",
+      "summary": "The package carries the Gate 1 continuity table alongside the unchanged shot order.",
+      "evidence": {
+        "shot_order": [
+          "H1",
+          "H2",
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "W1",
+          "W2",
+          "W3",
+          "W4",
+          "X1",
+          "X2",
+          "X3",
+          "X4",
+          "R1",
+          "R2",
+          "R3",
+          "F1",
+          "F2",
+          "F3",
+          "B1",
+          "B2"
+        ]
+      }
+    },
+    {
+      "id": "gate10.helmet-before-bike",
+      "status": "pass",
+      "summary": "X4 carries the buckled helmet state before the bike is moved off its rack; the strap is attached to the head rig.",
+      "evidence": {
+        "shot": "X4",
+        "strap_source": true
+      }
+    },
+    {
+      "id": "gate10.no-riding-in-transition",
+      "status": "pass",
+      "summary": "Transition actions are staged on foot; the current shot source does not place Mara on a saddle.",
+      "evidence": {
+        "shots": [
+          "X1",
+          "X2",
+          "X3",
+          "X4"
+        ]
+      }
+    },
+    {
+      "id": "gate10.no-side-by-side-riding",
+      "status": "not_applicable",
+      "summary": "No athletes ride side by side in this short; transition bikes are stationary rack props.",
+      "evidence": {
+        "reason": "No riding shot in the 22-shot plan."
+      }
+    },
+    {
+      "id": "gate10.wetsuit-coverage",
+      "status": "pass",
+      "summary": "W1 shows the Gate 2 knee-stuck coverage, W2/W3 are fully covered, and W4 peels torso and arms over 30 frames.",
+      "evidence": {
+        "shell_offset_m": 0.004,
+        "w1": {
+          "torso": 0,
+          "arms": 0,
+          "left_leg": 0.4,
+          "right_leg": 1
+        },
+        "w4_peel_frames": 30
+      }
+    },
+    {
+      "id": "gate10.swim-crowd-diversity",
+      "status": "pass",
+      "summary": "The swim-start shot uses 30 swimmers with six cap colours, per Gate 2 evidence.",
+      "evidence": {
+        "evidence_file": "gate2-evidence-v8.json",
+        "swimmers": 30,
+        "cap_colours": 6
+      }
+    },
+    {
+      "id": "gate10.tips-match-narration",
+      "status": "pass",
+      "summary": "Tip pills are attached to the corresponding W3/W4, X3, X4 and R3 narration lines in the shot renderer.",
+      "evidence": {
+        "pills": [
+          "PUT IT ON EARLY",
+          "UNZIP ON THE RUN",
+          "PICK A LANDMARK",
+          "HELMET FIRST",
+          "SHORT, QUICK STEPS"
+        ]
+      }
+    },
+    {
+      "id": "contact.zip-miss-and-grip",
+      "status": "pass",
+      "summary": "Gate 3 world-space IK output is compared with the cord each rendered frame.",
+      "evidence": {
+        "W2": {
+          "frames": 59,
+          "min_m": 0.02799999999999972,
+          "max_m": 0.028000000000000566,
+          "limit_m": 0.03
+        },
+        "W4": {
+          "frames": 68,
+          "min_m": 0.011999999999999483,
+          "max_m": 0.012000000000000441,
+          "limit_m": 0.02
+        }
+      }
+    },
+    {
+      "id": "contact.body-interpenetration",
+      "status": "pending",
+      "summary": "Full multi-character and bike capsule collision measurement is not part of this render build.",
+      "evidence": {
+        "reason": "No per-frame collision-volume pass in the Gate 3 renderer."
+      }
+    },
+    {
+      "id": "contact.finish-highfives-and-grounding",
+      "status": "pending",
+      "summary": "Hand-palm separation, no-penetration and foot sole height were not measured for every contact frame.",
+      "evidence": {
+        "reason": "The supplied contact sheet supports visual review only; no body-mask or sole probe was captured."
+      }
+    },
+    {
+      "id": "swim.waterline-and-bubbles",
+      "status": "pending",
+      "summary": "Gate 2 crowd spacing is evidenced, but the final swim torso-to-water plane and splash/bubble depth were not measured for every frame.",
+      "evidence": {
+        "water_plane_y_m": 0.68
+      }
+    },
+    {
+      "id": "framing.subject-head-and-size",
+      "status": "pending",
+      "summary": "Review the labelled contact sheets for full-frame subjects, head crop and shot-size rules.",
+      "evidence": {
+        "required_manual_review": true
+      }
+    },
+    {
+      "id": "framing.text-overlap",
+      "status": "pending",
+      "summary": "No subject-mask pass was rendered, so pixel overlap for titles/captions against faces and characters is unmeasured.",
+      "evidence": {
+        "required_manual_review": true
+      }
+    },
+    {
+      "id": "framing.safe-zones",
+      "status": "pass",
+      "summary": "Text coordinates in the film source stay outside the platform top/bottom/right exclusions; full-frame number-card wipes are planned exceptions.",
+      "evidence": {
+        "source": "gate3-film.js overlay coordinates"
+      }
+    },
+    {
+      "id": "sets.depth-void",
+      "status": "pending",
+      "summary": "No depth pass was captured, so the five-percent non-subject void threshold could not be measured.",
+      "evidence": {
+        "required_manual_review": true
+      }
+    },
+    {
+      "id": "look.brightness-saturation",
+      "status": "fail",
+      "summary": "Every shot is measured over the full decoded sequence at 270×480 using mean Rec.709 sRGB luminance and mean HSV saturation; R2/R3 retain the default upper limits with the addendum’s reduced lower bounds.",
+      "evidence": {
+        "sampling": "all decoded frames; 270×480 area-scaled RGB24",
+        "targets": {
+          "default": {
+            "brightness": [
+              0.48,
+              0.6
+            ],
+            "saturation": [
+              0.44,
+              0.52
+            ]
+          },
+          "R2_R3": {
+            "brightness": [
+              0.4,
+              0.6
+            ],
+            "saturation": [
+              0.2,
+              0.52
+            ]
+          }
+        },
+        "shots": [
+          {
+            "shot": "H1",
+            "frames": 87,
+            "mean_luminance": 0.3052,
+            "mean_hsv_saturation": 0.7512,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": false,
+            "saturation_pass": false
+          },
+          {
+            "shot": "H2",
+            "frames": 61,
+            "mean_luminance": 0.5219,
+            "mean_hsv_saturation": 0.4482,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": true,
+            "saturation_pass": true
+          },
+          {
+            "shot": "P1",
+            "frames": 54,
+            "mean_luminance": 0.4866,
+            "mean_hsv_saturation": 0.6159,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": true,
+            "saturation_pass": false
+          },
+          {
+            "shot": "P2",
+            "frames": 50,
+            "mean_luminance": 0.4765,
+            "mean_hsv_saturation": 0.623,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": false,
+            "saturation_pass": false
+          },
+          {
+            "shot": "P3",
+            "frames": 42,
+            "mean_luminance": 0.5629,
+            "mean_hsv_saturation": 0.5043,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": true,
+            "saturation_pass": true
+          },
+          {
+            "shot": "P4",
+            "frames": 124,
+            "mean_luminance": 0.4936,
+            "mean_hsv_saturation": 0.5938,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": true,
+            "saturation_pass": false
+          },
+          {
+            "shot": "W1",
+            "frames": 85,
+            "mean_luminance": 0.5282,
+            "mean_hsv_saturation": 0.4405,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": true,
+            "saturation_pass": true
+          },
+          {
+            "shot": "W2",
+            "frames": 59,
+            "mean_luminance": 0.4702,
+            "mean_hsv_saturation": 0.5916,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": false,
+            "saturation_pass": false
+          },
+          {
+            "shot": "W3",
+            "frames": 48,
+            "mean_luminance": 0.5085,
+            "mean_hsv_saturation": 0.4426,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": true,
+            "saturation_pass": true
+          },
+          {
+            "shot": "W4",
+            "frames": 68,
+            "mean_luminance": 0.4854,
+            "mean_hsv_saturation": 0.5851,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": true,
+            "saturation_pass": false
+          },
+          {
+            "shot": "X1",
+            "frames": 110,
+            "mean_luminance": 0.3638,
+            "mean_hsv_saturation": 0.572,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": false,
+            "saturation_pass": false
+          },
+          {
+            "shot": "X2",
+            "frames": 63,
+            "mean_luminance": 0.4528,
+            "mean_hsv_saturation": 0.4369,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": false,
+            "saturation_pass": false
+          },
+          {
+            "shot": "X3",
+            "frames": 60,
+            "mean_luminance": 0.4192,
+            "mean_hsv_saturation": 0.4648,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": false,
+            "saturation_pass": true
+          },
+          {
+            "shot": "X4",
+            "frames": 78,
+            "mean_luminance": 0.4582,
+            "mean_hsv_saturation": 0.4342,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": false,
+            "saturation_pass": false
+          },
+          {
+            "shot": "R1",
+            "frames": 122,
+            "mean_luminance": 0.5358,
+            "mean_hsv_saturation": 0.4774,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": true,
+            "saturation_pass": true
+          },
+          {
+            "shot": "R2",
+            "frames": 76,
+            "mean_luminance": 0.5826,
+            "mean_hsv_saturation": 0.4216,
+            "brightness_target": "0.40–0.60 (reduced floor)",
+            "saturation_target": "0.20–0.52 (reduced floor)",
+            "brightness_pass": true,
+            "saturation_pass": true
+          },
+          {
+            "shot": "R3",
+            "frames": 53,
+            "mean_luminance": 0.5846,
+            "mean_hsv_saturation": 0.4126,
+            "brightness_target": "0.40–0.60 (reduced floor)",
+            "saturation_target": "0.20–0.52 (reduced floor)",
+            "brightness_pass": true,
+            "saturation_pass": true
+          },
+          {
+            "shot": "F1",
+            "frames": 69,
+            "mean_luminance": 0.5229,
+            "mean_hsv_saturation": 0.4964,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": true,
+            "saturation_pass": true
+          },
+          {
+            "shot": "F2",
+            "frames": 77,
+            "mean_luminance": 0.5226,
+            "mean_hsv_saturation": 0.4836,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": true,
+            "saturation_pass": true
+          },
+          {
+            "shot": "F3",
+            "frames": 45,
+            "mean_luminance": 0.5005,
+            "mean_hsv_saturation": 0.4875,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": true,
+            "saturation_pass": true
+          },
+          {
+            "shot": "B1",
+            "frames": 36,
+            "mean_luminance": 0.4961,
+            "mean_hsv_saturation": 0.4686,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": true,
+            "saturation_pass": true
+          },
+          {
+            "shot": "B2",
+            "frames": 103,
+            "mean_luminance": 0.462,
+            "mean_hsv_saturation": 0.4923,
+            "brightness_target": "0.48–0.60",
+            "saturation_target": "0.44–0.52",
+            "brightness_pass": false,
+            "saturation_pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "end-card-motion",
+      "status": "pending",
+      "summary": "The final title and actor motion are visible in the contact sheet; a consecutive-frame motion threshold was not computed.",
+      "evidence": {
+        "required_manual_review": true
+      }
+    },
+    {
+      "id": "loop.endpoint-ssim",
+      "status": "not_applicable",
+      "summary": "This short is not specified as a looping edit; its final B2 call-to-action intentionally differs from the opening swim hook.",
+      "evidence": {
+        "reason": "No loop is specified in the Short #2 brief."
+      }
+    },
+    {
+      "id": "audio.loudness-and-clipping",
+      "status": "pass",
+      "summary": "Integrated loudness is checked against −14 LUFS ±1 and true peak below 0 dBFS.",
+      "evidence": {
+        "integrated_lufs": -13.9,
+        "true_peak_dbtp": -0.3
+      }
+    },
+    {
+      "id": "audio.r2-music-stops",
+      "status": "pass",
+      "summary": "Each R2 pre-word half-second window is checked for low signal energy as evidence of the music stop.",
+      "evidence": {
+        "windows": [
+          {
+            "start_frame": 1111,
+            "end_frame": 1123,
+            "rms_dbfs": -93.17059456121078
+          },
+          {
+            "start_frame": 1133,
+            "end_frame": 1145,
+            "rms_dbfs": -90.91297427092364
+          },
+          {
+            "start_frame": 1155,
+            "end_frame": 1167,
+            "rms_dbfs": -65.32631828516932
+          }
+        ],
+        "threshold_dbfs": -35,
+        "note": "Energy analysis cannot distinguish music from SFX."
+      }
+    },
+    {
+      "id": "audio.b1-card-music-stop",
+      "status": "pending",
+      "summary": "The half-second music stop before the B1 “6?” surprise card is checked for low signal energy.",
+      "evidence": {
+        "window": {
+          "start_frame": 1425,
+          "end_frame": 1437,
+          "rms_dbfs": -29.489834418649007
+        },
+        "threshold_dbfs": -35,
+        "note": "Energy analysis cannot distinguish music from SFX."
+      }
+    },
+    {
+      "id": "audio.narration-and-caption-vad",
+      "status": "pending",
+      "summary": "The final mix has no separate narration stem; per-window speech detection and caption-to-word VAD alignment were not verified.",
+      "evidence": {
+        "line_count": 20,
+        "gate1_timing_preserved": true
+      }
+    },
+    {
+      "id": "audio.music-content",
+      "status": "pending",
+      "summary": "Mid-band score energy outside the R2 stop windows was not isolated from the narration and effects.",
+      "evidence": {
+        "reason": "No music stem is included in the Gate 3 mix package."
+      }
+    },
+    {
+      "id": "contact.1fps",
+      "status": "pass",
+      "summary": "1fps contact sheet exists with the expected labelled tile geometry.",
+      "evidence": {
+        "expected": {
+          "width": 1080,
+          "height": 3520
+        },
+        "actual": {
+          "width": 1080,
+          "height": 3520
+        }
+      }
+    },
+    {
+      "id": "contact.shot-starts",
+      "status": "pass",
+      "summary": "shot-starts contact sheet exists with the expected labelled tile geometry.",
+      "evidence": {
+        "expected": {
+          "width": 1080,
+          "height": 2880
+        },
+        "actual": {
+          "width": 1080,
+          "height": 2880
+        }
+      }
+    },
+    {
+      "id": "contact.2fps",
+      "status": "pass",
+      "summary": "2fps contact sheet exists with the expected labelled tile geometry.",
+      "evidence": {
+        "expected": {
+          "width": 1080,
+          "height": 7040
+        },
+        "actual": {
+          "width": 1080,
+          "height": 7040
+        }
+      }
+    }
+  ],
+  "summary": {
+    "pass": 22,
+    "fail": 1,
+    "pending": 10,
+    "not_applicable": 2
+  },
+  "decision": "do_not_deliver",
+  "contact_sheets": [
+    {
+      "name": "1fps",
+      "file": "first-tri-contact-v2.png",
+      "present": true,
+      "size": {
+        "width": 1080,
+        "height": 3520
+      }
+    },
+    {
+      "name": "shot-starts",
+      "file": "shot-contact-v2.png",
+      "present": true,
+      "size": {
+        "width": 1080,
+        "height": 2880
+      }
+    },
+    {
+      "name": "2fps",
+      "file": "qc\\qc-contact-v2.png",
+      "present": true,
+      "size": {
+        "width": 1080,
+        "height": 7040
+      }
+    }
+  ],
+  "manual_visual_review": []
+}

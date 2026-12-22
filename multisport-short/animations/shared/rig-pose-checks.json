@@ -1,0 +1,84 @@
+{
+  "signs": [
+    {
+      "bone": "Thigh-1",
+      "type": "hip",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "Shin-1",
+      "type": "knee",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "UpperArm-1",
+      "type": "shoulder",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "Forearm-1",
+      "type": "elbow",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "Thigh1",
+      "type": "hip",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "Shin1",
+      "type": "knee",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "UpperArm1",
+      "type": "shoulder",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "Forearm1",
+      "type": "elbow",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    }
+  ],
+  "stress": [
+    {
+      "type": "knee",
+      "angle": -110,
+      "minEdgeRatio": 0.147693710912527,
+      "maxEdgeRatio": 3.778083291179662
+    },
+    {
+      "type": "hip",
+      "angle": -20,
+      "minEdgeRatio": 0.47357251890199104,
+      "maxEdgeRatio": 3.778083291179662
+    },
+    {
+      "type": "hip",
+      "angle": 45,
+      "minEdgeRatio": 0.47357251890199104,
+      "maxEdgeRatio": 3.778083291179662
+    },
+    {
+      "type": "shoulder",
+      "angle": 45,
+      "minEdgeRatio": 0.5185334885172727,
+      "maxEdgeRatio": 3.962646415003905
+    },
+    {
+      "type": "shoulder",
+      "angle": -50,
+      "minEdgeRatio": 0.44908735748970413,
+      "maxEdgeRatio": 3.9509839543766847
+    }
+  ]
+}

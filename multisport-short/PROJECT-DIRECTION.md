@@ -23,10 +23,11 @@ direction:
 visual:
   style: 'Warm clay 3D with soft continuous geometry, detailed but restrained sets, and believable athletic motion.'
   palette: 'Teal, coral, gold, ink and cream; preserve the established warm clay palette.'
-  lead_model: 'clay-preview/seamless-mara.glb'
+  lead_model: 'characters/seamless-mara.glb'
   default_hair_color: '#171411'
+  athlete_head: 'Keep all athlete heads smooth and earless. Hair, helmets and caps must cover the scalp at the crown, temples and back with no skin gaps or protrusions outside the intended edge. Exposed scalp is allowed only for an intentional bald/no-hair design; keep the face clear below the intended hairline or gear edge.'
   default_suit: 'White and ink gradient race trisuit (white-ink-gradient)'
-  alternate_suit: 'Teal and coral; Video 003 Mara and Kai colorways are also available through clay-preview/wardrobe.js'
+  alternate_suit: 'Teal and coral; Video 003 Mara and Kai colorways are also available through characters/wardrobe/wardrobe.js'
   outline:
     treatment: 'Thin dark ink rim on visible athletes and bicycle meshes; no outline on scenery.'
     status: preferred

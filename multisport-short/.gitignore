@@ -1,5 +1,4 @@
 teardown/
-drafts/private-reference-*
 **/__pycache__/
 node_modules/
 out/

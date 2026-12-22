@@ -52,8 +52,8 @@ export interface Shot {
 // - a camera that turns 100 degrees or more: a slid aim point passes under the lens and the move looks at the floor;
 //   `turn` turns the camera on the short arc instead. Only where the aims are far apart: turning every join made
 //   more hard cuts, not fewer.
-// Check a join on the measured render (scripts/cutspots.py on its work folder, or the detector's cut list), never on
-// stills: three rounds of a test film "passed" on stills a few frames apart and the detector still counted the cut.
+// Check a join on the measured render, never on stills: three rounds of a test film "passed" on stills a few frames
+// apart and the detector still counted the cut.
 /** Two shots as one camera move into B, centred on `at` (seconds, from W). */
 function join(A: Shot, B: Shot, at: number, blend = 0.9, lift = 0, turn = false): Shot {
   const cam = (t: number): Cam => {

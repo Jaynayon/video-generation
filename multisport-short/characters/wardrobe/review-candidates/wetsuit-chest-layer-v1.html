@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/videos/003-life-in-three-paces-32s/direction/">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff4e0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><script type="module">
+import '/videos/003-life-in-three-paces-32s/direction/lookdev.js';
+for(let i=0;i<600&&!window.gate3Runtime;i++)await new Promise(r=>setTimeout(r,50));
+if(!window.gate3Runtime)throw new Error('Shared athlete runtime failed to load');
+const R=window.gate3Runtime,T=R.THREE,ctx=R.setupScene({cameraPosition:[3.2,.42,0],target:[0,.42,0],fov:34,exposure:1.12});
+const root=R.addPerson(ctx,'mara',{pose:'rest',position:[0,0,0],scale:1,gear:'run',outlined:false});
+const body=root.getObjectByProperty('isSkinnedMesh',true),bones=body.skeleton.bones;
+if(!body)throw new Error('Skinned body mesh missing');
+function makeShell(offset,threshold){
+ const geometry=body.geometry.clone(),p=geometry.attributes.position,n=geometry.attributes.normal;
+ const si=geometry.attributes.skinIndex,sw=geometry.attributes.skinWeight,groups=new Float32Array(p.count*5);
+ const sideFor=name=>name.endsWith('-1')?-1:1;
+ for(let i=0;i<p.count;i++){
+  let torso=0,leftArm=0,rightArm=0,leftLeg=0,rightLeg=0;
+  for(let j=0;j<si.itemSize;j++){
+   const index=si.array[i*si.itemSize+j],w=sw.array[i*sw.itemSize+j],name=bones[index]?.name||'';
+   if(name==='Pelvis'||name==='Chest')torso+=w;
+   if(name.startsWith('UpperArm')||name.startsWith('Forearm')){if(sideFor(name)<0)leftArm+=w;else rightArm+=w;}
+   if(name.startsWith('Thigh')||name.startsWith('Shin')){if(sideFor(name)<0)leftLeg+=w;else rightLeg+=w;}
+  }
+  groups.set([torso,leftArm,rightArm,leftLeg,rightLeg],i*5);
+  if(offset){p.setXYZ(i,p.getX(i)+n.getX(i)*offset,p.getY(i)+n.getY(i)*offset,p.getZ(i)+n.getZ(i)*offset);}
+ }
+ const a=new Float32Array(p.count*4),b=new Float32Array(p.count);
+ for(let i=0;i<p.count;i++){a.set([groups[i*5],groups[i*5+1],groups[i*5+2],groups[i*5+3]],i*4);b[i]=groups[i*5+4];}
+ geometry.setAttribute('suitA',new T.Float32BufferAttribute(a,4));geometry.setAttribute('suitLegR',new T.Float32BufferAttribute(b,1));
+ const ink=new T.Color(0x264653),teal=new T.Color(0x2a9d8f),uniforms={coverageA:{value:new T.Vector4(1,1,1,1)},legR:{value:1}};
+ const material=new T.MeshStandardMaterial({color:0xffffff,roughness:.45});
+ material.onBeforeCompile=shader=>{
+  shader.uniforms.uCoverageA=uniforms.coverageA;shader.uniforms.uLegR=uniforms.legR;
+  shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 suitA;\nattribute float suitLegR;\nvarying vec3 vSuitBind;\nvarying vec4 vSuitA;\nvarying float vSuitLegR;');
+  shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvSuitBind=position;\nvSuitA=suitA;\nvSuitLegR=suitLegR;');
+  shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform vec4 uCoverageA;\nuniform float uLegR;\nvarying vec3 vSuitBind;\nvarying vec4 vSuitA;\nvarying float vSuitLegR;');
+  const mask=`float torsoT=clamp((vSuitBind.y+0.12)/0.58,0.0,1.0);\nfloat armT=1.0-clamp((abs(vSuitBind.z)-0.19)/0.77,0.0,1.0);\nfloat legT=clamp((vSuitBind.y+1.02)/0.90,0.0,1.0);\nfloat keep=0.0;\nif(torsoT<=uCoverageA.x+0.001)keep=max(keep,vSuitA.x);\nif(armT<=uCoverageA.y+0.001)keep=max(keep,vSuitA.y);\nif(armT<=uCoverageA.z+0.001)keep=max(keep,vSuitA.z);\nif(legT<=uCoverageA.w+0.001)keep=max(keep,vSuitA.w);\nif(legT<=uLegR+0.001)keep=max(keep,vSuitLegR);\nif(keep<${threshold.toFixed(3)})discard;`;
+  shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>\n${mask}\nfloat panel=smoothstep(0.145,0.175,abs(vSuitBind.z))*(1.0-smoothstep(0.205,0.23,abs(vSuitBind.z)));\nfloat suitZone=clamp(vSuitA.x+vSuitA.y+vSuitA.z+vSuitA.w+vSuitLegR,0.0,1.0);\ndiffuseColor.rgb=mix(vec3(${ink.r.toFixed(5)},${ink.g.toFixed(5)},${ink.b.toFixed(5)}),vec3(${teal.r.toFixed(5)},${teal.g.toFixed(5)},${teal.b.toFixed(5)}),panel*suitZone);`);
+ };
+ material.customProgramCacheKey=()=>`chest-layer-${offset}-${threshold}`;
+ const shell=new T.SkinnedMesh(geometry,material);shell.name=`ChestLayerDiagnostic-${offset}-${threshold}`;shell.bind(body.skeleton,body.bindMatrix);shell.position.copy(body.position);shell.quaternion.copy(body.quaternion);shell.scale.copy(body.scale);shell.castShadow=true;shell.receiveShadow=true;body.parent.add(shell);return shell;
+}
+const current=makeShell(.004,.24),relaxedMask=makeShell(.004,.01),zeroOffset=makeShell(0,.24);
+const labels=['Body only','4 mm shell only','4 mm shell over body','4 mm shell, lower coverage cutoff'];
+const output=document.createElement('canvas');output.width=1920;output.height=680;const out=output.getContext('2d');out.fillStyle='#fff4e0';out.fillRect(0,0,output.width,output.height);
+const drawLabel=(text,x)=>{out.fillStyle='#264653';out.fillRect(x,0,480,44);out.fillStyle='#fff4e0';out.font='bold 22px Arial';out.textBaseline='middle';out.fillText(text,x+12,22);};
+for(let i=0;i<4;i++){
+ const x=i*480;drawLabel(labels[i],x);
+ body.visible=i!==1;current.visible=i===1||i===2;relaxedMask.visible=i===3;zeroOffset.visible=false;
+ ctx.camera.position.set(3.2,.42,0);ctx.camera.lookAt(0,.42,0);ctx.camera.aspect=480/600;ctx.camera.updateProjectionMatrix();
+ R.renderer.setSize(480,600,false);R.renderer.render(ctx.scene,ctx.camera);out.drawImage(R.renderer.domElement,x,44,480,600);
+}
+window.wetsuitChestReady=true;window.wetsuitChestPng=output.toDataURL('image/png');
+</script></body></html>

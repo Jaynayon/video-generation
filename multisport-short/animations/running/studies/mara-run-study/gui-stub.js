@@ -1,0 +1,1 @@
+export class GUI { add(){return {onChange(){return this}}} }

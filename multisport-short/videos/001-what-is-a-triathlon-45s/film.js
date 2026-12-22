@@ -1,13 +1,13 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {prepareRun} from './run-pose.js';
-import {prepareSwim,V,rad} from '../../clay-preview/swim-rig.js';
-import {buildBike} from '../../cycling-study/bikes.js';
-import {createFit} from '../../cycling-study/fit.js';
-import {addBikeOutline,addCharacterOutline} from '../../clay-preview/outlines.js';
+import {prepareSwim,V,rad} from '../../animations/swimming/swim-rig.js';
+import {buildBike} from '../../animations/cycling/bikes.js';
+import {createFit} from '../../animations/cycling/fit.js';
+import {addBikeOutline,addCharacterOutline} from '../../characters/outlines.js';
 const scene=new T.Scene(), loader=new GLTFLoader();
 const load=async()=>{
- const model=(await loader.loadAsync('/clay-preview/seamless-mara.glb')).scene;
+ const model=(await loader.loadAsync('/characters/seamless-mara.glb')).scene;
  addCharacterOutline(model);return model;
 };
 const run=prepareRun(await load(),scene);

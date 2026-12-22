@@ -211,13 +211,13 @@
       "pass": true,
       "evidence": [
         {
-          "file": "multisport-short/clay-preview/seamless-mara.glb",
+          "file": "multisport-short/characters/seamless-mara.glb",
           "head_blob": "59c85aa0632837e44d77e5a1f03fb61d2f5abcf4",
           "working_blob": "59c85aa0632837e44d77e5a1f03fb61d2f5abcf4",
           "unchanged": true
         },
         {
-          "file": "multisport-short/clay-preview/seamless-athlete.mjs",
+          "file": "multisport-short/characters/seamless-athlete.mjs",
           "head_blob": "6a07b08b69aa0f265e6305c3bbe5271137666fe1",
           "working_blob": "6a07b08b69aa0f265e6305c3bbe5271137666fe1",
           "unchanged": true

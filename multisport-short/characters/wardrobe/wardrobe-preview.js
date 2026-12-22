@@ -1,0 +1,14 @@
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {applyTrisuit} from './wardrobe.js';
+const w=1200,h=900;
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(w,h);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;document.body.appendChild(renderer.domElement);
+const gltf=await new GLTFLoader().loadAsync('/characters/seamless-mara.glb');
+const scene=new T.Scene();scene.background=new T.Color(0x8da49a);
+scene.add(new T.HemisphereLight(0xffe6ca,0xa7cbd2,2));
+const key=new T.DirectionalLight(0xffd5a0,2.6);key.position.set(3,4,4);scene.add(key);
+const rim=new T.DirectionalLight(0xa9e9ff,1.5);rim.position.set(-3,2,-3);scene.add(rim);
+const athlete=gltf.scene;scene.add(athlete);
+const camera=new T.PerspectiveCamera(30,w/h,.1,50);camera.position.set(2.4,1.35,5.2);camera.lookAt(0,.03,0);
+renderer.render(scene,camera);window.previewImage=()=>renderer.domElement.toDataURL('image/png');window.previewReady=true;

@@ -6,6 +6,7 @@ Use [`VIDEO-GENERATION.md`](VIDEO-GENERATION.md) to find each project's creative
 
 ## Shared working conventions
 
+- Store every video deliverable in its project's `videos/` folder, in its own numbered package, regardless of format or length. Do not create format-specific deliverables folders such as `shorts/` or `reels/`. Existing pre-rule packages are legacy; do not extend them with new deliverables.
 - Work from the project folder documented by that project's instructions for local commands.
 - Prefer small, reviewable changes. Preserve approved assets, previews and earlier revisions; give revised exports distinct names.
 - Validate changes in the way the project requires and report failed checks or limits that remain unverified.

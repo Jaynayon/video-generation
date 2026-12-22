@@ -1,0 +1,317 @@
+[
+  {
+    "position": "hoods",
+    "checks": [
+      {
+        "name": "Pedal contact",
+        "value": 5.596036177128992e-16,
+        "limit": 0.0021668,
+        "pass": true
+      },
+      {
+        "name": "Hand contact",
+        "value": 1.594436429147036e-16,
+        "limit": 0.010834,
+        "pass": true
+      },
+      {
+        "name": "BDC knee flexion",
+        "value": 31.605435562895025,
+        "limit": 32,
+        "pass": true
+      },
+      {
+        "name": "TDC knee flexion",
+        "value": 103.58899704471989,
+        "limit": 109,
+        "pass": false
+      },
+      {
+        "name": "Knee interior max",
+        "value": 149.9300230596508,
+        "limit": 150,
+        "pass": true
+      },
+      {
+        "name": "Loop knee closure",
+        "value": 1.5700924586837752e-16,
+        "limit": 0.0043336,
+        "pass": true
+      },
+      {
+        "name": "Contact patch speed residual",
+        "value": 0,
+        "limit": 0.0021668,
+        "pass": true
+      },
+      {
+        "name": "Stem length excess (mm)",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "Stem angle excess (degrees)",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "Estimated max joint change per 24 fps frame",
+        "value": 14.053589898343404,
+        "limit": 25,
+        "pass": true
+      },
+      {
+        "name": "Elbow target deviation",
+        "value": 26.334079375725807,
+        "limit": 0,
+        "pass": false
+      }
+    ],
+    "ranges": {
+      "kneeInterior": [
+        76.03776651945282,
+        149.9300230596508
+      ],
+      "hipFlex": [
+        64.12620296125337,
+        104.66592873226914
+      ],
+      "elbowInterior": [
+        123.6659206242742,
+        123.77592289581894
+      ],
+      "forearmPitch": [
+        -28.54813658411161,
+        -28.35994715699405
+      ],
+      "upperTilt": [
+        10.741388535772845,
+        11.8185712890211
+      ]
+    },
+    "torso": 44.999513421674465,
+    "saddleMm": 667.1298588491441
+  },
+  {
+    "position": "aerohoods",
+    "checks": [
+      {
+        "name": "Pedal contact",
+        "value": 6.344441333773465e-16,
+        "limit": 0.0021668,
+        "pass": true
+      },
+      {
+        "name": "Hand contact",
+        "value": 3.554447978966673e-16,
+        "limit": 0.010834,
+        "pass": true
+      },
+      {
+        "name": "BDC knee flexion",
+        "value": 31.60543556289514,
+        "limit": 32,
+        "pass": true
+      },
+      {
+        "name": "TDC knee flexion",
+        "value": 103.58899704471997,
+        "limit": 109,
+        "pass": false
+      },
+      {
+        "name": "Knee interior max",
+        "value": 149.93002305965067,
+        "limit": 150,
+        "pass": true
+      },
+      {
+        "name": "Loop knee closure",
+        "value": 3.521787733787174e-16,
+        "limit": 0.0043336,
+        "pass": true
+      },
+      {
+        "name": "Contact patch speed residual",
+        "value": 0,
+        "limit": 0.0021668,
+        "pass": true
+      },
+      {
+        "name": "Stem length excess (mm)",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "Stem angle excess (degrees)",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "Estimated max joint change per 24 fps frame",
+        "value": 14.111438269091096,
+        "limit": 25,
+        "pass": true
+      },
+      {
+        "name": "Elbow target deviation",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "Forearm pitch excess",
+        "value": 10.497385191334565,
+        "limit": 0,
+        "pass": false
+      },
+      {
+        "name": "Upper arm tilt excess",
+        "value": 0.6825829679176252,
+        "limit": 0,
+        "pass": false
+      },
+      {
+        "name": "Knee–elbow centre distance",
+        "value": 0.2170930836709959,
+        "limit": 0.18,
+        "pass": true
+      }
+    ],
+    "ranges": {
+      "kneeInterior": [
+        76.03776651945275,
+        149.93002305965067
+      ],
+      "hipFlex": [
+        75.59350039844469,
+        116.08197335600741
+      ],
+      "elbowInterior": [
+        92.80775979108981,
+        92.87914677621319
+      ],
+      "forearmPitch": [
+        -15.497385191334565,
+        -15.472941176964971
+      ],
+      "upperTilt": [
+        12.657784171011828,
+        12.682582967917625
+      ]
+    },
+    "torso": 33.49954981575256,
+    "saddleMm": 667.1298588491441
+  },
+  {
+    "position": "tt",
+    "checks": [
+      {
+        "name": "Pedal contact",
+        "value": 5.817094560249449e-16,
+        "limit": 0.0021668,
+        "pass": true
+      },
+      {
+        "name": "Hand contact",
+        "value": 5.721958498152797e-16,
+        "limit": 0.010834,
+        "pass": true
+      },
+      {
+        "name": "BDC knee flexion",
+        "value": 31.80273418712889,
+        "limit": 32,
+        "pass": true
+      },
+      {
+        "name": "TDC knee flexion",
+        "value": 103.37519580481835,
+        "limit": 109,
+        "pass": false
+      },
+      {
+        "name": "Knee interior max",
+        "value": 148.45014127243624,
+        "limit": 150,
+        "pass": true
+      },
+      {
+        "name": "Loop knee closure",
+        "value": 3.1031676915590914e-17,
+        "limit": 0.0043336,
+        "pass": true
+      },
+      {
+        "name": "Contact patch speed residual",
+        "value": 0,
+        "limit": 0.0021668,
+        "pass": true
+      },
+      {
+        "name": "Estimated max joint change per 24 fps frame",
+        "value": 13.8185745346479,
+        "limit": 25,
+        "pass": true
+      },
+      {
+        "name": "Elbow target deviation",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "Forearm pitch excess",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "Upper arm tilt excess",
+        "value": 0,
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "name": "Pad centre error",
+        "value": 0.022043436312579396,
+        "limit": 0.010834,
+        "pass": false
+      },
+      {
+        "name": "Knee–elbow centre distance",
+        "value": 0.22069495554433374,
+        "limit": 0.18,
+        "pass": true
+      }
+    ],
+    "ranges": {
+      "kneeInterior": [
+        76.6248041951816,
+        148.45014127243624
+      ],
+      "hipFlex": [
+        89.78549428962786,
+        130.69362598143283
+      ],
+      "elbowInterior": [
+        89.055175612066,
+        89.19649455706474
+      ],
+      "forearmPitch": [
+        1.700235001862247,
+        1.7162374751778557
+      ],
+      "upperTilt": [
+        4.4355008713394835,
+        4.691509662637565
+      ]
+    },
+    "torso": 13.999941172184739,
+    "saddleMm": 653.33342286341
+  }
+]

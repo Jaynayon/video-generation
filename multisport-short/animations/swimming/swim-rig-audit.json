@@ -1,0 +1,176 @@
+{
+  "source": "seamless-mara.glb",
+  "probes": [
+    {
+      "meaning": "Down-kick",
+      "bone": "Thigh1",
+      "axis": "z",
+      "angle": 1,
+      "component": "x",
+      "delta": 0.007502250195377778,
+      "pass": true
+    },
+    {
+      "meaning": "Heel up",
+      "bone": "Shin1",
+      "axis": "z",
+      "angle": -1,
+      "component": "x",
+      "delta": -0.007153202066632107,
+      "pass": true
+    },
+    {
+      "meaning": "Head right",
+      "bone": "Neck",
+      "axis": "y",
+      "angle": -1,
+      "component": "z",
+      "delta": 0.01745240643728351,
+      "pass": true
+    },
+    {
+      "meaning": "Right side down",
+      "bone": "Chest",
+      "axis": "y",
+      "angle": 1,
+      "component": "x",
+      "delta": 0.0033129111262116956,
+      "pass": true
+    }
+  ],
+  "limbProbes": [
+    {
+      "bone": "Thigh-1",
+      "type": "hip",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "Shin-1",
+      "type": "knee",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "UpperArm-1",
+      "type": "shoulder",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "Forearm-1",
+      "type": "elbow",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "Thigh1",
+      "type": "hip",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "Shin1",
+      "type": "knee",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "UpperArm1",
+      "type": "shoulder",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    },
+    {
+      "bone": "Forearm1",
+      "type": "elbow",
+      "positiveMovesX": 1,
+      "flexSign": 1
+    }
+  ],
+  "results": [
+    {
+      "type": "shoulder",
+      "angle": 150,
+      "minEdgeRatio": 0.6283670970628317,
+      "maxEdgeRatio": 4.730464899193826
+    },
+    {
+      "type": "shoulder",
+      "angle": 160,
+      "minEdgeRatio": 0.6283670970628317,
+      "maxEdgeRatio": 4.759505571508543
+    },
+    {
+      "type": "shoulder",
+      "angle": 170,
+      "minEdgeRatio": 0.6283670970628317,
+      "maxEdgeRatio": 4.775334000938529
+    },
+    {
+      "type": "shoulder",
+      "angle": 180,
+      "minEdgeRatio": 0.6283670970628317,
+      "maxEdgeRatio": 4.777601604772092
+    },
+    {
+      "type": "neck",
+      "angle": -70,
+      "minEdgeRatio": 0.5109523736786421,
+      "maxEdgeRatio": 4.952196079764102
+    },
+    {
+      "type": "spine",
+      "angle": 15,
+      "minEdgeRatio": 0.47357253625028184,
+      "maxEdgeRatio": 3.778083373715708
+    },
+    {
+      "type": "hip",
+      "angle": -15,
+      "minEdgeRatio": 0.4735725362033763,
+      "maxEdgeRatio": 3.7780833725343066
+    },
+    {
+      "type": "hip",
+      "angle": 30,
+      "minEdgeRatio": 0.4735725362033763,
+      "maxEdgeRatio": 3.7780833725343066
+    },
+    {
+      "type": "ankle",
+      "angle": -40,
+      "minEdgeRatio": 0.4735725362033763,
+      "maxEdgeRatio": 3.7780833725343066
+    },
+    {
+      "type": "knee",
+      "angle": -60,
+      "minEdgeRatio": 0.4735725362033763,
+      "maxEdgeRatio": 3.7780833725343066
+    }
+  ],
+  "bones": [
+    "Pelvis",
+    "Chest",
+    "Neck",
+    "Head",
+    "UpperArm-1",
+    "Forearm-1",
+    "Hand-1",
+    "Thigh-1",
+    "Shin-1",
+    "Foot-1",
+    "UpperArm1",
+    "Forearm1",
+    "Hand1",
+    "Thigh1",
+    "Shin1",
+    "Foot1"
+  ],
+  "limitations": [
+    "No clavicles, toes, twist bones or separate spine chain in this GLB.",
+    "Edge ratios are a whole-body sample, not a visual certification of skin quality.",
+    "Ankle uses a foot bone only. Shoulder cap requires visual review."
+  ]
+}

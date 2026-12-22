@@ -28,7 +28,7 @@ The images use warm clay materials, teal/coral/ink/cream sport styling, readable
 
 All five hero stills pass the brief's mean-luminance thresholds, remain under 3% pixels below 0.08 luminance, and meet the character-separation threshold or show the outline. The Mara and Kai TT poses in S07 pass the existing contact limits after phase search. The chainring detail's Mara pose also passes. Values are in the metrics JSON.
 
-The Gate 2 assets are derived copies. `clay-preview/seamless-mara.glb` and `clay-preview/seamless-athlete.mjs` remain unchanged. Shared dependencies remain in the project-level install.
+The Gate 2 assets are derived copies. `characters/seamless-mara.glb` and `characters/seamless-athlete.mjs` remain unchanged. Shared dependencies remain in the project-level install.
 
 ## Gate 3 render and acceptance
 

@@ -16,14 +16,14 @@ The reusable suit design system is **not implemented** and UV Gate A has not pas
 
 ## Source and files
 
-- Original GLB: `clay-preview/seamless-mara.glb` (untouched)
-- Derived chart attempt: `clay-preview/seamless-mara.uv.glb`
+- Original GLB: `characters/seamless-mara.glb` (untouched)
+- Derived chart attempt: `characters/seamless-mara.uv.glb`
 - Builder: `design-kit/build-mara-charts.mjs`
 - v3 chart implementation/tests: `design-kit/uvcharts.mjs`, `design-kit/uvcharts.test.mjs`
-- Region assignment: `clay-preview/uv-region-ids.json`; region visualization `clay-preview/uv-region-ids.svg`
+- Region assignment: `characters/uv-region-ids.json`; region visualization `characters/uv-region-ids.svg`
 - Latest metric output: `design-kit/uv-chart-metrics.json`
 - Latest axis/profile data: `design-kit/debug-axes.json`
-- Latest heat map: `clay-preview/uv-gate-a-heatmap.png`
+- Latest heat map: `characters/uv-gate-a-heatmap.png`
 - Xref: `design-kit/uv-xref.json`
 - v3 sample atlas: `design-kit/uvcharts-sample-atlas.png`
 
@@ -88,7 +88,7 @@ Symmetric sweeps were run from source geometry/source-order region IDs. Full tab
 - Upper-arm offset 30 mm moves 561 triangles total; left/right p95 1.135/1.125, foldovers and local overlaps 0; global overlap 0. However torso p95 is 3.092, so this candidate fails. Offset 60 mm is worse for torso; 90 mm adds torso foldovers and overlap.
 - No thresholds were loosened and no xatlas fallback was tried. Because no candidate passes, stop here and await user direction; do not begin Gate A Step 3 or later gates.
 
-Current checkpoint files: `uv-trim-sweep.json`, `uv-chart-metrics.json`, corrected `clay-preview/uv-gate-a-heatmap.png` (best combined diagnostic offsets 120 mm thigh / 30 mm arm, front camera +X), `clay-preview/uv-region-ids.json`, `clay-preview/uv-region-ids.svg` (corrected front/back/right/left labels), and updated `build-mara-charts.mjs`. The original GLB and generator remain untouched. The derived GLB is not Gate A validated.
+Current checkpoint files: `uv-trim-sweep.json`, `uv-chart-metrics.json`, corrected `characters/uv-gate-a-heatmap.png` (best combined diagnostic offsets 120 mm thigh / 30 mm arm, front camera +X), `characters/uv-region-ids.json`, `characters/uv-region-ids.svg` (corrected front/back/right/left labels), and updated `build-mara-charts.mjs`. The original GLB and generator remain untouched. The derived GLB is not Gate A validated.
 
 ## Gate B first pass — authorized despite Gate A failure
 

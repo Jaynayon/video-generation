@@ -1,6 +1,6 @@
-# Suit design kit
+# Project print design kit
 
-This kit composites flat fabric graphics into one UV atlas texture. It must not change mesh positions, skeleton, skin weights, animation clips, or silhouette. The source GLB remains untouched; `clay-preview/seamless-mara.uv.glb` is the derived UV target.
+`design-kit/` is a project-level utility for preparing reusable print and surface graphics. Its current prototype composites trisuit artwork into a UV atlas texture; it is not nested under `characters/` because future print workflows can use the toolkit too. The UV charts failed Gate A, and a first-pass Gate B compositor exists under explicit user direction; the texture outputs are not approval of the failed chart layout. See [`STATUS-HANDOFF.md`](STATUS-HANDOFF.md) for current gates and limits. The present workflow must not change mesh positions, skeleton, skin weights, animation clips, or silhouette. The source GLB remains untouched; `characters/seamless-mara.uv.glb` is the derived UV target.
 
 ## Item rule
 
@@ -8,7 +8,7 @@ This kit composites flat fabric graphics into one UV atlas texture. It must not 
 - Physical items are rigid bone-parented meshes, never projected decals or skinned add-ons.
 - Silhouette changes are out of scope without approval.
 
-## Suit options
+## Current trisuit prototype
 
 - `white-ink-gradient` is the default white and ink trisuit.
 - `race-white-ink` remains available as the original white and ink preset.
@@ -22,6 +22,6 @@ This kit composites flat fabric graphics into one UV atlas texture. It must not 
 - Outputs: one baked PNG texture per palette and an applied derived GLB.
 - The current charts failed Gate A before the user explicitly directed work to proceed. Keep that caveat with every review of these outputs.
 
-## Adding an item
+## Adding a trisuit print element
 
 Pick the item type by the rule above. Add a body-space layer to a spec, bake once into the atlas, apply it as one base-color texture, run tests, and review front/back/side poses. Do not update textures per frame. Preserve skin regions and mask head, hands, and feet from suit paint.

@@ -29,4 +29,4 @@ To regenerate voice audio, run `node videos/001-what-is-a-triathlon-45s/voice.mj
 
 ## Shared inputs
 
-The scene imports the approved Mara model and existing run, swim and cycling code from `clay-preview/` and `cycling-study/`. Do not copy or change those shared assets as part of this package without following the project-level approval gates.
+The scene imports the approved Mara model and shared running, swimming, and cycling code from `animations/` and character assets from `characters/`. Do not copy or change those shared assets as part of this package without following the project-level approval gates.

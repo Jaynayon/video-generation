@@ -9,7 +9,7 @@
 ## Swim cap coverage pass
 
 - Added the external-object coverage rule to `multisport-short/ANIMATION-HANDOFF.md` and the standing render QC rules. External gear must cover the anatomy it is designed to cover; swim caps cover the scalp from the forehead hairline over the crown, sides and back, with the face left visible below the cap edge.
-- Added reusable `createSwimCapGeometry()` and `attachSwimCap()` exports to `multisport-short/clay-preview/wardrobe.js`; the 003 lookdev imports the shared helper. The approved Mara GLB and generator remain unchanged.
+- Added reusable `createSwimCapGeometry()` and `attachSwimCap()` exports to `multisport-short/characters/wardrobe/wardrobe.js`; the 003 lookdev imports the shared helper. The approved Mara GLB and generator remain unchanged.
 - Rendered `swim-cap-coverage-v9.png` with Mara and Kai from front, side, back and top, and `default-athlete-swim-cap-front-v1.png` as a full-body front view of Mara.
 - Added reusable `attachSwimGoggles(head, options)` and `SWIM_GOGGLE_COLORS` to the shared wardrobe module. Swim lenses now sit in front of the eye forms, and the attached strap wraps around the cap/head. The rule is recorded in `GUIDELINES-QC.md` and `ANIMATION-HANDOFF.md`.
 - Rendered `default-athlete-swim-goggles-front-v1.png` and `swim-goggles-coverage-v1.png` for front, side, back and top review of both athletes.

@@ -31,7 +31,7 @@ node videos/003-life-in-three-paces-32s/direction/mix-gate3.mjs
 node videos/003-life-in-three-paces-32s/direction/verify-gate3.mjs
 ```
 
-Gate 3 uses the project-level install from `multisport-short/`; it does not create a separate `node_modules` folder. The render, mix and verify scripts write versioned files and refuse to overwrite existing exports. Increment the versioned names in those scripts before making another cut. The current derived GLBs and generator copies are in `direction/`; shared rig sources stay in `clay-preview/` and `cycling-study/`.
+Gate 3 uses the project-level install from `multisport-short/`; it does not create a separate `node_modules` folder. The render, mix and verify scripts write versioned files and refuse to overwrite existing exports. Increment the versioned names in those scripts before making another cut. The current derived GLBs and generator copies are in `direction/`; character assets stay in `characters/`, and shared sport motion sources stay in `animations/`.
 
 ## Gate 3 notes
 

@@ -1,0 +1,24 @@
+# Athlete chest contour review
+
+## Finding
+
+The torso outlined in the follow-up screenshot is the current shared torso shape. It is already a continuous, tapered upper-body surface; it is not a separate chest shell hiding arm pieces underneath. The generated mesh comes from one implicit surface field that blends a torso ellipsoid with shoulder/arm capsules. The orange arm areas are the exposed-skin material region on that same surface.
+
+The neutral-material preview makes the distinction visible: the underlying torso/arm surface is continuous. The Gate 2 wetsuit is not a separately tailored garment mesh. It is a clone of the skinned body, expanded about 4 mm and bound to the same skeleton, with a bind-position shader deciding which pixels remain visible. That offset follows the body; it does not pull the chest inward. The shoulder roots are deliberately blended into the torso, and the neutral geometry review does not show an arm collision or a raised contour there.
+
+The [corrected wetsuit layer review](wardrobe/review-candidates/wetsuit-chest-layer-v2.png) compares the base body with the current 4 mm shell overlay, then shows a closer front view and a three-quarter view. All panels preserve the head and face. The shell follows the body contour without a chest fold in the rest pose. Gate 2's shader discards shell pixels when the strongest grouped torso/arm/leg skin weight is below `0.24`. At blended shoulder vertices, this can leave small gaps where the original skin-colored body shows through. The v4–v6 turntable closeup has small coral slivers at the shoulder/underarm boundary, which is consistent with that coverage seam. A prior diagnostic lowered the cutoff to `0.01` and leaked shell onto the face; that panel was misleading and is not a proposed fix. This check makes coverage leakage the leading explanation for the apparent inward marks, rather than arm roots being too close; it does not yet prove the exact pixel cause in the moving W1/W4 poses.
+
+The underlying torso/arm construction is shared across the athlete assets. The approved Mara generator and Mara Gate 2 v1–v5 generators use the same chest ellipsoid and shoulder capsules. Kai uses a slightly wider chest ellipsoid (`rz=.214` vs Mara's `.202`) and starts the shoulder capsule farther out (`|z|=.17` vs `.15`), so Kai's transition is wider. Wardrobe presets recolour the body surface; changing suit colour does not change this shape. The proposed broader-shoulder Mara candidate also uses Kai's wider chest / shoulder dimensions.
+
+The screenshot's visible crown scalp suggests it came from a turntable before the later headwear coverage pass. The same material boundary remains visible in the v6 turntable. The v4–v6 frame comparison is at [1.1 seconds](../shorts/02-first-tri/gate2/chest-turntable-closeup-v4-v6.png); the full set of [v1–v6 turntable frames](../shorts/02-first-tri/gate2/chest-turntable-comparison-v1.png) is also available. Current posed front views are [Mara](../videos/003-life-in-three-paces-32s/direction/suit-front-v15.png) and [Kai](../videos/003-life-in-three-paces-32s/direction/kai-front-v15.png).
+
+The geometry candidates are [shown with the original colours](review-candidates/chest-contour-options-v2.png) and [with a neutral material](review-candidates/chest-contour-options-v3.png). The rounded-cylinder torso makes the front more rectangular and broadens the waist, while the shoulder join remains. The aligned / slightly smaller shoulder-root candidate changes the silhouette only slightly. The follow-up red outline marks the current shared torso, which is already the closer match to the requested rounded, tapered shape.
+
+## Options
+
+1. **Keep the current torso profile and correct the garment boundary if a moving closeup confirms leakage.** Review the torso/arm weight blend and coverage mask in a close animated pose. Do not widen or move the shared arm roots based on the still images.
+2. **Adjust shoulder-root geometry only if a neutral-surface review still shows a raised contour.** The review candidates show that a substantial radius reduction or cylinder substitution is not justified by the current evidence. A very small shoulder-root adjustment is available for further review, but it is not an obvious improvement.
+3. **Adjust skin weights only if arm motion creates a fold.** This is a separate dynamic deformation issue; the still turntable does not show the torso folding through itself.
+4. **Give the wetsuit a dedicated garment surface only if coverage and weight cleanup cannot hold in motion.** That is a larger garment-specific repair; the current rest-pose isolate does not justify changing the shared body mesh.
+
+The review-only candidates are derived separately from the approved source and are not production replacements. No approved model or generator was changed during this assessment.

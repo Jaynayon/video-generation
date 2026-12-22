@@ -1,8 +1,8 @@
 import fs from 'node:fs/promises';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
-import {buildBike} from '../../../cycling-study/bikes.js';
-import {createFit} from '../../../cycling-study/fit.js';
+import {buildBike} from '../../../animations/cycling/bikes.js';
+import {createFit} from '../../../animations/cycling/fit.js';
 
 const assetUrl=new URL('./kai-gate2-v4.glb',import.meta.url);
 const bytes=await fs.readFile(assetUrl);

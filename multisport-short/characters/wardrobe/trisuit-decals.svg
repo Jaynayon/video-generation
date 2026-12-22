@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+ <g fill="#182536">
+  <text x="512" y="430" text-anchor="middle" font-family="Arial,sans-serif" font-style="italic" font-weight="800" font-size="76" letter-spacing="2">TriScript</text>
+  <path d="M360 480h304l-18 12H378z" opacity=".8"/>
+  <g opacity=".42">
+   <path d="M390 520l80-80 12 8-80 80zM450 540l105-105 12 8-105 105zM520 550l105-105 12 8-105 105z"/>
+   <circle cx="390" cy="610" r="5"/><circle cx="422" cy="600" r="4"/><circle cx="452" cy="590" r="3"/><circle cx="482" cy="580" r="5"/><circle cx="514" cy="570" r="3"/><circle cx="544" cy="560" r="4"/><circle cx="575" cy="550" r="3"/><circle cx="605" cy="540" r="4"/>
+  </g>
+ </g>
+</svg>

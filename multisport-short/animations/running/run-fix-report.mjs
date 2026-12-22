@@ -1,0 +1,31 @@
+import fs from 'node:fs/promises';
+const dir=new URL('./',import.meta.url);
+const read=async n=>JSON.parse(await fs.readFile(new URL(n,dir),'utf8'));
+const before=await read('run-before-audit.json'),after=await read('run-after-audit.json'),test=await read('run-corrected-tests.json');
+const f=x=>Number(x).toFixed(2);
+let s='# Running correction review\n\n';
+s+='Angles are world thigh/shin angles from down, relative knee flexion and ankle dorsiflexion. Foot X is ankle relative to pelvis in H for the corrected pass. The old audit used the ball point, so its X column is not directly comparable.\n\n';
+s+='## Executed poses\n\n| φ | Before thigh / knee / shin / ankle | Before pitch / foot X / heel Y / IK | After thigh / knee / shin / ankle | After pitch / ankle X / heel Y / IK |\n|---|---|---|---|---|\n';
+for(let i=0;i<before.length;i++){
+ const a=before[i],b=after[i];
+ const angles=r=>[r.thigh,r.knee,r.shin,r.ankle].map(f).join(' / ');
+ const foot=r=>[r.footPitch,r.footXH,r.heelYH,r.ikWeight].map(f).join(' / ');
+ s+=`| ${a.phi} | ${angles(a)} | ${foot(a)} | ${angles(b)} | ${foot(b)} |\n`;
+}
+s+='\n## Diagnosis\n\n';
+s+='A was substantial. The old IK weight stayed at 1 throughout swing, and its speed was set from 0.52H. It overrode the intended swing and stance angles. The new speed is derived from the specified effective leg length and angles.\n\n';
+s+='B contributed. The old execution reached 152° knee flexion and 81° thigh flexion. The new pass uses periodic monotone Hermite interpolation, one exaggeration application and a 100° knee cap.\n\n';
+s+='C contributed to the lean mismatch. Pelvis/chest rotations alone do not enforce the ankle-to-neck line. That line still misses the requested 6–10° range.\n\n';
+s+='D remains a concern. The approved mesh has not been reweighted. The review uses a hard rest-space material mask for panel edges. The close-up is provided for visual inspection; no claim of a clean deformation at every frame is made.\n\n';
+s+='## 720-phase checks\n\n';
+s+=`- Cadence 172 spm, T = 0.698 s. Speed ${f(test.speed)} units/s, step length ${f(test.stepLength)} units (${f(test.stepLengthH)}H). The supplied formula yields less than the estimated 0.42–0.46H.\n`;
+s+=`- PASS: maximum thigh ${f(test.maxThigh)}°, maximum knee ${f(test.maxKnee)}° (100° cap), trailing knee at .43 = ${f(test.trailingKneeAt043)}°.\n`;
+s+=`- PASS: sampled stance slip ${f(test.maxSlipFraction*100)}% of v, threshold 3%.\n`;
+s+=`- FAIL: minimum knee ${f(test.minKnee)}° vs 3°, stance maximum ${f(test.maxStanceKnee)}° vs 45°.\n`;
+s+=`- FAIL: minimum approximate sole height ${f(test.minSoleH)}H vs -0.002H.\n`;
+s+=`- FAIL: support-line lean range ${test.leanRange.map(f).join('–')}° vs 6–10°.\n`;
+s+=`- Contact ankle ${f(test.contact.footXH)}H, toe-off ankle ${f(test.toeOff.footXH)}H. The latter is slightly beyond 0.18H.\n`;
+s+='- FAIL: several executed stance angles differ from the target by more than 5°. See run-corrected-tests.json for the phase table.\n';
+s+='- Pending: exact sole mesh collision, flight separation, 24 fps pop test, and visual skin approval. The reported sample-to-sample angle change uses 720 samples, not video frames.\n\n';
+s+='The contact sheet samples 17 frames at 24 fps for one 172-spm cycle, in side and three-quarter views. Gold is the ground guide and white is the right ankle plumb. No 6-second video was rendered.\n';
+await fs.writeFile(new URL('run-fix-review.md',dir),s);

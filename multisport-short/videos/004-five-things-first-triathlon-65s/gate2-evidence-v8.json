@@ -1,0 +1,81 @@
+{
+  "clips": {
+    "wetsuit-turntable": {
+      "frames": 96,
+      "fps": 24,
+      "duration_seconds": 4
+    },
+    "wetsuit-w1-w4": {
+      "frames": 144,
+      "fps": 24,
+      "duration_seconds": 6
+    },
+    "zip-cord": {
+      "frames": 108,
+      "fps": 24,
+      "duration_seconds": 4.5
+    },
+    "swim-crowd": {
+      "frames": 120,
+      "fps": 24,
+      "duration_seconds": 5
+    },
+    "transition-wide": {
+      "frames": 120,
+      "fps": 24,
+      "duration_seconds": 5
+    },
+    "brick-crackoff": {
+      "frames": 96,
+      "fps": 24,
+      "duration_seconds": 4
+    },
+    "r2-gag": {
+      "frames": 96,
+      "fps": 24,
+      "duration_seconds": 4
+    }
+  },
+  "events": [],
+  "wetsuit": {
+    "shell_material": "ink #264653 / teal side panels",
+    "roughness": 0.45,
+    "overlay_offset_m": {
+      "min_m": 0.003999999809039973,
+      "max_m": 0.004000000162896672
+    },
+    "coverage_source": "bind-position fragment mask weighted by the cloned approved skin weights",
+    "original_body_preserved": true
+  },
+  "zip": {},
+  "headwear": {
+    "run": {
+      "earless": true,
+      "scalp_coverage": "crown-side-rear",
+      "coverage_shells": 1
+    },
+    "swim": {
+      "earless": true,
+      "scalp_coverage": "forehead-hairline-crown-temples-back",
+      "coverage_shells": 1
+    },
+    "bike": {
+      "earless": true,
+      "scalp_coverage": "crown-side-rear",
+      "coverage_shells": 1
+    }
+  },
+  "swim_crowd": {
+    "swimmers": 30,
+    "cap_colours": 6,
+    "speed_min": 0.854553567385301,
+    "speed_max": 1.1483422491233797,
+    "speed_spread_from_one": 0.14834224912337968,
+    "min_mara_crowd_center_distance_m": 0.8795870354125483,
+    "splash_entries": 75,
+    "splash_entry_events_last_update": 0
+  },
+  "transition": {},
+  "brick_crackoff": {},
+  "r2": {}
+}
