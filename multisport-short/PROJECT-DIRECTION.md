@@ -50,6 +50,11 @@ audio:
 captions:
   placement: 'Lower safe area'
   style: 'Short, high-contrast phrases; emphasize key action words when helpful.'
+  shared_module: 'render/captions.js (CAPTION_STYLE, captionAt, drawCaption); values below are for a 1080 x 1920 frame'
+  look: 'White text, 10 px ink (#264653) outline, soft drop shadow; taken from Video 004'
+  font: '600 64px Poppins, falling back to Trebuchet MS, then Arial'
+  position: 'Centred horizontally, vertical centre at y = 1330; a shot may override y to keep the subject clear'
+  entrance: 'Grows from 92% to full size over 3 frames'
   rule: 'Keep faces, hands, sports equipment and contact points unobstructed.'
   status: preferred
 assets:

@@ -4,7 +4,7 @@
 >
 > **Source changes since v3, not yet rendered:** `gate3-film.js` now adds the missing `OutputPass` (the cause of the dark v1–v3 picture) and drops the per-shot canvas grade; fixes the duplicate ground/sky, grass colour and track; runs the cycle in X1, X3 and X4; moves captions to the lower third; and restages H1, P3, F1–F3 and B1/B2 (finish arch now spans the track at `FINISH_X`, Mara sits on a bench, medal worn on the chest). Checked only as browser stills; the `look.brightness-saturation` QC targets were tuned to the old output and need re-deriving.
 >
-> **Also not yet rendered:** the film now imports the shared runtime `render/runtime.js` instead of Video 003's look-development file, and Mara and Kai wear the project default suit (`white-ink-gradient`) instead of the Video 003 teal and coral. The suit is set near the top of `gate3-film.js`. The user approved the suit change from browser stills on 2026-12-22.
+> **Also not yet rendered:** the film now imports the shared runtime `render/runtime.js` instead of Video 003's look-development file, and Mara and Kai wear the project default suit (`white-ink-gradient`) instead of the Video 003 teal and coral. The suit is set near the top of `gate3-film.js`. The user approved the suit change from browser stills on 2026-12-22. Captions are now drawn by the shared `render/captions.js`, with the same look as before.
 
 **Questions:** None.
 

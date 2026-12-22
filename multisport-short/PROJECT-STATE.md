@@ -31,6 +31,7 @@ Rebuilding 001 to 003 needs their render step first: the picture-only intermedia
 - **Suits:** default is `white-ink-gradient`; other presets are in `characters/wardrobe/wardrobe.js`. The shared runtime applies the default; Video 003 opts out with `setDefaultSuit('baked')`.
 - **Shared narration:** `narration/narration.mjs` with `narration/cli.mjs`. Tested with a stand-in voice only; generation with the real Kokoro voice is not verified. No video uses it yet; Videos 001 to 004 keep their own generator scripts.
 - **Shared scene runtime:** `render/runtime.js`. Film pages for Videos 003 and 004 import it. It loads the film characters `characters/mara-gate2-v5.glb` and `characters/kai-gate2-v5.glb` (moved from the Video 003 package; their generators stay there).
+- **Shared captions:** `render/captions.js` holds the caption look (Video 004's outlined style). Video 004 uses it. Videos 001 to 003 keep the captions they were rendered with.
 - **Outline:** the shared ink outline for athletes and bikes is in `characters/outlines.js`.
 - **Run:** `animations/running/corrected-run.js`. Cyclic phases are wrapped before sampling in `animations/shared/mara-static-rig.js`; `animations/running/verify-run-phase-wrap.mjs` checks it.
 - **Swim:** `animations/swimming/swim-rig.js` and `swim-motion.js`. The user liked the catch and pull and asked for the same-side kick before catch and recovery; the timing was shifted. Further refinement is deferred.
@@ -45,7 +46,7 @@ Rebuilding 001 to 003 needs their render step first: the picture-only intermedia
 - **Cycling fit:** the user accepted the appearance, but the numeric fit misses the hood elbow target, some aero forearm and upper-arm targets, knee flexion at top dead centre, and TT pad centre. Values are in `animations/cycling/gate-b.md` and `gate-b-tests.json`.
 - **Skin and collision:** skin caps and full mesh collision checks are unverified for cycling and swimming. Do not describe the previews as validated biomechanics.
 - **Video 003:** the reference stills requested in its brief were never supplied; written sections 1 to 8 were the working spec.
-- **Video 004 run-to-run variation:** a few shots (P1, R1, F1 seen so far) differ by an invisible amount depending on which shots were rendered before them. The cause is not found.
+- **Video 004 run-to-run variation:** frames in the numbered-section shots (P1, W1, X1, R1, F1, B1) sometimes come out with different bytes from one page load to the next. Two loads compared pixel by pixel were identical, so the size of the difference is not measured and the cause is not found.
 
 ## Environment
 

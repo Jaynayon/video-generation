@@ -1,4 +1,5 @@
 import '../../render/runtime.js';
+import {captionAt,drawCaption as drawSharedCaption} from '../../render/captions.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
@@ -480,15 +481,10 @@ function updateShot(ctx,shot,frame){
   ctx.scene.updateMatrixWorld(true);
 }
 function wordChunk(id,index){return lineMap.get(id)?.chunks?.[index];}
-function activeCaption(frame){
-  for(const line of shotlist.narration_lines)for(const c of line.chunks)if(frame>=c.start_frame&&frame<c.end_frame)return {text:c.lowercase,line:line.id,index:c.index,start_frame:c.start_frame};
-  return null;
-}
+// Caption look and timing lookup come from render/captions.js. X1 raises the caption to keep the bike pass clear.
 function drawCaption(frame){
-  const cap=activeCaption(frame);if(!cap)return;
-  const coral=cap.line==='KAI';screen2d.save();screen2d.textAlign='center';screen2d.textBaseline='middle';screen2d.font='600 64px Poppins, "Trebuchet MS", Arial, sans-serif';screen2d.lineJoin='round';
-  const scale=frame-cap.start_frame<3?.92+.08*(frame-cap.start_frame)/3:1;
-  screen2d.translate(W/2,cap.line==='X1'?760:1330);screen2d.scale(scale,scale);screen2d.shadowColor='rgba(0,0,0,.45)';screen2d.shadowOffsetY=4;screen2d.shadowBlur=8;screen2d.strokeStyle=colors.ink;screen2d.lineWidth=10;screen2d.strokeText(cap.text,0,0,800);screen2d.shadowColor='transparent';screen2d.fillStyle='#fff';screen2d.fillText(cap.text,0,0,800);screen2d.restore();
+  const cap=captionAt(shotlist.narration_lines,frame);if(!cap)return;
+  drawSharedCaption(screen2d,cap.text,{frame,startFrame:cap.start_frame,y:cap.line==='X1'?760:undefined});
 }
 function drawHook(frame){
   const h1=shotlist.shots[0];if(frame<h1.start_frame||frame>=Math.min(h1.start_frame+66,h1.end_frame))return;
