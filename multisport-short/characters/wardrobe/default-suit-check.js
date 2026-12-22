@@ -7,6 +7,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {applyTrisuit,DEFAULT_TRISUIT,TRISUITS} from './wardrobe.js';
 import {addCharacterOutline} from '../outlines.js';
+import {upgradeShoulders} from '../shoulders.js';
 import {setupRig} from '../../animations/shared/mara-static-rig.js';
 
 const params=new URLSearchParams(location.search);
@@ -20,6 +21,7 @@ renderer.setScissorTest(true);
 const loader=new GLTFLoader();
 async function character(kind,file,skin){
   const root=(await loader.loadAsync(file)).scene;
+  upgradeShoulders(root);   // as render/runtime.js does on load
   const mesh=root.getObjectByProperty('isSkinnedMesh',true);
   if(kind==='kai'){mesh.scale.set(1,1,1);root.scale.setScalar(1.05);}
   const dress={skin,keep:(x,y)=>y<-.95};

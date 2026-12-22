@@ -6,7 +6,7 @@ This folder contains reusable suit and headwear appearance code and review tools
 
 - `wardrobe.js` — suit presets and helpers for trisuits, swim caps, and goggles.
 - `trisuit-decals.svg` — source vector artwork for suit graphics.
-- `default-suit-check.html` and `default-suit-check.js` — contact sheet of the film Mara and Kai in the default suit (or `?suit=<name>`), dressed the way the shared runtime dresses them. `?sheet=detail` gives close-ups. Its latest stills are `review-candidates/default-suit-check-v1-*.png`.
+- `default-suit-check.html` and `default-suit-check.js` — contact sheet of the film Mara and Kai in the default suit (or `?suit=<name>`), dressed the way the shared runtime dresses them. `?sheet=detail` gives close-ups. Its latest stills are `review-candidates/default-suit-check-v2-*.png`.
 - `wardrobe-preview.html` and `wardrobe-preview.js` — browser preview of the approved model with wardrobe options.
 - `render-wardrobe-preview.mjs` — exports a still from the wardrobe preview.
 - `audit-trisuit-coverage.mjs` — checks how suit regions cover the skinned body.

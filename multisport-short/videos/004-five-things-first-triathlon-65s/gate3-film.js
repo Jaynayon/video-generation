@@ -146,7 +146,7 @@ function makeWetsuit(root){
     let torso=0,armL=0,armR=0,legL=0,legR=0;
     for(let j=0;j<skinIndex.itemSize;j++){
       const index=skinIndex.array[i*skinIndex.itemSize+j],weight=skinWeight.array[i*skinWeight.itemSize+j],name=bones[index]?.name||'';
-      if(name==='Pelvis'||name==='Chest')torso+=weight;
+      if(name==='Pelvis'||name==='Chest'||name.startsWith('Clavicle'))torso+=weight;
       if(name.startsWith('UpperArm')||name.startsWith('Forearm')){if(sideFor(name)<0)armL+=weight;else armR+=weight;}
       if(name.startsWith('Thigh')||name.startsWith('Shin')){if(sideFor(name)<0)legL+=weight;else legR+=weight;}
     }

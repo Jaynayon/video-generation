@@ -7,6 +7,7 @@ import {buildBike} from '../animations/cycling/bikes.js';
 import {createFit} from '../animations/cycling/fit.js';
 import {attachSwimCap,attachSwimGoggles,applyTrisuit,TRISUITS,DEFAULT_TRISUIT} from '../characters/wardrobe/wardrobe.js';
 import {addBikeOutline,addCharacterOutline as addOutline} from '../characters/outlines.js';
+import {upgradeShoulders,liftCollarbone} from '../characters/shoulders.js';
 
 // Shared scene runtime for every multisport video: renderer setup, palette,
 // characters, poses and reusable props. Video-specific scenes stay in the
@@ -18,6 +19,10 @@ const [maraAsset,kaiAsset]=await Promise.all([
   loader.loadAsync(new URL('../characters/mara-gate2-v5.glb',import.meta.url).href),
   loader.loadAsync(new URL('../characters/kai-gate2-v5.glb',import.meta.url).href),
 ]);
+// Collarbones, tighter shoulder skin and wider shoulders; see characters/shoulders.js.
+// A review page can add ?original-shoulders to its address to compare against the stored bodies.
+const originalShoulders=new URLSearchParams(globalThis.location?.search||'').has('original-shoulders');
+if(!originalShoulders)for(const asset of [maraAsset,kaiAsset])upgradeShoulders(asset.scene);
 const assets={mara:maraAsset,kai:kaiAsset};
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true,precision:'highp'});
 renderer.setSize(W,H,false);
@@ -194,9 +199,13 @@ function applyApprovedRunPose(model,phi,{celebrate=false}={}){
     const w=p<=.30?1:p<.42?1-smooth((p-.30)/.12):p<.88?0:smooth((p-.88)/.12);orient(thigh,shin,knee);orient(shin,foot,ankle);const ikT=thigh.quaternion.clone(),ikS=shin.quaternion.clone();thigh.quaternion.copy(fkT).slerp(ikT,w);shin.quaternion.copy(fkS).slerp(ikS,w);update();foot.quaternion.copy(foot.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(footQ));update();
   }
   if(celebrate){
-    for(const {upper,fore,hand} of rig.sides){
-      const shoulder=pos(upper),elbow=shoulder.clone().add(v(0,.27,0)),wrist=elbow.clone().add(v(0,.25,0));
-      orient(upper,fore,elbow);orient(fore,hand,wrist);
+    for(const {s,upper,fore,hand} of rig.sides){
+      // Solve twice: the collarbone lifts with the raised arm and moves the shoulder.
+      for(let pass=0;pass<2;pass++){
+        const shoulder=pos(upper),elbow=shoulder.clone().add(v(0,.27,0)),wrist=elbow.clone().add(v(0,.25,0));
+        orient(upper,fore,elbow);orient(fore,hand,wrist);
+        if(pass||liftCollarbone(model,s)===null)break;
+      }
     }
   }
 }

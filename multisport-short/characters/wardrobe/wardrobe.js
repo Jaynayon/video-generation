@@ -297,11 +297,46 @@ function suitMaskTextures(renderer) {
   return suitMasks;
 }
 
+// Where each bind-pose vertex sits once both arms hang at the sides, worked
+// out from the skin weights alone (no bone is moved). The body is built arms
+// out, and skin on the upper chest partly follows the arm bone, so artwork
+// placed on the arms-out shape shears when the arms drop. Placing it on this
+// arms-down shape keeps it straight in standing and candid poses.
+function armsDownPositions(mesh) {
+  const p = mesh.geometry.attributes.position;
+  const si = mesh.geometry.attributes.skinIndex, sw = mesh.geometry.attributes.skinWeight;
+  const bones = mesh.skeleton.bones, toLocal = mesh.bindMatrixInverse;
+  const jointOf = name => {
+    const i = bones.findIndex(b => b.name === name);
+    if (i < 0) throw new Error(`Suit artwork needs the ${name} bone`);
+    return new T.Vector3().setFromMatrixPosition(
+      new T.Matrix4().copy(mesh.skeleton.boneInverses[i]).invert().premultiply(toLocal));
+  };
+  const swing = bones.map(() => null);
+  for (const side of ['-1', '1']) {
+    const shoulder = jointOf('UpperArm' + side), elbow = jointOf('Forearm' + side);
+    const turn = new T.Quaternion().setFromUnitVectors(elbow.clone().sub(shoulder).normalize(), new T.Vector3(0, -1, 0));
+    bones.forEach((b, i) => { if (/^(UpperArm|Forearm|Hand)/.test(b.name) && b.name.endsWith(side) && (side === '-1' || !b.name.endsWith('-1'))) swing[i] = { shoulder, turn }; });
+  }
+  const out = new Float32Array(p.count * 3), v = new T.Vector3(), moved = new T.Vector3(), sum = new T.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i); sum.copy(v);
+    for (let j = 0; j < si.itemSize; j++) {
+      const arm = swing[si.array[i * si.itemSize + j]];
+      if (!arm) continue;
+      moved.copy(v).sub(arm.shoulder).applyQuaternion(arm.turn).add(arm.shoulder).sub(v);
+      sum.addScaledVector(moved, sw.array[i * sw.itemSize + j]);
+    }
+    out.set([sum.x, sum.y, sum.z], i * 3);
+  }
+  return out;
+}
+
 // Garment coverage per vertex (torso, upper arm, thigh skin weight) and three
 // body measurements per height band: half-width, depth centre, leg centre.
 function measureSuitBody(mesh) {
   const g = mesh.geometry, p = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight;
-  const groups = mesh.skeleton.bones.map(b => b.name === 'Pelvis' || b.name === 'Chest' ? 0
+  const groups = mesh.skeleton.bones.map(b => b.name === 'Pelvis' || b.name === 'Chest' || /^Clavicle/.test(b.name) ? 0
     : /^UpperArm/.test(b.name) ? 1 : /^Thigh/.test(b.name) ? 2 : -1);
   const N = PROFILE_BINS, cov = new Float32Array(p.count * 3);
   const sil = new Float32Array(N).fill(-1), xmin = new Float32Array(N).fill(9), xmax = new Float32Array(N).fill(-9);
@@ -336,6 +371,7 @@ function measureSuitBody(mesh) {
     legZ[i] = legOut[i] >= legIn[i] ? (legIn[i] + legOut[i]) / 2 : NaN;
   }
   g.setAttribute('suitCov', new T.BufferAttribute(cov, 3));
+  g.setAttribute('suitRef', new T.BufferAttribute(armsDownPositions(mesh), 3));
   return {
     sil: blur(fill(sil, v => v >= 0)),
     xc: blur(fill(xc, v => !Number.isNaN(v))),
@@ -348,13 +384,16 @@ uniform sampler2D uSuitWord,uSuitMark;
 uniform vec3 uSuitWhite,uSuitInk,uSuitGray;
 uniform vec3 uSuitCut;                   // neck y, leg hem y, sleeve end |z|
 uniform float uSuitSil[${PROFILE_BINS}],uSuitXc[${PROFILE_BINS}],uSuitLegZ[${PROFILE_BINS}];
-varying vec3 vSuitRest;varying vec3 vSuitRestN;varying vec3 vSuitCov;
+varying vec3 vSuitRest;varying vec3 vSuitRef;varying vec3 vSuitRestN;varying vec3 vSuitCov;
 const float SUIT_CELL=.007;              // halftone dot pitch in bind-pose units
 const float SUIT_TORSO_R=.14023;         // 89 dot columns wrap the torso with no seam
 float suitBox(vec2 uv){return step(0.,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);}
 float suitWord(vec2 uv){return texture2D(uSuitWord,uv).r*suitBox(uv);}
 float suitMark(vec2 uv){return texture2D(uSuitMark,uv).r*suitBox(uv);}
-vec4 triscriptSuit(vec3 p,vec3 n,vec3 cov){
+// p: bind-pose position (arms out). r: the same point with the arms hanging.
+// Artwork near the shoulders is placed with r, so it sits straight in standing
+// and candid poses; it stretches only when the arms are raised.
+vec4 triscriptSuit(vec3 p,vec3 r,vec3 n,vec3 cov){
   float az=abs(p.z),sgn=p.z<0.?-1.:1.;
   bool torsoM=cov.x>.18&&p.y<=uSuitCut.x;
   bool thighM=cov.z>.2&&p.y>=uSuitCut.y;
@@ -392,10 +431,13 @@ vec4 triscriptSuit(vec3 p,vec3 n,vec3 cov){
 
   // 4. Three tapered reflective slashes on each shoulder, front and back.
   if(body){
-    float taper=smoothstep(.025,.10,az)*(1.-smoothstep(.125,.14,az));
-    float s=p.y+az,th=.014*taper;
-    float d=min(min(abs(s-.575),abs(s-.530)),abs(s-.485));
-    float bars=taper>0.?(1.-smoothstep(th-px,th+px,d))*(1.-panel):0.;
+    float raz=abs(r.z);
+    float taper=smoothstep(.025,.10,raz)*(1.-smoothstep(.125,.14,raz));
+    float s=r.y+raz,th=.014*taper;
+    float d=min(min(abs(s-.590),abs(s-.545)),abs(s-.500));
+    // Front and back only: fade the bars out where the chest turns to the side.
+    float facing=smoothstep(.03,.07,abs(p.x-xc));
+    float bars=taper>0.?(1.-smoothstep(th-px,th+px,d))*(1.-panel)*facing:0.;
     col=mix(col,uSuitGray,bars*.9*(1.-k));
   }
 
@@ -405,22 +447,22 @@ vec4 triscriptSuit(vec3 p,vec3 n,vec3 cov){
     float zip=(1.-smoothstep(.0032-px,.0032+px,az))*step(-.12,p.y);
     col=mix(col,uSuitInk,zip);
     const float W=.16;float H=W*200./1024.;
-    col=mix(col,uSuitInk,suitWord(vec2((.5*W-p.z)/W,(p.y-.355)/H)));
+    col=mix(col,uSuitInk,suitWord(vec2((.5*W-r.z)/W,(r.y-.355)/H)));
   }
   if(body&&!front){
     // 6. Back: small white wordmark on the pocket, dark mark between the shoulders.
     const float W=.09;float H=W*200./1024.;
     col=mix(col,uSuitWhite,suitWord(vec2((p.z+.5*W)/W,(p.y-.015)/H)));
-    col=mix(col,uSuitInk,suitMark(vec2((p.z+.02)/.04,(p.y-.46)/.04)));
+    col=mix(col,uSuitInk,suitMark(vec2((r.z+.02)/.04,(r.y-.46)/.04)));
   }
   if(!arm&&panel>0.){
     // 7. Vertical wordmark on each side panel, reading upward from outside.
     const float L=.30;float H=L*200./1024.;
     col=mix(col,uSuitInk,panel*suitWord(vec2((p.y+.45)/L,.5-sgn*(p.x-pc)/H)));
   }
-  if(arm&&p.z<0.&&n.y>.25){
-    // 8. Mark on the left sleeve. The top of the bind-pose arm faces outward once the arm hangs.
-    col=mix(col,uSuitInk,suitMark(vec2(.5-(p.x-xc-.012)/.04,.5+(p.z+.335)/.04)));
+  if(arm&&p.z<0.&&r.z<-.2){
+    // 8. Mark on the outside of the left sleeve, placed on the hanging arm.
+    col=mix(col,uSuitInk,suitMark(vec2(.5-(r.x-.05)/.04,.5+(r.y-.315)/.04)));
   }
   if(leg&&front&&p.z>0.){
     // 9. White mark on the front of the right thigh, above the fade.
@@ -471,13 +513,13 @@ function applyPerPixelSuit(mesh, suit, { skin, keep }) {
       uSuitSil: { value: profile.sil }, uSuitXc: { value: profile.xc }, uSuitLegZ: { value: profile.legZ },
     });
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec3 suitCov;varying vec3 vSuitRest;varying vec3 vSuitRestN;varying vec3 vSuitCov;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSuitRest=position;vSuitRestN=normal;vSuitCov=suitCov;');
+      .replace('#include <common>', '#include <common>\nattribute vec3 suitCov;attribute vec3 suitRef;varying vec3 vSuitRest;varying vec3 vSuitRef;varying vec3 vSuitRestN;varying vec3 vSuitCov;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSuitRest=position;vSuitRef=suitRef;vSuitRestN=normal;vSuitCov=suitCov;');
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', '#include <common>\n' + TRISCRIPT_SUIT_GLSL)
-      .replace('#include <color_fragment>', '#include <color_fragment>\n{vec4 suitPaint=triscriptSuit(vSuitRest,normalize(vSuitRestN),vSuitCov);diffuseColor.rgb=mix(diffuseColor.rgb,suitPaint.rgb,suitPaint.a);}');
+      .replace('#include <color_fragment>', '#include <color_fragment>\n{vec4 suitPaint=triscriptSuit(vSuitRest,vSuitRef,normalize(vSuitRestN),vSuitCov);diffuseColor.rgb=mix(diffuseColor.rgb,suitPaint.rgb,suitPaint.a);}');
   };
-  material.customProgramCacheKey = () => `per-pixel-suit:${suit}:v1`;
+  material.customProgramCacheKey = () => `per-pixel-suit:${suit}:v2`;
   material.userData.perPixelSuit = suit;
   material.needsUpdate = true;
 }

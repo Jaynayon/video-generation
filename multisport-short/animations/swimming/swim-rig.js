@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {setupRig} from '../shared/mara-static-rig.js';
+import {liftCollarbone} from '../../characters/shoulders.js';
 export const V=(x,y,z)=>new T.Vector3(x,y,z);
 export const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
 export function prepareSwim(model){
@@ -80,6 +81,10 @@ export function prepareSwim(model){
    const timed=armKeys.map((k,i)=>[(1-glide)*opp[i]+glide*fq[i],...k.slice(1)]);
    const p=(phi+(side<0?.5:0))%1,[x,y,z,px,py,pz]=interp(timed,p);
    const wristKeys=timed.map((k,i)=>[k[0],wristPitch[i]]),wrist=interp(wristKeys,p)[0];
+   // The arm is solved from the shoulder joint. On a body with collarbones the
+   // shoulder lifts with a raised arm, so the arm is solved a second time from
+   // where the shoulder ends up.
+   const solveArm=()=>{
    const shoulder=pos(upper),L=.3315+.3022,l1=.3315,l2=.3022;
    const times=timed.map(k=>k[0]);
    const heights=[[0,0],[times[6],.02],[times[7],.05],[times[8],.07],
@@ -103,6 +108,9 @@ export function prepareSwim(model){
     elbow.copy(shoulder).addScaledVector(down.clone().applyAxisAngle(axis,rad(cap)),l1);
    }
    orient(upper,fore,elbow);orient(fore,hand,target);
+   };
+   solveArm();
+   if(liftCollarbone(model,side))solveArm();
    // There are no finger joints in this approved mesh; a small wrist pitch
    // gives the recovery and entry a fingertip-leading silhouette.
    turn(hand,'z',-wrist);
