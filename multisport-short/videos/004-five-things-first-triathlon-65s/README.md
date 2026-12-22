@@ -12,7 +12,7 @@ node videos/004-five-things-first-triathlon-65s/render.mjs --version=v4
 node videos/004-five-things-first-triathlon-65s/qc/run-qc.mjs --version=v4
 ```
 
-The smoke option renders 48 frames plus representative probes for renderer and framing checks. The full render refuses to overwrite existing Gate 3 outputs. It encodes the picture at 1080 × 1920 and 24 fps, muxes the current mix, captures the contact sheets, and saves measured zip-to-cord distances. V1–v3 outputs and reports remain preserved.
+The smoke option renders 48 frames plus representative probes for renderer and framing checks. The full render refuses to overwrite existing Gate 3 outputs. It encodes the picture at 1080 × 1920 and 24 fps, muxes the current mix, captures the contact sheets, and saves measured zip-to-cord distances. V3 is the only render kept here; v1, v2, the picture-only renders and the Gate 1/Gate 2 animatic and test files are in `../video-generation-archive/` beside the repository. No v4 output exists.
 
 ## Inputs
 
@@ -20,13 +20,14 @@ The smoke option renders 48 frames plus representative probes for renderer and f
 - `narration-script.json` — exact line/chunk wording and delivery notes
 - `continuity.json` — Gate 1 continuity table
 - `gate2-evidence-v8.json` and `gate2-qc-report-v6.json` — current Gate 2 evidence and QC baseline
+- `generate-narration.mjs`, `build-shotlist-v1.mjs`, `make-audio-v1.mjs`, `mix-audio-v1.mjs` and `voice-lines/` — audio sources migrated from the former `shorts/02-first-tri/` package. They read and write beside themselves in this folder; their WAV outputs are ignored by Git. No script in the repository produces the two `.m4a` mixes below from `mix-v1-preloudnorm.wav`; that loudness-normalise and encode step was run by hand and still needs a script.
 - `audio/first-tri-mix-v1.m4a` — unchanged Gate 1 final mix
 - `audio/first-tri-mix-v2.m4a` — same mix with the 12-frame pre-card silence before the B1 `6?` card
 - `gate3-film.js` / `gate3-film.html` — production scene and overlays
 
 ## Outputs
 
-- `first-tri-v4.mp4` — current Gate 3 render in progress; earlier versions remain preserved
+- `first-tri-v4.mp4` — not rendered yet; `first-tri-v3.mp4` is the latest
 - `first-tri-contact-v4.png` — 1 fps contact sheet
 - `shot-contact-v4.png` — first frame of each shot
 - `qc/qc-contact-v4.png` — labelled 2 fps QC sheet

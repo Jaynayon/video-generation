@@ -20,4 +20,4 @@ Create the full vertical short from the approved Gate 1 timing and Gate 2 asset/
 
 ## Current state
 
-Gate 3 production package. The v4 smoke check passed. V1–v3 full renders and reports are preserved; v3 still fails the per-shot brightness/saturation check. The v4 full render is in progress with a revised grade, centered X1 framing and caption, seated phone staging, and a muted B1 card lead-in. Final QC is pending.
+Gate 3 production package. No v4 render exists; v3 is the latest (see the correction note in `STATUS-HANDOFF.md`). Earlier text: V1–v3 full renders and reports are preserved; v3 still fails the per-shot brightness/saturation check. The v4 full render is in progress with a revised grade, centered X1 framing and caption, seated phone staging, and a muted B1 card lead-in. Final QC is pending.

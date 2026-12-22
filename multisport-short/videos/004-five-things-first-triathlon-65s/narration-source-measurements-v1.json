@@ -1,0 +1,853 @@
+{
+  "voice": "af_heart",
+  "sample_rate": 24000,
+  "fps": 24,
+  "lines": [
+    {
+      "id": "H1",
+      "start_s": 0,
+      "end_s": 3.375,
+      "gap_before_s": 0,
+      "voice_duration_s": 3.375,
+      "marked_internal_pause_s": 0,
+      "duration_s": 3.375,
+      "wav": "voice-lines/H1.wav",
+      "words": 10,
+      "words_per_second": 2.963,
+      "tts_speed": 1.99,
+      "number_card": null,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Five things",
+          "words": 2,
+          "start_s": 0,
+          "end_s": 0.825,
+          "duration_s": 0.825,
+          "words_per_second": 2.424
+        },
+        {
+          "index": 1,
+          "text": "I wish I knew",
+          "words": 4,
+          "start_s": 0.825,
+          "end_s": 1.625,
+          "duration_s": 0.8,
+          "words_per_second": 5
+        },
+        {
+          "index": 2,
+          "text": "before my first",
+          "words": 3,
+          "start_s": 1.625,
+          "end_s": 2.55,
+          "duration_s": 0.925,
+          "words_per_second": 3.243
+        },
+        {
+          "index": 3,
+          "text": "triathlon.",
+          "words": 1,
+          "start_s": 2.55,
+          "end_s": 3.375,
+          "duration_s": 0.825,
+          "words_per_second": 1.212
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "start_s": 3.625,
+      "end_s": 6.15,
+      "gap_before_s": 0.25,
+      "voice_duration_s": 2.525,
+      "marked_internal_pause_s": 0,
+      "duration_s": 2.525,
+      "wav": "voice-lines/H2.wav",
+      "words": 7,
+      "words_per_second": 2.772,
+      "tts_speed": 1.89,
+      "number_card": null,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Number four",
+          "words": 2,
+          "start_s": 3.625,
+          "end_s": 4.425,
+          "duration_s": 0.8,
+          "words_per_second": 2.5
+        },
+        {
+          "index": 1,
+          "text": "is the weirdest",
+          "words": 3,
+          "start_s": 4.425,
+          "end_s": 5.3,
+          "duration_s": 0.875,
+          "words_per_second": 3.429
+        },
+        {
+          "index": 2,
+          "text": "feeling ever.",
+          "words": 2,
+          "start_s": 5.3,
+          "end_s": 6.15,
+          "duration_s": 0.85,
+          "words_per_second": 2.353
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "start_s": 6.483,
+      "end_s": 10.208,
+      "gap_before_s": 0.333,
+      "voice_duration_s": 3.725,
+      "marked_internal_pause_s": 0,
+      "duration_s": 3.725,
+      "wav": "voice-lines/S1.wav",
+      "words": 10,
+      "words_per_second": 2.685,
+      "tts_speed": 1.97,
+      "number_card": 1,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "One. The swim",
+          "words": 3,
+          "start_s": 6.483,
+          "end_s": 7.433,
+          "duration_s": 0.95,
+          "words_per_second": 3.158
+        },
+        {
+          "index": 1,
+          "text": "start is chaos.",
+          "words": 3,
+          "start_s": 7.433,
+          "end_s": 8.408,
+          "duration_s": 0.975,
+          "words_per_second": 3.077
+        },
+        {
+          "index": 2,
+          "text": "Arms. Feet.",
+          "words": 2,
+          "start_s": 8.408,
+          "end_s": 9.358,
+          "duration_s": 0.95,
+          "words_per_second": 2.105
+        },
+        {
+          "index": 3,
+          "text": "Cold water.",
+          "words": 2,
+          "start_s": 9.358,
+          "end_s": 10.208,
+          "duration_s": 0.85,
+          "words_per_second": 2.353
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "start_s": 10.458,
+      "end_s": 11.933,
+      "gap_before_s": 0.25,
+      "voice_duration_s": 1.475,
+      "marked_internal_pause_s": 0,
+      "duration_s": 1.475,
+      "wav": "voice-lines/S2.wav",
+      "words": 4,
+      "words_per_second": 2.712,
+      "tts_speed": 1.4,
+      "number_card": null,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Suddenly, you can't breathe.",
+          "words": 4,
+          "start_s": 10.458,
+          "end_s": 11.933,
+          "duration_s": 1.475,
+          "words_per_second": 2.712
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "start_s": 12.183,
+      "end_s": 17.333,
+      "gap_before_s": 0.25,
+      "voice_duration_s": 5.15,
+      "marked_internal_pause_s": 0,
+      "duration_s": 5.15,
+      "wav": "voice-lines/S3.wav",
+      "words": 14,
+      "words_per_second": 2.718,
+      "tts_speed": 1.58,
+      "number_card": null,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Totally normal.",
+          "words": 2,
+          "start_s": 12.183,
+          "end_s": 13.208,
+          "duration_s": 1.025,
+          "words_per_second": 1.951
+        },
+        {
+          "index": 1,
+          "text": "Start wide or at",
+          "words": 4,
+          "start_s": 13.208,
+          "end_s": 14.358,
+          "duration_s": 1.15,
+          "words_per_second": 3.478
+        },
+        {
+          "index": 2,
+          "text": "the back, breathe",
+          "words": 3,
+          "start_s": 14.358,
+          "end_s": 15.458,
+          "duration_s": 1.1,
+          "words_per_second": 2.727
+        },
+        {
+          "index": 3,
+          "text": "out slowly, and",
+          "words": 3,
+          "start_s": 15.458,
+          "end_s": 16.408,
+          "duration_s": 0.95,
+          "words_per_second": 3.158
+        },
+        {
+          "index": 4,
+          "text": "ease in.",
+          "words": 2,
+          "start_s": 16.408,
+          "end_s": 17.333,
+          "duration_s": 0.925,
+          "words_per_second": 2.162
+        }
+      ]
+    },
+    {
+      "id": "W1",
+      "start_s": 17.667,
+      "end_s": 20.592,
+      "gap_before_s": 0.333,
+      "voice_duration_s": 2.925,
+      "marked_internal_pause_s": 0,
+      "duration_s": 2.925,
+      "wav": "voice-lines/W1.wav",
+      "words": 8,
+      "words_per_second": 2.735,
+      "tts_speed": 1.72,
+      "number_card": 2,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Two. The wetsuit.",
+          "words": 3,
+          "start_s": 17.667,
+          "end_s": 18.767,
+          "duration_s": 1.1,
+          "words_per_second": 2.727
+        },
+        {
+          "index": 1,
+          "text": "Getting in is",
+          "words": 3,
+          "start_s": 18.767,
+          "end_s": 19.692,
+          "duration_s": 0.925,
+          "words_per_second": 3.243
+        },
+        {
+          "index": 2,
+          "text": "a workout.",
+          "words": 2,
+          "start_s": 19.692,
+          "end_s": 20.592,
+          "duration_s": 0.9,
+          "words_per_second": 2.222
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "start_s": 20.842,
+      "end_s": 23.017,
+      "gap_before_s": 0.25,
+      "voice_duration_s": 2.175,
+      "marked_internal_pause_s": 0,
+      "duration_s": 2.175,
+      "wav": "voice-lines/W2.wav",
+      "words": 6,
+      "words_per_second": 2.759,
+      "tts_speed": 1.56,
+      "number_card": null,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Getting out is a",
+          "words": 4,
+          "start_s": 20.842,
+          "end_s": 21.967,
+          "duration_s": 1.125,
+          "words_per_second": 3.556
+        },
+        {
+          "index": 1,
+          "text": "wrestling match.",
+          "words": 2,
+          "start_s": 21.967,
+          "end_s": 23.017,
+          "duration_s": 1.05,
+          "words_per_second": 1.905
+        }
+      ]
+    },
+    {
+      "id": "W3-W4",
+      "start_s": 23.267,
+      "end_s": 28.092,
+      "gap_before_s": 0.25,
+      "voice_duration_s": 4.225,
+      "marked_internal_pause_s": 0.6,
+      "duration_s": 4.825,
+      "wav": "voice-lines/W3-W4.wav",
+      "words": 11,
+      "words_per_second": 2.604,
+      "tts_speed": 1.26,
+      "number_card": null,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Put it on early.",
+          "words": 4,
+          "start_s": 23.267,
+          "end_s": 24.667,
+          "duration_s": 1.4,
+          "words_per_second": 2.857
+        },
+        {
+          "index": 1,
+          "text": "And unzip it while",
+          "words": 4,
+          "start_s": 25.267,
+          "end_s": 26.667,
+          "duration_s": 1.4,
+          "words_per_second": 2.857
+        },
+        {
+          "index": 2,
+          "text": "you're still running.",
+          "words": 3,
+          "start_s": 26.667,
+          "end_s": 28.092,
+          "duration_s": 1.425,
+          "words_per_second": 2.105
+        }
+      ]
+    },
+    {
+      "id": "X1",
+      "start_s": 28.425,
+      "end_s": 32.55,
+      "gap_before_s": 0.333,
+      "voice_duration_s": 4.125,
+      "marked_internal_pause_s": 0,
+      "duration_s": 4.125,
+      "wav": "voice-lines/X1.wav",
+      "words": 11,
+      "words_per_second": 2.667,
+      "tts_speed": 1.66,
+      "number_card": 3,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Three. Transition.",
+          "words": 2,
+          "start_s": 28.425,
+          "end_s": 29.625,
+          "duration_s": 1.2,
+          "words_per_second": 1.667
+        },
+        {
+          "index": 1,
+          "text": "A sea of bikes",
+          "words": 4,
+          "start_s": 29.625,
+          "end_s": 30.65,
+          "duration_s": 1.025,
+          "words_per_second": 3.902
+        },
+        {
+          "index": 2,
+          "text": "that all look like",
+          "words": 4,
+          "start_s": 30.65,
+          "end_s": 31.65,
+          "duration_s": 1,
+          "words_per_second": 4
+        },
+        {
+          "index": 3,
+          "text": "yours.",
+          "words": 1,
+          "start_s": 31.65,
+          "end_s": 32.55,
+          "duration_s": 0.9,
+          "words_per_second": 1.111
+        }
+      ]
+    },
+    {
+      "id": "X2",
+      "start_s": 33.15,
+      "end_s": 35,
+      "gap_before_s": 0.6,
+      "voice_duration_s": 1.85,
+      "marked_internal_pause_s": 0,
+      "duration_s": 1.85,
+      "wav": "voice-lines/X2.wav",
+      "words": 5,
+      "words_per_second": 2.703,
+      "tts_speed": 0.97,
+      "number_card": null,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Where… is… mine?",
+          "words": 5,
+          "start_s": 33.15,
+          "end_s": 35,
+          "duration_s": 1.85,
+          "words_per_second": 2.703
+        }
+      ]
+    },
+    {
+      "id": "X3",
+      "start_s": 35.25,
+      "end_s": 37.5,
+      "gap_before_s": 0.25,
+      "voice_duration_s": 2.25,
+      "marked_internal_pause_s": 0,
+      "duration_s": 2.25,
+      "wav": "voice-lines/X3.wav",
+      "words": 6,
+      "words_per_second": 2.667,
+      "tts_speed": 1.38,
+      "number_card": null,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Pick a landmark",
+          "words": 3,
+          "start_s": 35.25,
+          "end_s": 36.375,
+          "duration_s": 1.125,
+          "words_per_second": 2.667
+        },
+        {
+          "index": 1,
+          "text": "for your row.",
+          "words": 3,
+          "start_s": 36.375,
+          "end_s": 37.5,
+          "duration_s": 1.125,
+          "words_per_second": 2.667
+        }
+      ]
+    },
+    {
+      "id": "X4",
+      "start_s": 37.75,
+      "end_s": 40.975,
+      "gap_before_s": 0.25,
+      "voice_duration_s": 3.225,
+      "marked_internal_pause_s": 0,
+      "duration_s": 3.225,
+      "wav": "voice-lines/X4.wav",
+      "words": 9,
+      "words_per_second": 2.791,
+      "tts_speed": 1.42,
+      "number_card": null,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "And buckle your helmet",
+          "words": 4,
+          "start_s": 37.75,
+          "end_s": 38.925,
+          "duration_s": 1.175,
+          "words_per_second": 3.404
+        },
+        {
+          "index": 1,
+          "text": "before you touch",
+          "words": 3,
+          "start_s": 38.925,
+          "end_s": 40.025,
+          "duration_s": 1.1,
+          "words_per_second": 2.727
+        },
+        {
+          "index": 2,
+          "text": "the bike.",
+          "words": 2,
+          "start_s": 40.025,
+          "end_s": 40.975,
+          "duration_s": 0.95,
+          "words_per_second": 2.105
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "start_s": 41.308,
+      "end_s": 46.033,
+      "gap_before_s": 0.333,
+      "voice_duration_s": 4.725,
+      "marked_internal_pause_s": 0,
+      "duration_s": 4.725,
+      "wav": "voice-lines/R1.wav",
+      "words": 13,
+      "words_per_second": 2.751,
+      "tts_speed": 1.43,
+      "number_card": 4,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Four. The first run",
+          "words": 4,
+          "start_s": 41.308,
+          "end_s": 42.558,
+          "duration_s": 1.25,
+          "words_per_second": 3.2
+        },
+        {
+          "index": 1,
+          "text": "off the bike. Your",
+          "words": 4,
+          "start_s": 42.558,
+          "end_s": 43.758,
+          "duration_s": 1.2,
+          "words_per_second": 3.333
+        },
+        {
+          "index": 2,
+          "text": "legs feel like",
+          "words": 3,
+          "start_s": 43.758,
+          "end_s": 44.858,
+          "duration_s": 1.1,
+          "words_per_second": 2.727
+        },
+        {
+          "index": 3,
+          "text": "someone else's.",
+          "words": 2,
+          "start_s": 44.858,
+          "end_s": 46.033,
+          "duration_s": 1.175,
+          "words_per_second": 1.702
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "start_s": 46.533,
+      "end_s": 48.758,
+      "gap_before_s": 0.5,
+      "voice_duration_s": 1.225,
+      "marked_internal_pause_s": 1,
+      "duration_s": 2.225,
+      "wav": "voice-lines/R2.wav",
+      "words": 3,
+      "words_per_second": 2.449,
+      "tts_speed": 3.87,
+      "number_card": null,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Heavy.",
+          "words": 1,
+          "start_s": 46.533,
+          "end_s": 46.933,
+          "duration_s": 0.4,
+          "words_per_second": 2.5
+        },
+        {
+          "index": 1,
+          "text": "Wobbly.",
+          "words": 1,
+          "start_s": 47.433,
+          "end_s": 47.883,
+          "duration_s": 0.45,
+          "words_per_second": 2.222
+        },
+        {
+          "index": 2,
+          "text": "Wrong.",
+          "words": 1,
+          "start_s": 48.383,
+          "end_s": 48.758,
+          "duration_s": 0.375,
+          "words_per_second": 2.667
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "start_s": 49.008,
+      "end_s": 51.208,
+      "gap_before_s": 0.25,
+      "voice_duration_s": 2.2,
+      "marked_internal_pause_s": 0,
+      "duration_s": 2.2,
+      "wav": "voice-lines/R3.wav",
+      "words": 6,
+      "words_per_second": 2.727,
+      "tts_speed": 1.59,
+      "number_card": null,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Take short, quick",
+          "words": 3,
+          "start_s": 49.008,
+          "end_s": 50.008,
+          "duration_s": 1,
+          "words_per_second": 3
+        },
+        {
+          "index": 1,
+          "text": "steps. It passes.",
+          "words": 3,
+          "start_s": 50.008,
+          "end_s": 51.208,
+          "duration_s": 1.2,
+          "words_per_second": 2.5
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "start_s": 51.542,
+      "end_s": 53.817,
+      "gap_before_s": 0.333,
+      "voice_duration_s": 2.275,
+      "marked_internal_pause_s": 0,
+      "duration_s": 2.275,
+      "wav": "voice-lines/F1.wav",
+      "words": 6,
+      "words_per_second": 2.637,
+      "tts_speed": 1.73,
+      "number_card": 5,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Five. Nobody cares",
+          "words": 3,
+          "start_s": 51.542,
+          "end_s": 52.792,
+          "duration_s": 1.25,
+          "words_per_second": 2.4
+        },
+        {
+          "index": 1,
+          "text": "about your time.",
+          "words": 3,
+          "start_s": 52.792,
+          "end_s": 53.817,
+          "duration_s": 1.025,
+          "words_per_second": 2.927
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "start_s": 54.067,
+      "end_s": 56.992,
+      "gap_before_s": 0.25,
+      "voice_duration_s": 2.925,
+      "marked_internal_pause_s": 0,
+      "duration_s": 2.925,
+      "wav": "voice-lines/F2.wav",
+      "words": 8,
+      "words_per_second": 2.735,
+      "tts_speed": 1.66,
+      "number_card": null,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Strangers will cheer",
+          "words": 3,
+          "start_s": 54.067,
+          "end_s": 55.167,
+          "duration_s": 1.1,
+          "words_per_second": 2.727
+        },
+        {
+          "index": 1,
+          "text": "your name like you're",
+          "words": 4,
+          "start_s": 55.167,
+          "end_s": 56.167,
+          "duration_s": 1,
+          "words_per_second": 4
+        },
+        {
+          "index": 2,
+          "text": "winning.",
+          "words": 1,
+          "start_s": 56.167,
+          "end_s": 56.992,
+          "duration_s": 0.825,
+          "words_per_second": 1.212
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "start_s": 57.242,
+      "end_s": 59.117,
+      "gap_before_s": 0.25,
+      "voice_duration_s": 1.875,
+      "marked_internal_pause_s": 0,
+      "duration_s": 1.875,
+      "wav": "voice-lines/F3.wav",
+      "words": 5,
+      "words_per_second": 2.667,
+      "tts_speed": 1.74,
+      "number_card": null,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Because finishing…",
+          "words": 3,
+          "start_s": 57.242,
+          "end_s": 58.242,
+          "duration_s": 1,
+          "words_per_second": 3
+        },
+        {
+          "index": 1,
+          "text": "is winning.",
+          "words": 2,
+          "start_s": 58.242,
+          "end_s": 59.117,
+          "duration_s": 0.875,
+          "words_per_second": 2.286
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "start_s": 59.367,
+      "end_s": 60.142,
+      "gap_before_s": 0.25,
+      "voice_duration_s": 0.775,
+      "marked_internal_pause_s": 0,
+      "duration_s": 0.775,
+      "wav": "voice-lines/B1.wav",
+      "words": 2,
+      "words_per_second": 2.581,
+      "tts_speed": 3.51,
+      "number_card": null,
+      "surprise_card": true,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "And",
+          "words": 1,
+          "start_s": 59.367,
+          "end_s": 59.717,
+          "duration_s": 0.35,
+          "words_per_second": 2.857
+        },
+        {
+          "index": 1,
+          "text": "six?",
+          "words": 1,
+          "start_s": 59.717,
+          "end_s": 60.142,
+          "duration_s": 0.425,
+          "words_per_second": 2.353
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "start_s": 60.392,
+      "end_s": 64.667,
+      "gap_before_s": 0.25,
+      "voice_duration_s": 4.275,
+      "marked_internal_pause_s": 0,
+      "duration_s": 4.275,
+      "wav": "voice-lines/B2.wav",
+      "words": 11,
+      "words_per_second": 2.573,
+      "tts_speed": 1.25,
+      "number_card": null,
+      "surprise_card": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "You'll sign up for",
+          "words": 4,
+          "start_s": 60.392,
+          "end_s": 61.742,
+          "duration_s": 1.35,
+          "words_per_second": 2.963
+        },
+        {
+          "index": 1,
+          "text": "the next one before",
+          "words": 4,
+          "start_s": 61.742,
+          "end_s": 63.142,
+          "duration_s": 1.4,
+          "words_per_second": 2.857
+        },
+        {
+          "index": 2,
+          "text": "you've even showered.",
+          "words": 3,
+          "start_s": 63.142,
+          "end_s": 64.667,
+          "duration_s": 1.525,
+          "words_per_second": 1.967
+        }
+      ]
+    }
+  ],
+  "full_duration_s": 64.667,
+  "note": "Measured from generated Kokoro WAV samples. WPS excludes explicit pauses and inter-line gaps."
+}

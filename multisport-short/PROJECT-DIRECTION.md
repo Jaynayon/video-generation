@@ -57,8 +57,9 @@ assets:
   preserve_scale_and_limb_proportions: true
   use_default_white_ink_suit: true
 approval_gates:
+  workflow: 'Follow ../WORKFLOW.md. Each stage needs approval before the next: script, shot list, look frame, shot stills, motion check, full render.'
   mesh_changes: 'Ask before changing the approved Mara mesh.'
-  full_film_render: 'Ask before rendering a full film.'
+  full_film_render: 'Ask before rendering a full film. Never before the per-shot stills are approved.'
   preview_revisions: 'Preserve approved previews and give revised exports distinct names.'
 references:
   sample_sources:
@@ -110,4 +111,4 @@ Reference footage and transcripts stay private under `teardown/`. This settings 
 
 The `videos/` catalog contains one numbered package per planned or created deliverable. Each package has a `SPEC.md` for scope and acceptance criteria, plus a `README.md` for dependencies, outputs and rebuild instructions. Use `videos/README.md` as the package index.
 
-Change this file when a preference should carry into future multisport work. Mark a setting `proposed` or explain that it is inferred when it has not been confirmed. Keep temporary shot choices in the relevant film brief or edit plan, and keep progress and known issues in `PROJECT-STATE.md`.
+Change this file when a preference should carry into future multisport work. When the user corrects the same kind of thing a second time, propose recording it here. Mark a setting `proposed` or explain that it is inferred when it has not been confirmed. Keep temporary shot choices in the relevant film brief or edit plan, and keep progress and known issues in `PROJECT-STATE.md`.

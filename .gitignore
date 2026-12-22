@@ -6,3 +6,14 @@ node_modules/
 **/*.tmp
 .DS_Store
 Thumbs.db
+
+# Regenerable render intermediates and superseded outputs.
+# Keep one final export and its latest contact sheet per video; move earlier
+# versions to the archive folder outside the repo instead of committing them.
+**/picture-*.mp4
+**/*-picture-v*.mp4
+**/*-preloudnorm.wav
+**/narration-v*-24k.wav
+**/music-ducked-*.wav
+**/sfx-v*.wav
+**/gate*-smoke-*

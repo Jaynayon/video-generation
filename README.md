@@ -4,6 +4,7 @@ This repository is a workspace for video projects. The current registered projec
 
 ## Start here
 
+- [`WORKFLOW.md`](WORKFLOW.md) is the process for every new video, from a short brief to the final export.
 - [`VIDEO-GENERATION.md`](VIDEO-GENERATION.md) lists projects and explains where their settings live.
 - [`PROJECT-STATE.md`](PROJECT-STATE.md) records the current project checkpoint and known limits.
 - [`multisport-short/README.md`](multisport-short/README.md) is the multisport project's architecture map and navigation entry point.
@@ -18,7 +19,6 @@ This repository is a workspace for video projects. The current registered projec
 - [`multisport-short/videos/`](multisport-short/videos/README.md) — numbered deliverable packages and their build instructions.
 - [`multisport-short/design-kit/`](multisport-short/design-kit/README.md) — project-level print and UV texture toolkit, currently prototyped around trisuit graphics; its UV charts failed Gate A and the current prototype status is documented in its handoff.
 - `multisport-short/src/` — the Remotion engine and film compositions, separate from the shared Three.js character and animation systems.
-- [`multisport-short/shorts/README.md`](multisport-short/shorts/README.md) — legacy Short #2 package guide. New video deliverables go in `videos/`; follow its migration note before resuming that work.
 - The project-level `STYLE.md`, `DRAFTS.md`, and `ANIMATION-HANDOFF.md` — earlier creative and motion planning material; use current project settings and state as the active references.
 - `multisport-short/teardown/` — private reference footage and transcripts. Keep these project-private.
 

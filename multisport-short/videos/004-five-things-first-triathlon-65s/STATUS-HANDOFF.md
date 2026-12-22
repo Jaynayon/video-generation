@@ -1,5 +1,9 @@
 # Short #2 — Gate 3 status handoff
 
+> **Correction, 2026-12-22:** No v4 render exists in this package; statements below that v4 is rendering are out of date. `first-tri-v3.mp4` is the latest render. V1, v2, the picture-only renders and the former `shorts/02-first-tri/` package were moved to `../video-generation-archive/` beside the repository; the audio source scripts and voice lines now live in this package.
+>
+> **Source changes since v3, not yet rendered:** `gate3-film.js` now adds the missing `OutputPass` (the cause of the dark v1–v3 picture) and drops the per-shot canvas grade; fixes the duplicate ground/sky, grass colour and track; runs the cycle in X1, X3 and X4; moves captions to the lower third; and restages H1, P3, F1–F3 and B1/B2 (finish arch now spans the track at `FINISH_X`, Mara sits on a bench, medal worn on the chest). Checked only as browser stills; the `look.brightness-saturation` QC targets were tuned to the old output and need re-deriving.
+
 **Questions:** None.
 
 **Current gate:** Gate 3 v4 full-film render is in progress. The approved shot map is 1,570 frames at 24 fps (65.417 s), with 22 shots. The full render is in the numbered `videos/004-...` package; the legacy `shorts/02-first-tri/` files remain preserved.

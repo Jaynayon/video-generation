@@ -1,14 +1,24 @@
-@C:\Users\jnayo\.codex\RTK.md
-
 # Video generation workspace guide
 
 Use [`VIDEO-GENERATION.md`](VIDEO-GENERATION.md) to find each project's creative settings and current state. Project-specific `AGENTS.md` and `PROJECT-DIRECTION.md` files apply within their project folders.
 
+## Production workflow
+
+Follow [`WORKFLOW.md`](WORKFLOW.md) for every new video. In short:
+
+- Start from the user's short brief. Draft the script and shot list for them to react to; do not ask for a full script.
+- Work through the stages in order: script, shot list, look frame, shot stills, motion check, full render. Each needs the user's approval before the next starts. Never run a full render before the per-shot stills are approved.
+- Build and review one shot at a time.
+- Before reporting a visual result, open the still and describe what is in it. Report anything unchecked as "not verified"; for anything the viewer sees, that blocks the next stage.
+- When something looks wrong, find the cause before changing anything. Do not adjust output or thresholds to make a check pass.
+- End each session by updating the package's `STATUS-HANDOFF.md` to what is true now. Describe only outputs that exist.
+
 ## Shared working conventions
 
-- Store every video deliverable in its project's `videos/` folder, in its own numbered package, regardless of format or length. Do not create format-specific deliverables folders such as `shorts/` or `reels/`. Existing pre-rule packages are legacy; do not extend them with new deliverables.
+- Store every video deliverable in its project's `videos/` folder, in its own numbered package, regardless of format or length. Do not create format-specific deliverables folders such as `shorts/` or `reels/`.
 - Work from the project folder documented by that project's instructions for local commands.
-- Prefer small, reviewable changes. Preserve approved assets, previews and earlier revisions; give revised exports distinct names.
+- Prefer small, reviewable changes. Preserve approved assets. Give revised exports distinct names, and never overwrite an export the user has not reviewed.
+- Keep the repository lean. Commit one current export and its latest contact sheet per video. When a revision is superseded, move it to `../video-generation-archive/` (same relative path) instead of committing it. Do not commit regenerable intermediates such as picture-only renders or pre-mix audio; see `.gitignore`.
 - Validate changes in the way the project requires and report failed checks or limits that remain unverified.
 - Honor the current user request and each project's approval gates. Do not assume approval for a later production stage.
 - Keep reference footage and transcripts in project-private working folders. Do not publish or redistribute them.

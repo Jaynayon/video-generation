@@ -2,6 +2,7 @@ import '../../videos/003-life-in-three-paces-32s/direction/lookdev.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 for(let i=0;i<900&&!window.gate3Runtime;i++)await wait(100);
@@ -20,7 +21,7 @@ const cssColor=value=>typeof value==='string'?value:'#'+new T.Color(value).getHe
 const materialCache=new Map();
 function mat(hex,roughness=.82){if(!materialCache.has(hex))materialCache.set(hex,new T.MeshStandardMaterial({color:new T.Color(hex),roughness}));return materialCache.get(hex);}
 function addBox(ctx,color,pos,scale,rot=[0,0,0]){return R.addMesh(ctx.scene,new T.BoxGeometry(1,1,1),mat(color),pos,scale,rot);}
-function addPlane(ctx,color,pos,size,opacity=1){return R.addMesh(ctx.scene,new T.PlaneGeometry(size[0],size[1]),new T.MeshStandardMaterial({color,roughness:.38,transparent:opacity<1,opacity,side:T.DoubleSide}),pos,[1,1,1],[-Math.PI/2,0,0]);}
+function addPlane(ctx,color,pos,size,opacity=1){return R.addMesh(ctx.scene,new T.PlaneGeometry(size[0],size[1]),new T.MeshStandardMaterial({color,roughness:.9,transparent:opacity<1,opacity,side:T.DoubleSide}),pos,[1,1,1],[-Math.PI/2,0,0]);}
 function addSky(ctx){
   R.ellipse(ctx.scene,0xffd779,[-3.3,3.5,-6],[.43,.43,.12]);
   for(let i=0;i<5;i++){
@@ -32,8 +33,9 @@ function addForeground(ctx,id){
   const mats=[mat(0x587f68),mat(0x7da37d),mat(0x9bb787)];
   const z=id.startsWith('H')||id.startsWith('P')||id.startsWith('W')?1.6:1.9;
   for(let i=0;i<9;i++){
-    const x=-2.7+i*.67,h=.35+(i%4)*.15;
-    R.rod(ctx.scene,[x,.02,z],[x+(i%2?.09:-.07),h,z-.06],.025,mats[i%3],.006);
+    const x=-2.7+i*.67,h=.14+(i%4)*.05;
+    if(Math.abs(x)<1.3)continue; // keep the centre of frame clear for the subject
+    R.rod(ctx.scene,[x,.02,z],[x+(i%2?.04:-.03),h,z-.06],.012,mats[i%3],.004);
   }
   ctx.hasForeground=true;
 }
@@ -63,18 +65,24 @@ function addRunSet(ctx,finish=false){
     addBox(ctx,finish?C.gold:C.coral,[x,.83,-1.07],[.58,.34,.035]);
   }
   if(finish){
-    addBox(ctx,C.ink,[-1.55,1.25,-.45],[.12,2.5,.16]);addBox(ctx,C.ink,[1.55,1.25,-.45],[.12,2.5,.16]);
-    addBox(ctx,C.coral,[0,2.45,-.45],[3.2,.35,.18]);
-    ctx.finishTape={left:addBox(ctx,C.cream,[-.775,1.52,.05],[1.55,.025,.025]),right:addBox(ctx,C.cream,[.775,1.52,.05],[1.55,.025,.025])};
+    // The arch spans the track (along z) at FINISH_X, so the runner passes through it.
+    const fx=FINISH_X;addBox(ctx,C.ink,[fx,1.25,-1.3],[.16,2.5,.12]);addBox(ctx,C.ink,[fx,1.25,2.3],[.16,2.5,.12]);
+    addBox(ctx,C.coral,[fx,2.45,.5],[.18,.35,3.8]);
+    ctx.finishTape={left:addBox(ctx,C.cream,[fx,TAPE_Y,-.4],[.025,.025,1.8]),right:addBox(ctx,C.cream,[fx,TAPE_Y,1.4],[.025,.025,1.8])};
   }
-  addGrass(ctx,2000);
+  addGrass(ctx,2000,{clearZ:[-2.1,3.1]});
 }
-function addGrass(ctx,count){
-  const geo=new T.ConeGeometry(.018,.11,3),mesh=new T.InstancedMesh(geo,mat(0x72956a),count);
+const FINISH_X=1.6,TAPE_Y=1.32;
+function addGrass(ctx,count,{clearZ=null}={}){
+  // White base material: instance colours multiply the material colour, so a green base made the blades near-black.
+  // clearZ keeps blades off a surface such as the run track by collapsing the instances inside that z range.
+  const geo=new T.ConeGeometry(.018,.11,3),mesh=new T.InstancedMesh(geo,new T.MeshStandardMaterial({color:0xffffff,roughness:.9}),count);
   const dummy=new T.Object3D();
   for(let i=0;i<count;i++){
     const x=((i*73)%991)/991*16-8,z=((i*137)%997)/997*8-4;
-    dummy.position.set(x,.05,z);dummy.rotation.y=(i%11)*.4;dummy.scale.setScalar(.6+(i%4)*.12);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
+    // clearZ keeps blades off a surface such as the run track by collapsing those instances.
+    const hidden=clearZ&&z>clearZ[0]&&z<clearZ[1];
+    dummy.position.set(x,.05,z);dummy.rotation.y=(i%11)*.4;dummy.scale.setScalar(hidden?0:.6+(i%4)*.12);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
     mesh.setColorAt(i,new T.Color(i%5===0?0x8fb278:i%3===0?0x638760:0x789b6d));
   }
   mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;ctx.scene.add(mesh);ctx.grassCount=count;
@@ -225,19 +233,24 @@ function addPhone(ctx,parent,pos=[.18,.05,.05]){
 function setupShot(shot){
   const id=shot.id;
   let opts={cameraPosition:[2.3,1.65,5.5],target:[0,1.05,0],fov:36,exposure:1.08};
-  if(['H1','P3'].includes(id))opts={cameraPosition:[1.7,1.62,2.9],target:[0,1.55,0],fov:id==='H1'?26:18,exposure:1.10,waterBackground:true};
-  if(id==='H1')opts={cameraPosition:[.8,-1.2,.8],target:[.58,.65,.15],fov:30,exposure:1.20,waterBackground:true};
+  if(id==='P3')opts={cameraPosition:[2.5,1.05,3.7],target:[.5,.88,.1],fov:26,exposure:1.10,waterBackground:true}; // waterline close-up on the swimmer's head
+  if(id==='H1')opts={cameraPosition:[3.0,1.35,4.6],target:[.4,1.0,.1],fov:28,exposure:1.10,waterBackground:true}; // readable three-quarter view, title sits in the sky
   if(['P1','P2','P4','W1','W2','W3','W4'].includes(id))opts={cameraPosition:[3.4,1.8,5.6],target:[0,1.0,0],fov:34,exposure:1.10,waterBackground:id[0]==='P'};
   if(id==='W2'||id==='W4')opts={cameraPosition:[-4.0,1.95,5.4],target:[-.05,1.26,0],fov:32,exposure:1.13,waterBackground:true};
   if(id==='X1')opts={cameraPosition:[0,4.4,8],target:[0,.85,0],fov:42,exposure:1.08};
   if(['R2','R3','F1','F2','F3'].includes(id))opts={cameraPosition:[3.0,1.8,5.8],target:[0,1.08,0],fov:34,exposure:1.08};
-  if(['B1','B2'].includes(id))opts={cameraPosition:[2.6,1.9,5.4],target:[0,.95,0],fov:35,exposure:1.08};
+  // F1 and F3 look back through the arch at the runner; F2 stays side-on, framed before the arch.
+  if(id==='F1')opts={cameraPosition:[5.4,1.45,2.7],target:[-.9,1.25,.5],fov:34,exposure:1.08};
+  if(id==='F2')opts={cameraPosition:[1.6,1.8,5.8],target:[-1.2,1.08,0],fov:34,exposure:1.08};
+  if(id==='F3')opts={cameraPosition:[7.6,1.5,2.1],target:[2.0,1.15,-.05],fov:34,exposure:1.08};
+  if(['B1','B2'].includes(id))opts={cameraPosition:[3.0,1.9,6.2],target:[.45,.9,.2],fov:35,exposure:1.08};
   const ctx=R.setupScene(opts);ctx.id=id;ctx.actors=[];ctx.basePosition=ctx.camera.position.clone();ctx.baseTarget=ctx.camera.getWorldDirection(V()).multiplyScalar(4).add(ctx.camera.position.clone());ctx.baseUp=ctx.camera.up.clone();
   ctx.contactMetrics=[];
   const beach=['H1','P1','P2','P3','P4','W1','W2','W3','W4'].includes(id);
   if(beach)addBeach(ctx,{water:['H1','P1','P2','P3','P4','W2','W4'].includes(id),grass:['W1','W3'].includes(id)});else if(id==='X1'||id==='X2'||id==='X3'||id==='X4'){R.ground(ctx.scene,{color:0x87a978,size:18});addSky(ctx);addTransitionBikes(ctx);}else if(id.startsWith('R')||id.startsWith('F'))addRunSet(ctx,id.startsWith('F'));
-  if(id==='H1'){const water=ctx.scene.getObjectByName('WaterSurface');if(water)water.material.opacity=.68;}
+  // Only shots without a set of their own (H2, B1, B2) get the plain grass ground and sky.
   else{R.ground(ctx.scene,{color:0x8ca878,size:20});addSky(ctx);}
+  if(id==='H1'){const water=ctx.scene.getObjectByName('WaterSurface');if(water)water.material.opacity=.68;}
   addForeground(ctx,id);
   const mpos={H1:[0,.82,.15],H2:[-.25,1.02,.1],P1:[0,.78,.1],P2:[-.2,.78,.15],P3:[0,.78,.1],P4:[-.25,.78,.1],W1:[-.35,1.02,.1],W2:[-.1,1.02,.1],W3:[-.45,1.02,.1],W4:[-.25,1.02,.1],X1:[0,.08,2.8],X2:[0,1.02,.1],X3:[-.35,1.02,.1],X4:[-.25,1.02,.1],R1:[-.15,1.02,.1],R2:[-.08,1.02,.1],R3:[-.1,1.02,.1],F1:[-.25,1.02,.1],F2:[-.2,1.02,.1],F3:[-.24,1.02,.1],B1:[-.38,.65,.1],B2:[-.25,.65,.1]};
   const pose=['H1','P1','P2','P3','P4'].includes(id)?'swim':['W3','B1','B2'].includes(id)?'rest':'run';
@@ -278,20 +291,20 @@ function setupShot(shot){
     const bib=R.labelTexture('MARA 214',{fg:'#264653',bg:'#FFF4E0',font:'bold 108px Arial'});
     const plate=new T.Mesh(new T.PlaneGeometry(.28,.14),new T.MeshStandardMaterial({map:bib,roughness:.8,side:T.DoubleSide}));plate.rotation.y=Math.PI/2;plate.position.set(.15,.21,0);ctx.mara.getObjectByName('Chest')?.add(plate);
   }
-  if(id==='F1')addSign(ctx,'GO MARA!',[.2,1.62,-1.1],{bg:C.gold,w:2.1,h:.62});
+  if(id==='F1')addSign(ctx,'GO MARA!',[-4.4,2.15,-1.5],{bg:C.gold,w:2.1,h:.62}).rotation.y=.75;
   if(id==='F2')ctx.kids=addKids(ctx);
-  if(id==='F3'||id==='B1'||id==='B2')ctx.kai=actor(ctx,'kai',{pose:id==='F3'?'run':'rest',position:[.55,.96,-.18],scale:.82,expression:id==='B2'?'happy':'determined',gear:'run'});
+  if(id==='F3'||id==='B1'||id==='B2')ctx.kai=actor(ctx,'kai',{pose:id==='F3'?'run':'rest',position:id==='F3'?[3.1,.96,-1.1]:[.75,.96,-.85],scale:.82,expression:id==='B2'?'happy':'determined',gear:'run'});
   if(id==='F3'){
     const side=ctx.kai.userData.gate2Rig.sides.find(s=>s.s===1),towel=new T.Mesh(new T.BoxGeometry(.24,.12,.035),mat(C.coral));
     towel.name='KaiFinishTowel';side.hand.add(towel);towel.position.set(.04,0,.015);ctx.finishTowel=towel;
   }
-  if(id==='F3')ctx.medal=addMedal(ctx);
   if(id==='B1'||id==='B2'){
+    addBox(ctx,C.cream,[-.3,.25,.1],[.5,.5,1.3]);addBox(ctx,C.ink,[-.3,.515,.1],[.56,.03,1.36]); // bench under Mara
     ctx.mara.rotation.z=.08;ctx.mara.position.y=.62;
     for(const side of ctx.mara.userData.gate2Rig.sides){side.thigh.rotation.z+=1.18;side.shin.rotation.z-=1.24;side.foot.rotation.z+=.18;}
     if(ctx.kai){ctx.kai.rotation.z=Math.PI/2;ctx.kai.position.y=.18;}
     ctx.phone=addPhone(ctx,ctx.scene,[0,0,0]);ctx.phoneSide=ctx.mara.userData.gate2Rig.sides.find(side=>side.s===1);
-    ctx.medal=addMedal(ctx);
+    ctx.medal=addMedal(ctx.mara.getObjectByName('Chest'));
   }
   if(id==='P1')ctx.swimHeader=true;
   ctx.baseExposure=ctx.scene.userData.exposure||1.08;
@@ -327,7 +340,7 @@ function addBrickLegs(ctx){
 }
 function addKids(ctx){
   const kids=[];for(let i=0;i<4;i++){
-    const g=new T.Group();g.position.set(-1.55+i*.9,.1,-1.65);ctx.scene.add(g);
+    const g=new T.Group();g.position.set(-2.75+i*.9,.1,-1.65);ctx.scene.add(g);
     R.addMesh(g,new T.CylinderGeometry(.1,.13,.65,8),mat([C.gold,C.teal,C.coral,0x8a9fc0][i]),[0,.47,0]);
     R.ellipse(g,[0x9a6042,0x70452f,0xc48862,0x8b6146][i],[0,.92,0],[.13,.14,.13]);
     const arm=new T.Group();arm.position.set(.05,.66,0);g.add(arm);
@@ -336,9 +349,11 @@ function addKids(ctx){
     g.userData.highFiveArm=arm;g.userData.highFiveHand=hand;g.userData.highFiveBase=arm.rotation.z;kids.push(g);
   }return kids;
 }
-function addMedal(ctx){
-  const m=R.ellipse(ctx.scene,C.gold,[-.15,1.2,.25],[.11,.12,.035]);
-  R.rod(ctx.scene,[-.15,1.35,.25],[-.15,1.55,.25],.025,mat(C.coral));return m;
+function addMedal(chest){
+  // Worn on the chest (chest-local +x is forward), with a ribbon from each shoulder.
+  if(!chest)return null;
+  const m=R.ellipse(chest,C.gold,[.17,.1,0],[.02,.055,.055]);
+  for(const z of [-.09,.09])R.rod(chest,[.13,.33,z],[.17,.14,0],.012,mat(C.coral));return m;
 }
 function updateShot(ctx,shot,frame){
   const local=frame-shot.start_frame,duration=shot.duration_frames,u=local/duration;
@@ -389,14 +404,14 @@ function updateShot(ctx,shot,frame){
     setHandTarget(m,gripSide,gripTarget);
     ctx.contactMetrics.push({shot:'W4',frame,hand_to_cord_m:meshWorld(gripSide.hand).distanceTo(ctx.zip.at(.36))});
   }else if(shot.id==='X1'){
-    ctx.camera.position.set(ctx.basePosition.x,ctx.basePosition.y-u*.25,ctx.basePosition.z-u*.25);ctx.camera.lookAt(0,.85,0);m.position.x=-.55+u*1.1;
+    ctx.camera.position.set(ctx.basePosition.x,ctx.basePosition.y-u*.25,ctx.basePosition.z-u*.25);ctx.camera.lookAt(0,.85,0);R.applyApprovedRunPose(m,.08+local/17,{celebrate:false});m.position.x=-.55+u*1.1;
   }else if(shot.id==='X2'){
     const turn=local<12?-.42:local<24?.42:0;m.rotation.y=turn;m.position.y=1.02+(local>=24&&local<36?.1:0)+.02*Math.sin(local*.12);
   }else if(shot.id==='X3'){
     ctx.scene.userData.exposure=frame<shot.start_frame+Math.floor(duration*.55)?.82:1.08;
-    m.position.x=frame<shot.start_frame+Math.floor(duration*.55)?-.45:-.05+u*.25;
+    R.applyApprovedRunPose(m,.08+local/20,{celebrate:false});m.position.x=-.75+u*.95;
   }else if(shot.id==='X4'){
-    m.position.x=-.25+u*.6;if(ctx.bike)ctx.bike.position.x=.8+u*.45;
+    R.applyApprovedRunPose(m,.08+local/20,{celebrate:false});m.position.x=-.25+u*.6;if(ctx.bike)ctx.bike.position.x=.8+u*.45;
   }else if(shot.id==='R1'||shot.id==='R3'){
     R.applyApprovedRunPose(m,.08+local/(shot.id==='R3'?10:17),{celebrate:false});m.position.x=-.1+u*.25;
   }else if(shot.id==='R2'){
@@ -424,22 +439,23 @@ function updateShot(ctx,shot,frame){
       const head=m.getObjectByName('Head');if(head)head.rotation.z=-.12;
     }
   }else if(shot.id==='F1'||shot.id==='F2'){
-    R.applyApprovedRunPose(m,.2+local/16,{celebrate:shot.id==='F1'});m.position.x=-.2+u*.4;
+    R.applyApprovedRunPose(m,.2+local/16,{celebrate:shot.id==='F1'});
+    if(shot.id==='F1'){m.position.x=-1.7+u*1.3;m.position.z=.5;}else m.position.x=-1.4+u*.4;
   }else if(shot.id==='F3'){
-    R.applyApprovedRunPose(m,.35+local/34,{celebrate:true});m.position.x=-.24+u*.04;m.position.z=.28-u*.56;setExpression(m,'happy');
-    if(ctx.finishTape){const split=smooth((local-19)/4);ctx.finishTape.left.position.set(-.775-.35*split,1.52,.05+.08*split);ctx.finishTape.left.rotation.z=-.28*split;ctx.finishTape.right.position.set(.775+.35*split,1.52,.05+.08*split);ctx.finishTape.right.rotation.z=.28*split;}
-    if(ctx.kai){const approach=smooth((local-24)/21);ctx.kai.position.x=.55-.35*approach;ctx.kai.position.z=-.18+.12*approach;ctx.kai.position.y=.96+.018*Math.sin(local*.25);R.applyApprovedRunPose(ctx.kai,.35+local/17,{celebrate:false});setExpression(ctx.kai,'happy');if(local>=24){const hugSide=ctx.kai.userData.gate2Rig.sides.find(s=>s.s===1);ctx.kai.updateMatrixWorld(true);m.updateMatrixWorld(true);setHandTarget(ctx.kai,hugSide,meshWorld(m.getObjectByName('Chest')).add(V(0,.08,.18)));}}
+    R.applyApprovedRunPose(m,.35+local/34,{celebrate:true});m.position.x=.9+u*1.3;m.position.z=.5;setExpression(m,'happy');
+    if(ctx.finishTape){const hit=Math.ceil((FINISH_X-.9)/1.3*duration),split=smooth((local-hit)/4);ctx.finishTape.left.position.set(FINISH_X+.5*split,TAPE_Y-.55*split,-.4-.5*split);ctx.finishTape.left.rotation.y=-1.0*split;ctx.finishTape.right.position.set(FINISH_X+.5*split,TAPE_Y-.55*split,1.4+.5*split);ctx.finishTape.right.rotation.y=1.0*split;}
+    if(ctx.kai){const approach=smooth((local-24)/21);ctx.kai.rotation.y=Math.PI;ctx.kai.position.x=3.1-.4*approach;ctx.kai.position.z=-1.1+.5*approach;ctx.kai.position.y=.96+.018*Math.sin(local*.25);R.applyApprovedRunPose(ctx.kai,.35+local/17,{celebrate:false});setExpression(ctx.kai,'happy');if(local>=24){const hugSide=ctx.kai.userData.gate2Rig.sides.find(s=>s.s===1);ctx.kai.updateMatrixWorld(true);m.updateMatrixWorld(true);setHandTarget(ctx.kai,hugSide,meshWorld(m.getObjectByName('Chest')).add(V(0,.08,.18)));}}
   }else if(shot.id==='H2'){
     R.applyApprovedRunPose(m,.12+local/20);m.position.x=-.45+u*.5;m.position.y=1.02-.08*Math.abs(Math.sin(local*.18));
   }else if(shot.id==='B1'||shot.id==='B2'){
     m.position.x=-.3+.02*Math.sin(local*.08);m.rotation.z=.08;
-    if(ctx.phone){ctx.phone.position.set(m.position.x+.12,m.position.y+.78,m.position.z+.42);ctx.phone.rotation.z=-.1;ctx.phone.updateMatrixWorld(true);setHandTarget(m,ctx.phoneSide,meshWorld(ctx.phone).add(V(0,0,.04)));}
-    if(ctx.kai){ctx.kai.rotation.z=shot.id==='B1'?Math.PI/2:mix(Math.PI/2,0,smooth((u-.45)/.55));if(shot.id==='B2'&&u>.45)setExpression(ctx.kai,'happy');if(shot.id==='B2'&&u>.70){const faceSide=ctx.kai.userData.gate2Rig.sides.find(side=>side.s===1),head=ctx.kai.getObjectByName('Head');ctx.kai.updateMatrixWorld(true);setHandTarget(ctx.kai,faceSide,meshWorld(head).add(V(0,.02,.12)));}}
+    if(ctx.phone){ctx.phone.position.set(m.position.x+.36,m.position.y+.36,m.position.z+.24);ctx.phone.rotation.z=-.1;ctx.phone.updateMatrixWorld(true);setHandTarget(m,ctx.phoneSide,meshWorld(ctx.phone).add(V(0,0,.04)));}
+    if(ctx.kai){const rise=shot.id==='B1'?0:smooth((u-.45)/.55);ctx.kai.rotation.z=mix(Math.PI/2,0,rise);ctx.kai.position.y=mix(.18,.96,rise);if(shot.id==='B2'&&u>.45)setExpression(ctx.kai,'happy');if(shot.id==='B2'&&u>.70){const faceSide=ctx.kai.userData.gate2Rig.sides.find(side=>side.s===1),head=ctx.kai.getObjectByName('Head');ctx.kai.updateMatrixWorld(true);setHandTarget(ctx.kai,faceSide,meshWorld(head).add(V(0,.02,.12)));}}
     if(ctx.phone?.userData.register)ctx.phone.userData.register.material.color.set(frame>lineMap.get('B2').chunks[2].start_frame+4?C.gold:C.coral);
     if(shot.id==='B2'&&ctx.phone){
       ctx.mara.updateMatrixWorld(true);const phonePos=ctx.phone.getWorldPosition(V()),pull=smooth(u);
       ctx.camera.position.set(mix(phonePos.x+1.15,ctx.basePosition.x,pull),mix(phonePos.y+.12,ctx.basePosition.y,pull),mix(phonePos.z+2.8,ctx.basePosition.z,pull));
-      target.set(mix(phonePos.x,0,pull),mix(phonePos.y,.95,pull),0);
+      target.set(mix(phonePos.x,.45,pull),mix(phonePos.y,.9,pull),.2*pull);
     }
   }
   if(shot.id==='F2'&&ctx.kids){
@@ -470,7 +486,7 @@ function drawCaption(frame){
   const cap=activeCaption(frame);if(!cap)return;
   const coral=cap.line==='KAI';screen2d.save();screen2d.textAlign='center';screen2d.textBaseline='middle';screen2d.font='600 64px Poppins, "Trebuchet MS", Arial, sans-serif';screen2d.lineJoin='round';
   const scale=frame-cap.start_frame<3?.92+.08*(frame-cap.start_frame)/3:1;
-  screen2d.translate(W/2,cap.line==='X1'?760:1110);screen2d.scale(scale,scale);screen2d.shadowColor='rgba(0,0,0,.45)';screen2d.shadowOffsetY=4;screen2d.shadowBlur=8;screen2d.fillStyle='#fff';screen2d.fillText(cap.text,0,0,800);screen2d.restore();
+  screen2d.translate(W/2,cap.line==='X1'?760:1330);screen2d.scale(scale,scale);screen2d.shadowColor='rgba(0,0,0,.45)';screen2d.shadowOffsetY=4;screen2d.shadowBlur=8;screen2d.strokeStyle=colors.ink;screen2d.lineWidth=10;screen2d.strokeText(cap.text,0,0,800);screen2d.shadowColor='transparent';screen2d.fillStyle='#fff';screen2d.fillText(cap.text,0,0,800);screen2d.restore();
 }
 function drawHook(frame){
   const h1=shotlist.shots[0];if(frame<h1.start_frame||frame>=Math.min(h1.start_frame+66,h1.end_frame))return;
@@ -500,7 +516,7 @@ function drawProgress(frame){
 function popText(text,start,end,color,frame,{keyword=false}={}){
   if(frame<start||frame>=end)return;
   const age=frame-start,enter=clamp(age/5,0,1),scale=age<5?mix(0,1.15,smooth(enter)):age<10?mix(1.15,1,smooth((age-5)/5)):1;
-  screen2d.save();screen2d.globalAlpha=frame>end-6?Math.max(0,(end-frame)/6):1;screen2d.translate(keyword?90:W/2,keyword?310:1450);screen2d.scale(scale,scale);screen2d.textAlign=keyword?'left':'center';screen2d.textBaseline='middle';
+  screen2d.save();screen2d.globalAlpha=frame>end-6?Math.max(0,(end-frame)/6):1;screen2d.translate(keyword?90:W/2,keyword?310:1470);screen2d.scale(scale,scale);screen2d.textAlign=keyword?'left':'center';screen2d.textBaseline='middle';
   if(keyword){screen2d.font='bold 44px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.fillStyle=colors.white;screen2d.fillText('the',0,-45);screen2d.font='bold 120px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.strokeStyle=cssColor(color);screen2d.lineWidth=8;screen2d.strokeText(text,0,30,850);screen2d.fillStyle=cssColor(color);screen2d.fillText(text,0,30,850);}
   else{screen2d.font='600 38px Poppins, "Trebuchet MS", Arial, sans-serif';const m=screen2d.measureText(text),w=m.width+56;screen2d.fillStyle='rgba(38,70,83,.92)';screen2d.strokeStyle=colors.cream;screen2d.lineWidth=3;screen2d.beginPath();screen2d.roundRect(-w/2,-32,w,64,32);screen2d.fill();screen2d.stroke();screen2d.fillStyle=colors.cream;screen2d.fillText(text,0,1);}
   screen2d.restore();
@@ -509,7 +525,7 @@ function drawPops(shot,frame){
   const s=shotlist.shots.find(x=>x.id===shot.id),lineId=s.line_id;
   const start=(line,index=0)=>wordChunk(line,index)?.start_frame??0;
   const end=shot.end_frame;
-  const keywordMap={P3:['the panic',C.coral,'S2',0],W2:['the wrestle',C.coral,'W2',1],X2:['the bike maze',C.gold,'X2',0],R2:['brick legs',C.coral,'R2',0],F3:['winning',C.coral,'F3',1]};
+  const keywordMap={P3:['the panic',C.coral,'S2',0],W2:['the wrestle',C.coral,'W2',1],X2:['the bike maze',C.gold,'X2',0],R2:['brick legs',C.coral,'R2',0],F3:['winning',C.cream,'F3',1]};
   if(keywordMap[shot.id]){const [text,color,l,i]=keywordMap[shot.id];popText(text,start(l,i),Math.min(end,start(l,i)+42),color,frame,{keyword:true});}
   const pillMap={P4:[['START WIDE','S3',1],['BREATHE OUT','S3',3]],W3:[['PUT IT ON EARLY','W3-W4',0]],W4:[['UNZIP ON THE RUN','W3-W4',1]],X3:[['PICK A LANDMARK','X3',0]],X4:[['HELMET FIRST','X4',0]],R3:[['SHORT, QUICK STEPS','R3',0]]};
   for(const [text,l,i]of pillMap[shot.id]||[]){const st=start(l,i);if(frame>=st)popText(text,st,end,C.ink,frame);}
@@ -530,7 +546,9 @@ function drawEndTitle(shot,frame){
 const contexts=new Map();
 for(const shot of shotlist.shots)contexts.set(shot.id,setupShot(shot));
 const composer=new EffectComposer(R.renderer),renderPass=new RenderPass(R.scene||contexts.get('H1').scene,contexts.get('H1').camera),bokehPass=new BokehPass(contexts.get('H1').scene,contexts.get('H1').camera,{focus:3,aperture:.0002,maxblur:.01});
-composer.addPass(renderPass);composer.addPass(bokehPass);composer.setSize(W,H);
+// OutputPass applies the renderer's tone mapping and sRGB conversion. Without it the composer
+// writes linear, un-tone-mapped colour to the canvas and every shot renders dark and oversaturated.
+composer.addPass(renderPass);composer.addPass(bokehPass);composer.addPass(new OutputPass());composer.setSize(W,H);
 const screen=document.createElement('canvas');screen.width=W;screen.height=H;const screen2d=screen.getContext('2d');
 const ac=document.createElement('canvas');ac.width=1080;ac.height=6*480;const acx=ac.getContext('2d');acx.fillStyle=cssColor(C.cream);acx.fillRect(0,0,ac.width,ac.height);
 const qc=document.createElement('canvas'),qcCols=6,qcW=180,qcH=320,qcFrames=Math.ceil(shotlist.duration_frames/24);qc.width=qcCols*qcW;qc.height=Math.ceil(qcFrames/qcCols)*qcH;const qcx=qc.getContext('2d');qcx.fillStyle=cssColor(C.cream);qcx.fillRect(0,0,qc.width,qc.height);
@@ -541,8 +559,9 @@ function renderFrame(frame){
   renderPass.scene=ctx.scene;renderPass.camera=ctx.camera;bokehPass.scene=ctx.scene;bokehPass.camera=ctx.camera;bokehPass.uniforms.aspect.value=ctx.camera.aspect;
   ctx.mara.updateMatrixWorld(true);const head=ctx.mara.getObjectByName('Head');const focus=head?ctx.camera.position.distanceTo(head.getWorldPosition(V())):3;bokehPass.uniforms.focus.value=focus;bokehPass.uniforms.aperture.value=.0002;bokehPass.uniforms.maxblur.value=.01;
   R.renderer.toneMappingExposure=ctx.scene.userData.exposure||1.08;composer.render(1/fps);
-  const grade={H1:[1.62,.63],P1:[1,.80],P2:[1.02,.80],P4:[1,.85],W2:[1.03,.85],W4:[1,.85],X1:[1.32,.91],X2:[1.07,1.01],X3:[1.17,1],X4:[1.06,1.02],B2:[1.05,1]}[shot.id]||[1,1];
-  screen2d.clearRect(0,0,W,H);screen2d.filter=`brightness(${grade[0]}) saturate(${grade[1]})`;screen2d.drawImage(R.renderer.domElement,0,0,W,H);screen2d.filter='none';
+  // The per-shot brightness/saturate filters that used to be here compensated for the missing
+  // OutputPass. Adjust lighting or exposure in setupShot instead of grading the canvas.
+  screen2d.clearRect(0,0,W,H);screen2d.drawImage(R.renderer.domElement,0,0,W,H);
   drawHook(frame);drawNumberCard(shot,frame);drawProgress(frame);drawBonusCard(frame);drawCaption(frame);drawPops(shot,frame);if(shot.id==='B2')drawEndTitle(shot,frame);
   return screen.toDataURL('image/jpeg',.88);
 }
@@ -567,4 +586,5 @@ window.gate3QcContact=()=>qc.toDataURL('image/png');
 window.gate3QcContact2=()=>qc2.toDataURL('image/png');
 window.gate3ProbeContact=()=>{const out=document.createElement('canvas');out.width=qc2.width;out.height=qcH*2;out.getContext('2d').drawImage(qc2,0,0,qc2.width,out.height,0,0,qc2.width,out.height);return out.toDataURL('image/png');};
 window.gate3ContactMetrics=()=>[...contexts.values()].flatMap(ctx=>ctx.contactMetrics||[]);
+window.gate3Contexts=contexts; // for inspecting a shot's scene and camera from the browser console
 window.gate3Ready=true;

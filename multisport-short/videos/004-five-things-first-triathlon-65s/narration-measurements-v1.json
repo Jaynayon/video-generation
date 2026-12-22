@@ -1,0 +1,702 @@
+{
+  "voice": "af_heart",
+  "sample_rate": 24000,
+  "fps": 24,
+  "lines": [
+    {
+      "id": "H1",
+      "text": "Five things I wish I knew before my first triathlon.",
+      "start_frame": 0,
+      "end_frame": 81,
+      "words": 10,
+      "words_per_second": 2.963,
+      "voice_duration_s": 3.375,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 0,
+      "number_card": null,
+      "hook": true,
+      "chunks": [
+        {
+          "text": "Five things",
+          "lowercase": "five things",
+          "start_frame": 0,
+          "end_frame": 20,
+          "words": 2
+        },
+        {
+          "text": "I wish I knew",
+          "lowercase": "i wish i knew",
+          "start_frame": 20,
+          "end_frame": 39,
+          "words": 4
+        },
+        {
+          "text": "before my first",
+          "lowercase": "before my first",
+          "start_frame": 39,
+          "end_frame": 61,
+          "words": 3
+        },
+        {
+          "text": "triathlon.",
+          "lowercase": "triathlon.",
+          "start_frame": 61,
+          "end_frame": 81,
+          "words": 1
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "text": "Number four is the weirdest feeling ever.",
+      "start_frame": 87,
+      "end_frame": 148,
+      "words": 7,
+      "words_per_second": 2.772,
+      "voice_duration_s": 2.525,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Number four",
+          "lowercase": "number four",
+          "start_frame": 87,
+          "end_frame": 106,
+          "words": 2
+        },
+        {
+          "text": "is the weirdest",
+          "lowercase": "is the weirdest",
+          "start_frame": 106,
+          "end_frame": 127,
+          "words": 3
+        },
+        {
+          "text": "feeling ever.",
+          "lowercase": "feeling ever.",
+          "start_frame": 127,
+          "end_frame": 148,
+          "words": 2
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "text": "One. The swim start is chaos. Arms. Feet. Cold water.",
+      "start_frame": 156,
+      "end_frame": 246,
+      "words": 10,
+      "words_per_second": 2.685,
+      "voice_duration_s": 3.725,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 8,
+      "number_card": 1,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "One. The swim",
+          "lowercase": "one. the swim",
+          "start_frame": 156,
+          "end_frame": 179,
+          "words": 3
+        },
+        {
+          "text": "start is chaos.",
+          "lowercase": "start is chaos.",
+          "start_frame": 179,
+          "end_frame": 202,
+          "words": 3
+        },
+        {
+          "text": "Arms. Feet.",
+          "lowercase": "arms. feet.",
+          "start_frame": 202,
+          "end_frame": 225,
+          "words": 2
+        },
+        {
+          "text": "Cold water.",
+          "lowercase": "cold water.",
+          "start_frame": 225,
+          "end_frame": 245,
+          "words": 2
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "text": "Suddenly, you can't breathe.",
+      "start_frame": 252,
+      "end_frame": 288,
+      "words": 4,
+      "words_per_second": 2.712,
+      "voice_duration_s": 1.475,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Suddenly, you can't breathe.",
+          "lowercase": "suddenly, you can't breathe.",
+          "start_frame": 252,
+          "end_frame": 287,
+          "words": 4
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "text": "Totally normal. Start wide or at the back, breathe out slowly, and ease in.",
+      "start_frame": 294,
+      "end_frame": 418,
+      "words": 14,
+      "words_per_second": 2.718,
+      "voice_duration_s": 5.15,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Totally normal.",
+          "lowercase": "totally normal.",
+          "start_frame": 294,
+          "end_frame": 319,
+          "words": 2
+        },
+        {
+          "text": "Start wide or at",
+          "lowercase": "start wide or at",
+          "start_frame": 319,
+          "end_frame": 346,
+          "words": 4
+        },
+        {
+          "text": "the back, breathe",
+          "lowercase": "the back, breathe",
+          "start_frame": 346,
+          "end_frame": 373,
+          "words": 3
+        },
+        {
+          "text": "out slowly, and",
+          "lowercase": "out slowly, and",
+          "start_frame": 373,
+          "end_frame": 395,
+          "words": 3
+        },
+        {
+          "text": "ease in.",
+          "lowercase": "ease in.",
+          "start_frame": 395,
+          "end_frame": 418,
+          "words": 2
+        }
+      ]
+    },
+    {
+      "id": "W1",
+      "text": "Two. The wetsuit. Getting in is a workout.",
+      "start_frame": 426,
+      "end_frame": 497,
+      "words": 8,
+      "words_per_second": 2.735,
+      "voice_duration_s": 2.925,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 8,
+      "number_card": 2,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Two. The wetsuit.",
+          "lowercase": "two. the wetsuit.",
+          "start_frame": 426,
+          "end_frame": 452,
+          "words": 3
+        },
+        {
+          "text": "Getting in is",
+          "lowercase": "getting in is",
+          "start_frame": 452,
+          "end_frame": 475,
+          "words": 3
+        },
+        {
+          "text": "a workout.",
+          "lowercase": "a workout.",
+          "start_frame": 475,
+          "end_frame": 496,
+          "words": 2
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "text": "Getting out is a wrestling match.",
+      "start_frame": 503,
+      "end_frame": 556,
+      "words": 6,
+      "words_per_second": 2.759,
+      "voice_duration_s": 2.175,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Getting out is a",
+          "lowercase": "getting out is a",
+          "start_frame": 503,
+          "end_frame": 530,
+          "words": 4
+        },
+        {
+          "text": "wrestling match.",
+          "lowercase": "wrestling match.",
+          "start_frame": 530,
+          "end_frame": 555,
+          "words": 2
+        }
+      ]
+    },
+    {
+      "id": "W3-W4",
+      "text": "Put it on early. And unzip it while you're still running.",
+      "start_frame": 562,
+      "end_frame": 678,
+      "words": 11,
+      "words_per_second": 2.604,
+      "voice_duration_s": 4.225,
+      "marked_internal_pause_s": 0.6,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Put it on early.",
+          "lowercase": "put it on early.",
+          "start_frame": 562,
+          "end_frame": 596,
+          "words": 4
+        },
+        {
+          "text": "And unzip it while",
+          "lowercase": "and unzip it while",
+          "start_frame": 610,
+          "end_frame": 644,
+          "words": 4
+        },
+        {
+          "text": "you're still running.",
+          "lowercase": "you're still running.",
+          "start_frame": 644,
+          "end_frame": 678,
+          "words": 3
+        }
+      ]
+    },
+    {
+      "id": "X1",
+      "text": "Three. Transition. A sea of bikes that all look like yours.",
+      "start_frame": 686,
+      "end_frame": 785,
+      "words": 11,
+      "words_per_second": 2.667,
+      "voice_duration_s": 4.125,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 8,
+      "number_card": 3,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Three. Transition.",
+          "lowercase": "three. transition.",
+          "start_frame": 686,
+          "end_frame": 715,
+          "words": 2
+        },
+        {
+          "text": "A sea of bikes",
+          "lowercase": "a sea of bikes",
+          "start_frame": 715,
+          "end_frame": 739,
+          "words": 4
+        },
+        {
+          "text": "that all look like",
+          "lowercase": "that all look like",
+          "start_frame": 739,
+          "end_frame": 763,
+          "words": 4
+        },
+        {
+          "text": "yours.",
+          "lowercase": "yours.",
+          "start_frame": 763,
+          "end_frame": 785,
+          "words": 1
+        }
+      ]
+    },
+    {
+      "id": "X2",
+      "text": "Where… is… mine?",
+      "start_frame": 800,
+      "end_frame": 845,
+      "words": 5,
+      "words_per_second": 2.703,
+      "voice_duration_s": 1.85,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 15,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Where… is… mine?",
+          "lowercase": "where… is… mine?",
+          "start_frame": 800,
+          "end_frame": 844,
+          "words": 5
+        }
+      ]
+    },
+    {
+      "id": "X3",
+      "text": "Pick a landmark for your row.",
+      "start_frame": 851,
+      "end_frame": 905,
+      "words": 6,
+      "words_per_second": 2.667,
+      "voice_duration_s": 2.25,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Pick a landmark",
+          "lowercase": "pick a landmark",
+          "start_frame": 851,
+          "end_frame": 878,
+          "words": 3
+        },
+        {
+          "text": "for your row.",
+          "lowercase": "for your row.",
+          "start_frame": 878,
+          "end_frame": 905,
+          "words": 3
+        }
+      ]
+    },
+    {
+      "id": "X4",
+      "text": "And buckle your helmet before you touch the bike.",
+      "start_frame": 911,
+      "end_frame": 989,
+      "words": 9,
+      "words_per_second": 2.791,
+      "voice_duration_s": 3.225,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "And buckle your helmet",
+          "lowercase": "and buckle your helmet",
+          "start_frame": 911,
+          "end_frame": 939,
+          "words": 4
+        },
+        {
+          "text": "before you touch",
+          "lowercase": "before you touch",
+          "start_frame": 939,
+          "end_frame": 966,
+          "words": 3
+        },
+        {
+          "text": "the bike.",
+          "lowercase": "the bike.",
+          "start_frame": 966,
+          "end_frame": 988,
+          "words": 2
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "text": "Four. The first run off the bike. Your legs feel like someone else's.",
+      "start_frame": 997,
+      "end_frame": 1111,
+      "words": 13,
+      "words_per_second": 2.751,
+      "voice_duration_s": 4.725,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 8,
+      "number_card": 4,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Four. The first run",
+          "lowercase": "four. the first run",
+          "start_frame": 997,
+          "end_frame": 1027,
+          "words": 4
+        },
+        {
+          "text": "off the bike. Your",
+          "lowercase": "off the bike. your",
+          "start_frame": 1027,
+          "end_frame": 1056,
+          "words": 4
+        },
+        {
+          "text": "legs feel like",
+          "lowercase": "legs feel like",
+          "start_frame": 1056,
+          "end_frame": 1082,
+          "words": 3
+        },
+        {
+          "text": "someone else's.",
+          "lowercase": "someone else's.",
+          "start_frame": 1082,
+          "end_frame": 1110,
+          "words": 2
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "text": "Heavy. Wobbly. Wrong.",
+      "start_frame": 1123,
+      "end_frame": 1177,
+      "words": 3,
+      "words_per_second": 2.449,
+      "voice_duration_s": 1.225,
+      "marked_internal_pause_s": 1,
+      "gap_before_frames": 12,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Heavy.",
+          "lowercase": "heavy.",
+          "start_frame": 1123,
+          "end_frame": 1133,
+          "words": 1
+        },
+        {
+          "text": "Wobbly.",
+          "lowercase": "wobbly.",
+          "start_frame": 1145,
+          "end_frame": 1155,
+          "words": 1
+        },
+        {
+          "text": "Wrong.",
+          "lowercase": "wrong.",
+          "start_frame": 1167,
+          "end_frame": 1176,
+          "words": 1
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "text": "Take short, quick steps. It passes.",
+      "start_frame": 1187,
+      "end_frame": 1240,
+      "words": 6,
+      "words_per_second": 2.727,
+      "voice_duration_s": 2.2,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 10,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Take short, quick",
+          "lowercase": "take short, quick",
+          "start_frame": 1187,
+          "end_frame": 1211,
+          "words": 3
+        },
+        {
+          "text": "steps. It passes.",
+          "lowercase": "steps. it passes.",
+          "start_frame": 1211,
+          "end_frame": 1240,
+          "words": 3
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "text": "Five. Nobody cares about your time.",
+      "start_frame": 1248,
+      "end_frame": 1303,
+      "words": 6,
+      "words_per_second": 2.637,
+      "voice_duration_s": 2.275,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 8,
+      "number_card": 5,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Five. Nobody cares",
+          "lowercase": "five. nobody cares",
+          "start_frame": 1248,
+          "end_frame": 1278,
+          "words": 3
+        },
+        {
+          "text": "about your time.",
+          "lowercase": "about your time.",
+          "start_frame": 1278,
+          "end_frame": 1303,
+          "words": 3
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "text": "Strangers will cheer your name like you're winning.",
+      "start_frame": 1309,
+      "end_frame": 1380,
+      "words": 8,
+      "words_per_second": 2.735,
+      "voice_duration_s": 2.925,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Strangers will cheer",
+          "lowercase": "strangers will cheer",
+          "start_frame": 1309,
+          "end_frame": 1335,
+          "words": 3
+        },
+        {
+          "text": "your name like you're",
+          "lowercase": "your name like you're",
+          "start_frame": 1335,
+          "end_frame": 1359,
+          "words": 4
+        },
+        {
+          "text": "winning.",
+          "lowercase": "winning.",
+          "start_frame": 1359,
+          "end_frame": 1379,
+          "words": 1
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "text": "Because finishing… is winning.",
+      "start_frame": 1386,
+      "end_frame": 1431,
+      "words": 5,
+      "words_per_second": 2.667,
+      "voice_duration_s": 1.875,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "Because finishing…",
+          "lowercase": "because finishing…",
+          "start_frame": 1386,
+          "end_frame": 1410,
+          "words": 3
+        },
+        {
+          "text": "is winning.",
+          "lowercase": "is winning.",
+          "start_frame": 1410,
+          "end_frame": 1431,
+          "words": 2
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "text": "And six?",
+      "start_frame": 1437,
+      "end_frame": 1456,
+      "words": 2,
+      "words_per_second": 2.581,
+      "voice_duration_s": 0.775,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 6,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "And",
+          "lowercase": "and",
+          "start_frame": 1437,
+          "end_frame": 1445,
+          "words": 1
+        },
+        {
+          "text": "six?",
+          "lowercase": "six?",
+          "start_frame": 1445,
+          "end_frame": 1456,
+          "words": 1
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "text": "You'll sign up for the next one before you've even showered.",
+      "start_frame": 1467,
+      "end_frame": 1570,
+      "words": 11,
+      "words_per_second": 2.573,
+      "voice_duration_s": 4.275,
+      "marked_internal_pause_s": 0,
+      "gap_before_frames": 11,
+      "number_card": null,
+      "hook": false,
+      "chunks": [
+        {
+          "text": "You'll sign up for",
+          "lowercase": "you'll sign up for",
+          "start_frame": 1467,
+          "end_frame": 1499,
+          "words": 4
+        },
+        {
+          "text": "the next one before",
+          "lowercase": "the next one before",
+          "start_frame": 1499,
+          "end_frame": 1533,
+          "words": 4
+        },
+        {
+          "text": "you've even showered.",
+          "lowercase": "you've even showered.",
+          "start_frame": 1533,
+          "end_frame": 1570,
+          "words": 3
+        }
+      ]
+    }
+  ],
+  "full_duration_s": 65.417,
+  "note": "Final line-level measurements from generated Kokoro WAV samples. WPS is words divided by voiced duration, excluding marked pauses and inter-line gaps.",
+  "duration_frames": 1570
+}

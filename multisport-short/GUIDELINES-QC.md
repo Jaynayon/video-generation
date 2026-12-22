@@ -2,6 +2,15 @@
 
 Write these as a script (`qc/run-qc.mjs`) that runs on the scene (per frame) and on the final MP4. Deliver its output `qc/qc-report.json` + `qc/qc-contact.png` (2 fps, labelled) with every render. **A render with any FAIL is not delivered.** Do not loosen a threshold to pass; report it.
 
+### 4.0 What counts as passing
+
+These checks sit inside the stages in [`../WORKFLOW.md`](../WORKFLOW.md). They do not replace looking at the picture.
+
+- **Pending is not a pass.** A check in 4.1 to 4.4 that has no automated measurement yet is done by eye on the per-shot stills, and the result is written into the report as pass or fail with a one-line reason. If it was not looked at, it is "not verified", and a render with a "not verified" visual check is not delivered.
+- **Stills come before the script.** The per-shot contact sheet is reviewed and approved before any full render (workflow stage 4). Running `run-qc.mjs` on a full render is the last check, not the first.
+- **Do not change the picture to satisfy a number.** If brightness or saturation is outside its target, find the cause in the scene (lighting, exposure, a missing output pass). Do not add a grade or filter to move the measurement.
+- **The look frame is the visual standard.** Brightness and saturation targets are derived from the approved look frame for the video. Targets carried over from an earlier render are re-derived when the look changes.
+
 ### 4.1 Rig and contact checks (scene, every frame)
 | Check | Rule |
 |---|---|
@@ -50,7 +59,7 @@ Write `qc/continuity.json`: for every shot, the set (location), each character's
 | Loudness | −14 LUFS integrated ± 1 |
 
 ### 4.6 Self-review before saying "done"
-1. Run `qc/run-qc.mjs`; fix all FAILs.
+1. Run `qc/run-qc.mjs`; fix all FAILs at their cause.
 2. Watch your own `qc-contact.png` at 2 fps and write one line per shot: what the viewer sees, and anything odd.
 3. Compare the approved swim, run and bike motions side by side with the new render.
 4. Only then deliver: the MP4, `qc-report.json`, `qc-contact.png`, `continuity.json`, and an updated STATUS-HANDOFF.md listing any check you could not run and why.

@@ -9,9 +9,12 @@ The workspace root `AGENTS.md` applies here. Start with [`README.md`](README.md)
 - Preserve `characters/seamless-mara.glb`, the approved continuous skinned Mara model. Do not replace it with segmented capsules or scale limbs to fit poses.
 - Mara's default trisuit is the white and ink gradient race suit (`white-ink-gradient`). The original white and ink suit (`race-white-ink`), teal and coral suit (`teal-coral`), and both Video 003 colorways (`video-003-mara`, `video-003-kai`) remain available through `characters/wardrobe/wardrobe.js`. Use the original warm clay palette and restrained, detailed sets.
 - Face +X, up +Y, right +Z. A camera at +Z sees Mara's right side.
-- Prefer small, reviewable changes. Preserve approved previews and earlier revisions. Give new exports distinct names when revising a preview.
+- Prefer small, reviewable changes. Preserve approved previews. Give new exports distinct names when revising a preview; superseded revisions go to the archive folder described in the root `AGENTS.md`, not into Git.
 - Validate executed poses and contact points numerically as well as visually. Report failed tests and unverified skin limits.
-- Honor approval gates in the current brief. Do not assume approval for a later stage. Ask before changing the approved mesh or rendering a full film.
+- Follow the stages in [`../WORKFLOW.md`](../WORKFLOW.md): script, shot list, look frame, shot stills, motion check, full render. Do not assume approval for a later stage. Ask before changing the approved mesh or rendering a full film, and never render a full film before the per-shot stills are approved.
+- Import the character, wardrobe, sets and motion cycles from `characters/` and `animations/`. Do not import a renderer or look-development file from another video's package; move shared code into a shared folder first. (Video 004 imports `videos/003-.../direction/lookdev.js`, which is how it took on Video 003's suit colours. Do not repeat this in new videos.)
+- Use the default suit and the narration pace from `PROJECT-DIRECTION.md` unless the video's brief overrides them. Report the measured words per minute with the script.
+- A post-processing chain (`EffectComposer`) must end with `OutputPass`, or the picture renders dark and oversaturated. Fix exposure and lighting in the scene, not with canvas filters.
 - Keep reference footage and transcripts in `teardown/` private. Do not publish or redistribute them.
 
 ## Useful entry points
@@ -23,11 +26,12 @@ The workspace root `AGENTS.md` applies here. Start with [`README.md`](README.md)
 - `src/` contains the Remotion engine and film compositions; it is separate from the shared character and sport animation library.
 - The older root planning notes are historical context. Use `PROJECT-DIRECTION.md` and `../PROJECT-STATE.md` for current direction and status.
 - `teardown/` is private reference material. Do not publish or redistribute it.
-- `shorts/02-first-tri/` is a legacy package created before the `videos/` rule. Keep its existing checkpoint and references available, but place no new deliverable files there. Before resuming Short #2, register a numbered package in `videos/` and migrate the active work while preserving existing handoffs and evidence.
 - `PROJECT-DIRECTION.md` is the current creative and voice settings source. `DRAFTS.md`, `STYLE.md` and `ANIMATION-HANDOFF.md` contain earlier story, visual and animation studies.
 - Read `../PROJECT-STATE.md` before relying on older draft documents or historical previews.
 
 ## Verification
+
+For a film, the first check is always visual: render one still per shot at its midpoint, open the contact sheet, and write one line per shot on what the viewer sees and anything odd. Do this before any full render and again on the final export. A film page exposes a per-frame render function (for example `window.renderGate3Frame(frame)` in Video 004), so stills can be produced from the page without encoding a video.
 
 Run the following commands from `multisport-short/`.
 

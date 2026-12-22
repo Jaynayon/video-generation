@@ -15,6 +15,7 @@ When a new project type is added, give it a dedicated folder and a `PROJECT-DIRE
 | File | Source of truth for |
 | --- | --- |
 | `AGENTS.md` | Workspace-wide working rules and navigation |
+| `WORKFLOW.md` | The production stages, approvals and agent rules for every new video |
 | `VIDEO-GENERATION.md` | Project registry and settings architecture |
 | `<project>/README.md` | Project architecture and folder navigation |
 | `<project>/PROJECT-DIRECTION.md` | Long-lived creative, directing, voice-over and delivery preferences |
@@ -25,15 +26,14 @@ When a new project type is added, give it a dedicated folder and a `PROJECT-DIRE
 | `<project>/src/` | Project-specific rendering engine and compositions |
 | `<project>/videos/` | Numbered packages for video deliverables of every format |
 | `PROJECT-STATE.md` | Current multisport checkpoint, approved assets, known issues and next steps |
-| A project brief or shot plan | Requirements for one specific deliverable |
+| `<video package>/BRIEF.md` and shot list | Requirements for one specific deliverable |
+| `<video package>/STATUS-HANDOFF.md` | That video's current stage, approvals and unverified items; current state only |
 
 The root `PROJECT-STATE.md` is the existing multisport checkpoint. Keep it in place. Future projects should keep their own state file in their project folder and register it here.
 
 ## Video package location
 
 Every video deliverable belongs in its project's `videos/` folder, in its own numbered package. This applies to Shorts, Reels, long-form videos, and any other video format. Do not create format-specific sibling folders such as `shorts/` or `reels/`. Keep shared models, rigs, tools and studies in their dedicated project folders; keep each deliverable's brief, shot plan, source, assets, outputs and rebuild instructions together in its `videos/` package. Short preview renders that document a reusable animation system stay with that system as review evidence; they are not separate video deliverable packages.
-
-Existing pre-rule packages can remain at their recorded locations for historical continuity, but must not receive new deliverable work. Before resuming one, create/register its numbered package under `videos/` and migrate the active work while preserving the handoff and links.
 
 ## Settings format
 
