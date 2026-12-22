@@ -93,7 +93,7 @@ The recent YouTube story and Facebook reel inform the directing choices: the sto
 
 ## Narration and sound
 
-The current 45-second explainer uses Kokoro `af_heart`. Keep it as the working voice default while the user evaluates the preference. The working delivery is warm, clear and conversational, with enough energy to carry a short explainer without turning into a hard-sell read. Aim near 130 words per minute for this reflective/explanatory voice, leaving space for visible actions to land.
+The current 45-second explainer uses Kokoro `af_heart`. Keep it as the working voice default while the user evaluates the preference. The working delivery is warm, clear and conversational, with enough energy to carry a short explainer without turning into a hard-sell read. Aim near 130 words per minute for this reflective/explanatory voice, leaving space for visible actions to land. The shared module in `narration/` reads the voice and the pace from the `voice_over` block above; a video overrides them only in its own script file.
 
 Keep the narration in front of the music. Add short sound accents when they clarify contact or movement; avoid using effects as a substitute for showing the action.
 

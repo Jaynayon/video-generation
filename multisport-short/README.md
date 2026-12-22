@@ -8,6 +8,7 @@ This project is a local 3D video-production workspace. Shared character and spor
 multisport-short/
 ├── characters/       approved character model, wardrobe, and look development
 ├── render/           shared scene runtime used by every film page
+├── narration/        shared narration: voice and pace read from PROJECT-DIRECTION.md
 ├── animations/       reusable running, swimming, and cycling systems and studies
 ├── videos/           numbered packages for every new video format
 ├── design-kit/       reusable print and UV texture workflow
