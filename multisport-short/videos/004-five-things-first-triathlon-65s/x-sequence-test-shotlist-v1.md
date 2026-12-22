@@ -1,6 +1,6 @@
 # Video 004: transition sequence test, shot list v1
 
-**Status:** shot list approved by the user on 2026-12-23 (workflow stage 2). Stage 3 look frame for T6 is at `x-test/look-frame-t6-v2.png`, awaiting review. For the look frame the number counter was kept, the keyword and pills were left out, and captions use the one-to-three-word split below.
+**Status:** shot list approved by the user on 2026-12-23 (workflow stage 2). Stage 3 look frame for T6, `x-test/look-frame-t6-v2.png`, approved the same day. Stage 4 shot stills, `x-test/shot-stills-contact-v1.png`, approved the same day; stage 5 (motion check) is next and not started, see `STATUS-HANDOFF.md`. In the stills T7 is a high three-quarter view instead of top-down, and T4 shows Mara's upper body behind the bike, not only her legs. For the look frame the number counter was kept, the keyword and pills were left out, and captions use the one-to-three-word split below.
 
 **Purpose:** try the proposed travelling-camera direction (`../../PROJECT-DIRECTION.md`, `proposed_travelling_camera`) on one sequence before it becomes a default. It restages the approved shots X1–X4 as an alternative. `shotlist-v1.json` is unchanged and remains the source of truth for the film.
 

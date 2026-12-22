@@ -3,6 +3,7 @@
 // ?beat=T6 shows one beat; window.xTest.sheet([...ids]) builds a contact sheet.
 import * as R from '../../../render/runtime.js';
 import {buildBike} from '../../../animations/cycling/bikes.js';
+import {drawCaption as drawSharedCaption} from '../../../render/captions.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
@@ -19,7 +20,7 @@ const num=(key,fallback)=>params.has(key)?Number(params.get(key)):fallback;
 // bikes hang across them, alternating direction, so wheels reach into the aisles.
 // The swim entry and TRANSITION banner are at the -X end; the mount line is toward +X.
 const RACK_Z=1.75,FAR_Z=RACK_Z*3.1,OUTER_Z=RACK_Z*5.2,RACK_Y=1.0,BIKE_PITCH=.62,ROW_X0=-9.3,ROW_COUNT=22;
-const slotX=i=>ROW_X0+i*BIKE_PITCH;
+const slotX=i=>ROW_X0+i*BIKE_PITCH,SIGN_Y=2.95; // row signs sit clear above head height
 // Bike landmarks in the template's own frame (front is +x, origin under the bottom bracket).
 const BIKE={saddleX:-.17,barsX:.47,hubX:.585,barsY:.93,saddleY:.99};
 function worldBox(object){object.updateMatrixWorld(true);return new T.Box3().setFromObject(object);}
@@ -66,8 +67,8 @@ function addTransitionSet(ctx,{rows=4,sun=true,skip={}}={}){
   if(rows>4){ctx.rows.outerLeft=addRackRow(ctx,OUTER_Z);ctx.rows.outerRight=addRackRow(ctx,-OUTER_Z);}
   // Row signs on poles at the entry end of each near rack.
   for(const [z,label] of [[RACK_Z,'ROW C'],[-RACK_Z,'ROW D']]){
-    R.rod(s,[-9.9,0,z],[-9.9,2.55,z],.035,R.material(C.ink,.6));
-    addSign(ctx,label,[-9.88,2.35,z],{w:1.15,h:.44});
+    R.rod(s,[-9.9,0,z],[-9.9,SIGN_Y+.2,z],.035,R.material(C.ink,.6));
+    addSign(ctx,label,[-9.85,SIGN_Y,z],{w:1.15,h:.44});
   }
   // Entry banner across the far end of the centre aisle.
   for(const z of [-3.2,3.2])R.rod(s,[-12.6,0,z],[-12.6,3.5,z],.07,R.material(C.teal,.6));
@@ -177,7 +178,10 @@ function addRunner(ctx,kind,{position,phase,heading=0,expression='determined',ge
 }
 function addHelmetStrap(root){
   const head=root.getObjectByName('Head');
-  const strap=R.tube(head,[[.08,.28,-.17],[.13,.19,-.12],[.18,.12,0],[.13,.19,.12],[.08,.28,.17]],.008,R.material(C.ink),16);strap.name='BuckledHelmetStrap';return strap;
+  // The film's strap path lies 2 to 5 cm inside the head surface (measured by ray cast), so it cannot be seen.
+  // This path sits 1 cm outside the surface.
+  const strap=R.tube(head,[[.092,.28,-.195],[.174,.16,-.16],[.223,.081,0],[.174,.16,.16],[.092,.28,.195]],.013,R.material(C.ink),24);strap.name='BuckledHelmetStrap';
+  R.addMesh(head,new T.BoxGeometry(.03,.035,.05),R.material(C.ink,.5),[.236,.081,0]);return strap;
 }
 const sideOf=(root,s)=>root.userData.rig.sides.find(side=>side.s===s);
 const headOf=root=>root.getObjectByName('Head');
@@ -190,25 +194,27 @@ const beats={};
 
 // T1 "Three. Transition." Wide: Mara runs in from the swim under the banner; racked wheel in the left foreground.
 beats.T1=()=>{
-  const ctx=baseScene('T1',{camera:[-6.4,.7,.68],target:[-10.9,1.3,0],fov:42,focus:[-10.6,1,0]});
+  const ctx=baseScene('T1',{camera:[-6.4,.7,.68],target:[-10.9,1.78,0],fov:46,focus:[-10.6,1,0]});
   ctx.mara=addRunner(ctx,'mara',{position:[-10.7,.05],phase:.08});
   ctx.focus=headOf(ctx.mara);ctx.caption='Transition.';ctx.card=true;ctx.aperture=.0004;return ctx;
 };
 
 // T2 "A sea of bikes" Top-down wide: six rows of identical bikes; Mara, small, turns into the wrong row.
 beats.T2=()=>{
-  const ctx=baseScene('T2',{camera:[-3.05,27,2.4],target:[-3.05,0,0],fov:54,focus:[-3,0,0],rows:6,shadowSpan:15});
-  ctx.mara=addRunner(ctx,'mara',{position:[-8.4,.1],phase:.3});
-  ctx.focus=V(-3,0,0);ctx.caption='of bikes';ctx.aperture=0;return ctx;
+  // Steep, close enough that each bike reads as a bike: four rows cross the frame, Mara in the centre aisle.
+  const ctx=baseScene('T2',{camera:[-5.2,12.5,3.6],target:[-5.2,0,-.35],fov:50,focus:[-5.2,0,0],rows:6,shadowSpan:12});
+  ctx.mara=addRunner(ctx,'mara',{position:[-5.6,.1],phase:.3});
+  ctx.focus=V(-5.2,0,0);ctx.caption='of bikes';ctx.aperture=0;return ctx;
 };
 
 // T3 "that all" Close-up insert: a handlebar and front wheel at rack height.
 // T4 "look like" The identical framing in another row; Mara's legs run past behind it.
 function insertBeat(id,rowName,caption,withRunner){
+  // Shot from the aisle, low, three-quarter on the front wheel and bars of slot 9.
   const z=rowName==='left'?RACK_Z:FAR_Z,x=slotX(9);
-  const ctx=baseScene(id,{camera:[x+.95,.78,z+.2],target:[x-.05,.74,z-.73],fov:34,focus:[x,.7,z-.7]});
+  const ctx=baseScene(id,{camera:[x+.78,.6,z-2.05],target:[x+.02,.7,z-.78],fov:34,focus:[x,.7,z-.7]});
   const slot=ctx.rows[rowName][9];ctx.focus=slotPoint(slot,BIKE.barsX,BIKE.barsY);
-  if(withRunner)ctx.mara=addRunner(ctx,'mara',{position:[x-1.45,z-2.0],phase:.62});
+  if(withRunner)ctx.mara=addRunner(ctx,'mara',{position:[x-1.25,z+1.6],phase:.62});
   ctx.caption=caption;ctx.aperture=.0012;return ctx;
 }
 beats.T3=()=>insertBeat('T3','left','that all',false);
@@ -240,7 +246,7 @@ function lostInAisle(ctx,{handsOnHead,headTurn}){
 
 // T5 "yours." Extreme close-up: Mara's face as she looks along the row.
 beats.T5=()=>{
-  const ctx=baseScene('T5',{camera:[1.62,1.6,.62],target:[.06,1.95,.24],fov:23,focus:[0,1,0]});
+  const ctx=baseScene('T5',{camera:[1.75,1.78,.62],target:[.08,1.86,.25],fov:34,focus:[0,1,0]});
   lostInAisle(ctx,{handsOnHead:false,headTurn:-24});ctx.caption='yours.';ctx.aperture=.0012;return ctx;
 };
 
@@ -250,45 +256,52 @@ beats.T6=()=>{
   lostInAisle(ctx,{handsOnHead:true,headTurn:20});ctx.caption='mine?';ctx.aperture=.0004;return ctx;
 };
 
-// T7 "Pick a landmark" Top-down insert at dawn: Mara's hands lay the coral towel beside her front wheel.
+// T7 "Pick a landmark" High three-quarter insert at dawn: Mara, in a deep squat, lays the coral towel beside her front wheel.
+// (The shot list asked for a straight top-down view; from there her head hides her hands, so the camera sits lower and to the side.)
 beats.T7=()=>{
   const x=slotX(HOME)+.44,z=-RACK_Z-.17-BIKE.hubX;
-  const ctx=baseScene('T7',{camera:[x+.12,2.5,z-.02],target:[x+.12,0,z],fov:40,light:'dawn',focus:[x,0,z],up:[-1,0,0]});
+  const ctx=baseScene('T7',{camera:[x-1.9,1.7,z-2.4],target:[x+.2,.3,z],fov:40,light:'dawn',focus:[x,0,z]});
   const towel=addTowel(ctx);
-  // A low squat on the +X side of the towel, facing it, both hands on its near corners.
-  const mara=addActor(ctx,'mara',{position:[towel.x+1.02,1.1,towel.z],expression:'determined',gear:'run'});ctx.mara=mara;mara.rotation.y=Math.PI;
+  // A deep squat on the +X side of the towel, facing it, torso pitched forward, both hands on its near corners.
+  const mara=addActor(ctx,'mara',{position:[towel.x+.62,1.1,towel.z],expression:'determined',gear:'run'});ctx.mara=mara;
+  mara.quaternion.copy(axisAngle(V(0,1,0),180)).multiply(axisAngle(V(0,0,1),-32));
   const rig=mara.userData.rig;
   for(const side of rig.sides){
-    const hip=meshWorld(side.thigh);orientBone(mara,side.thigh,side.shin,hip.clone().add(V(-.42,.04,side.s*-.1)));
-    orientBone(mara,side.shin,side.foot,meshWorld(side.shin).add(V(.06,-.41,0)));
+    const hip=meshWorld(side.thigh);orientBone(mara,side.thigh,side.shin,hip.clone().add(V(-.30,.26,side.s*-.2)));
+    orientBone(mara,side.shin,side.foot,meshWorld(side.shin).add(V(.12,-.40,0)));
   }
-  rotateWorld(mara,rig.get('Chest'),axisAngle(V(0,0,1),42));ctx.metrics.mara=standOnGround(mara);
+  rotateWorld(mara,rig.get('Chest'),axisAngle(V(0,0,1),26));rotateWorld(mara,headOf(mara),axisAngle(V(0,0,1),-38));
+  ctx.metrics.mara=standOnGround(mara);
   const contacts={};
   // After the half turn, the s = +1 arm is on the -z side.
   for(const side of rig.sides){
-    const corner=V(towel.x+.14,.1,towel.z-side.s*.2);contacts['wrist_'+(side.s>0?'neg_z':'pos_z')+'_to_towel_corner_m']=reach(mara,side,corner,V(.2,.6,-side.s));
-    aimHand(mara,side,corner.clone().add(V(-.3,-.06,0)));
+    const corner=V(towel.x+.16,.07,towel.z-side.s*.2);contacts['wrist_'+(side.s>0?'neg_z':'pos_z')+'_to_towel_corner_m']=reach(mara,side,corner,V(.2,.6,-side.s));
+    aimHand(mara,side,corner.clone().add(V(-.3,-.05,0)));
   }
   ctx.metrics.contacts=contacts;ctx.focus=towel;ctx.caption='Pick a';ctx.aperture=.0006;return ctx;
 };
 
-// T8 and T9 share one camera position looking up at the ROW D sign.
-const SIGN_CAM=[-6.4,.95,-4.0],SIGN=[-9.88,2.35,-RACK_Z];
-// T8 "landmark" Low-angle insert at dawn: the ROW D sign with Mara's pointing hand in the foreground.
+// T8 and T9 share one low camera and one framing of the ROW D sign, for the dawn-to-race match cut.
+const SIGN_CAM=[-6.0,.9,-4.3],SIGN=[-9.85,SIGN_Y,-RACK_Z];
+// T8 "landmark" Low angle at dawn: Mara, below the ROW D sign, points up at it.
 beats.T8=()=>{
-  const ctx=baseScene('T8',{camera:SIGN_CAM,target:[SIGN[0],SIGN[1]-.25,SIGN[2]-.15],fov:30,light:'dawn',focus:SIGN});
-  const mara=addActor(ctx,'mara',{position:[-6.62,1.1,-4.5],expression:'determined',gear:'run'});ctx.mara=mara;
-  const toSign=V(...SIGN).sub(V(-6.62,1.5,-4.5));mara.rotation.y=Math.atan2(-toSign.z,toSign.x);ctx.metrics.mara=standOnGround(mara);
-  const side=sideOf(mara,1),shoulder=meshWorld(side.upper),aim=V(...SIGN).sub(shoulder).normalize();
-  ctx.metrics.contacts={pointing_arm_miss_m:reach(mara,side,shoulder.clone().addScaledVector(aim,.7),V(0,-1,0))};aimHand(mara,side,V(...SIGN));
-  ctx.focus=V(...SIGN);ctx.caption='landmark';ctx.aperture=.0005;return ctx;
+  const ctx=baseScene('T8',{camera:SIGN_CAM,target:[-9.45,2.3,-2.2],fov:30,light:'dawn',focus:SIGN});
+  const mara=addActor(ctx,'mara',{position:[-9.0,1.1,-2.7],expression:'grin',gear:'run'});ctx.mara=mara;
+  mara.rotation.y=rad(28);ctx.metrics.mara=standOnGround(mara);
+  const sign=V(...SIGN),head=headOf(mara);rotateWorld(mara,head,axisAngle(V(0,1,0),-38));rotateWorld(mara,head,axisAngle(V(0,0,1),10));
+  // Her right arm, the one on the sign's side, points at the sign.
+  // The arm is swung toward the camera's left so it reads beside her head instead of hiding behind it.
+  const side=sideOf(mara,1),shoulder=meshWorld(side.upper),view=sign.clone().sub(V(...SIGN_CAM)).normalize(),camLeft=V(0,1,0).cross(view).normalize();
+  const aim=sign.clone().sub(shoulder).normalize().multiplyScalar(.35).addScaledVector(camLeft,.75).add(V(0,.5,0)).normalize(),tip=shoulder.clone().addScaledVector(aim,.64);
+  ctx.metrics.contacts={pointing_arm_miss_m:reach(mara,side,tip,V(.3,-1,.4))};aimHand(mara,side,tip.clone().addScaledVector(aim,.3));
+  ctx.focus=head;ctx.caption='landmark';ctx.aperture=.0005;return ctx;
 };
 
-// T9 "for your row." Medium: the same sign in race light; the camera has tilted down to Mara arriving at her towel.
+// T9 "for your row." Medium: the same sign in race light, a wider lens; Mara runs in beside her bike.
 beats.T9=()=>{
-  const ctx=baseScene('T9',{camera:SIGN_CAM,target:[-8.3,1.5,-2.75],fov:50,focus:[-7.6,0,-2.8]});
-  const towel=addTowel(ctx);
-  ctx.mara=addRunner(ctx,'mara',{position:[towel.x+.55,towel.z-.42],phase:.2,heading:150,expression:'grin'});
+  const ctx=baseScene('T9',{camera:SIGN_CAM,target:[-8.6,1.75,-2.75],fov:50,focus:[-8,0,-3]});
+  addTowel(ctx);
+  ctx.mara=addRunner(ctx,'mara',{position:[-8.2,-3.4],phase:.2,heading:-8,expression:'grin'});
   ctx.focus=headOf(ctx.mara);ctx.caption='for your row.';ctx.aperture=.0004;return ctx;
 };
 
@@ -302,11 +315,11 @@ function atHomeBike(ctx,{heading}){
 // T10 "And buckle your helmet" Extreme close-up: fingers bring the chin strap together.
 beats.T10=()=>{
   const hx=slotX(HOME)+.5,hz=-RACK_Z-.17-BIKE.barsX-.12;
-  const ctx=baseScene('T10',{camera:[hx+1.5,1.62,hz-.34],target:[hx+.1,1.84,hz],fov:22,focus:[hx,1,hz]});
+  const ctx=baseScene('T10',{camera:[hx+1.5,1.62,hz-.34],target:[hx+.06,1.84,hz],fov:40,focus:[hx,1,hz]});
   const {mara}=atHomeBike(ctx,{heading:-10}),head=headOf(mara),contacts={};
   for(const side of mara.userData.rig.sides){
-    const wrist=head.localToWorld(V(.13,-.04,side.s*.12));
-    contacts['wrist_'+(side.s>0?'pos':'neg')+'_to_chin_target_m']=reach(mara,side,wrist,V(.3,-1,side.s*.7));aimHand(mara,side,head.localToWorld(V(.2,.12,side.s*.02)));
+    const wrist=head.localToWorld(V(.2,-.13,side.s*.14));
+    contacts['wrist_'+(side.s>0?'pos':'neg')+'_to_chin_target_m']=reach(mara,side,wrist,V(.3,-1,side.s*.7));aimHand(mara,side,head.localToWorld(V(.22,.07,side.s*.035)));
   }
   ctx.metrics.mara=standOnGround(mara);ctx.metrics.contacts=contacts;ctx.focus=head;ctx.caption='your helmet';ctx.aperture=.0012;return ctx;
 };
@@ -314,7 +327,7 @@ beats.T10=()=>{
 // T11 "before you touch" Close-up insert: her hand above the handlebar, about to grip.
 beats.T11=()=>{
   const x=slotX(HOME),barZ=-RACK_Z-.17-BIKE.barsX;
-  const ctx=baseScene('T11',{camera:[x+.62,1.22,barZ-1.05],target:[x+.16,.98,barZ],fov:30,focus:[x,1,barZ]});
+  const ctx=baseScene('T11',{camera:[x+.62,1.22,barZ-1.05],target:[x+.16,.98,barZ],fov:40,focus:[x,1,barZ]});
   const {mara,slot}=atHomeBike(ctx,{heading:178});
   rotateWorld(mara,mara.userData.rig.get('Chest'),axisAngle(V(0,0,1),14));ctx.metrics.mara=standOnGround(mara);
   // After the half turn, the s = +1 arm is on the -z side, the side nearer the camera.
@@ -340,9 +353,7 @@ const screen=document.createElement('canvas');screen.width=W;screen.height=H;con
 const FONT='Poppins, "Trebuchet MS", Arial, sans-serif',DISPLAY='Fredoka, "Trebuchet MS", Arial, sans-serif';
 // Proposed caption: one to three words, heavy weight, dark outline, lower third.
 function drawCaption(text){
-  s2.save();s2.textAlign='center';s2.textBaseline='middle';s2.font=`800 104px ${FONT}`;s2.lineJoin='round';s2.translate(W/2,1330);
-  s2.shadowColor='rgba(0,0,0,.4)';s2.shadowOffsetY=6;s2.shadowBlur=10;s2.strokeStyle=css(C.ink);s2.lineWidth=22;s2.strokeText(text,0,0,900);
-  s2.shadowColor='transparent';s2.fillStyle='#fff';s2.fillText(text,0,0,900);s2.restore();
+  drawSharedCaption(s2,text,{frame:9,startFrame:0,style:{font:`800 104px ${FONT}`,outlineWidth:22,shadowOffsetY:6,shadowBlur:10,maxWidth:900}});
 }
 function drawProgress(value){
   s2.save();s2.translate(888,287);s2.font=`600 34px ${FONT}`;s2.fillStyle='rgba(38,70,83,.92)';s2.beginPath();s2.roundRect(-52,-27,104,54,27);s2.fill();
@@ -389,5 +400,9 @@ render(firstId,{overlays:params.get('overlays')!=='0'});
 window.xTest={beats:Object.keys(beats),ctx:first,getBeat,render,metrics:first.metrics,
   crop:(x,y,w,h,scale=1)=>{const c=document.createElement('canvas');c.width=w*scale;c.height=h*scale;c.getContext('2d').drawImage(screen,x,y,w,h,0,0,c.width,c.height);return show(c);},
   sheet:(ids,cols,tile)=>{const c=sheet(ids,cols,tile);window.xTest.lastSheet=c;return show(c);},
+  // Review helpers: move a beat's camera and redraw, and project a world point to frame pixels.
+  cam:(id,{p,t,fov}={})=>{const c=getBeat(id);if(p)c.camera.position.set(...p);if(fov){c.camera.fov=fov;c.camera.updateProjectionMatrix();}if(t)c.camera.lookAt(...t);render(id);return 'ok';},
+  project:(id,pts)=>{const c=getBeat(id);c.camera.updateMatrixWorld(true);return pts.map(p=>{const v=(p.isObject3D?meshWorld(p):V(...p)).project(c.camera);return [Math.round((v.x+1)/2*W),Math.round((1-v.y)/2*H),+v.z.toFixed(3)];});},
+  world:(id,name)=>meshWorld(getBeat(id).mara.getObjectByName(name)).toArray().map(v=>+v.toFixed(3)),
   save:name=>post(screen,name),saveSheet:name=>post(window.xTest.lastSheet,name)};
 document.title='x-test ready';
