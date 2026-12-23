@@ -16,7 +16,10 @@ if(!smoke)for(const output of [picture,final,shotContact,contact1,qcContact,cont
 await fs.access(audio);
 const browserStatus=await ensureBrowser({chromeMode:'chrome-for-testing'});
 if(!browserStatus.path)throw new Error('Chrome for Testing is unavailable');
-const ffmpeg=path.join(os.homedir(),'.local','bin','ffmpeg.exe');
+// FFmpeg: FFMPEG_PATH if set, else the project's usual ~/.local/bin/ffmpeg.exe, else whatever 'ffmpeg' is on PATH.
+const localFfmpeg=path.join(os.homedir(),'.local','bin','ffmpeg.exe');
+const ffmpeg=process.env.FFMPEG_PATH||(await fs.access(localFfmpeg).then(()=>localFfmpeg,()=>'ffmpeg'));
+{const check=spawnSync(ffmpeg,['-version'],{encoding:'utf8',windowsHide:true});if(check.error||check.status!==0)throw new Error('FFmpeg not found. Install it, or set FFMPEG_PATH to ffmpeg.exe.');}
 const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.glb':'model/gltf-binary','.wasm':'application/wasm'};
 const server=http.createServer(async(req,res)=>{
   try{const url=new URL(req.url,'http://127.0.0.1'),file=path.resolve(root,'.'+decodeURIComponent(url.pathname));if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}const data=await fs.readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'}).end(data);}

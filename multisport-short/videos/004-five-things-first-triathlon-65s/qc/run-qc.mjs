@@ -11,7 +11,8 @@ const narration=JSON.parse(await fs.readFile(path.join(pkg,'narration-script.jso
 const video=path.join(pkg,`first-tri-${version}.mp4`),contact=path.join(pkg,`first-tri-contact-${version}.png`);
 const shotContact=path.join(pkg,`shot-contact-${version}.png`),qcContact=version==='v1'?path.join(here,'qc-contact.png'):path.join(here,`qc-contact-${version}.png`);
 const contactsPath=path.join(here,`contact-metrics-${version}.json`);
-const ffmpeg=path.join(process.env.USERPROFILE||process.env.HOME,'.local','bin','ffmpeg.exe');
+const localFfmpeg=path.join(process.env.USERPROFILE||process.env.HOME,'.local','bin','ffmpeg.exe');
+const ffmpeg=process.env.FFMPEG_PATH||(await fs.access(localFfmpeg).then(()=>localFfmpeg,()=>'ffmpeg')); // same lookup as render.mjs
 const checks=[];
 function check(id,status,summary,evidence={}){checks.push({id,status:typeof status==='boolean'?(status?'pass':'fail'):status,summary,evidence});}
 function run(file,args,{maxBuffer=8*1024*1024,encoding='utf8'}={}){

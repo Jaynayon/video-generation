@@ -2,17 +2,18 @@
 
 Current state only. History is in Git; the previous long-form save-point log is in `../../video-generation-archive/PROJECT-STATE-2026-12-22.md`. Update this file at the end of each session and describe only outputs that exist.
 
-Last updated: 2026-12-22.
+Last updated: 2026-12-23.
 
 ## Active work: Video 004, Five Things Before Your First Triathlon
 
-- **Stage:** between shot stills and full render (see [`../WORKFLOW.md`](../WORKFLOW.md)). The latest render is `first-tri-v3.mp4`, which is dark and has the staging faults described below. No v4 render exists.
-- **Source since v3:** [`gate3-film.js`](videos/004-five-things-first-triathlon-65s/gate3-film.js) was corrected and restaged. The missing `OutputPass` (cause of the dark picture) was added, the duplicate ground and sky removed, grass and track fixed, the run cycle applied in X1, X3 and X4, captions moved to the lower third, and H1, P3, F1 to F3 and B1/B2 restaged. These changes were checked as browser stills only.
-- **Not verified:** motion and timing of the restaged shots; the real render script on this source; `qc/run-qc.mjs`. Its brightness and saturation targets were tuned to the old dark output and need re-deriving from an approved look frame.
-- **Open staging items:** the pole standing in for another swimmer's arm in P2; Mara running waist-deep in the water plane in W2 and W4.
+- **Stage:** stage 4, shot stills, approved as v3 on 2026-12-23 (see the look-pass line below); stage 5, motion check, is next. The line that follows describes the earlier v1 set (see [`../WORKFLOW.md`](../WORKFLOW.md)). The review set is `videos/004-five-things-first-triathlon-65s/shot-stills-contact-v1.png` with full-size frames in `shot-stills-v1/`. The latest render is still `first-tri-v3.mp4` (dark, old staging). No v4 render exists.
+- **Look pass (2026-12-23, later):** chapter lighting, sky gradients, background hills and trees, and a per-shot camera table were added in `videos/004-five-things-first-triathlon-65s/gate3-look.js`, carrying the X-sequence test's look into every shot. The stick-figure bikes were then replaced by the approved road bike on racks (X1–X4, H2, R1). The review set is `videos/004-five-things-first-triathlon-65s/shot-stills-contact-v3.png` (same 32 frames as v1); the user approved it on 2026-12-23. Staging and timing are unchanged. The user chose to keep the four-shot X1–X4 for now. Motion was looked at only as frame strips of ten shots (`motion-check-strips-v1-a.png`, `-b.png` in the package); real clips need a machine with Node and FFmpeg.
+- **Source (2026-12-23):** [`gate3-film.js`](videos/004-five-things-first-triathlon-65s/gate3-film.js) had a full stills review and a batch of fixes: floating wetsuit rings, the wetsuit hip blotch, Kai floating, the P2 pack arm, the P4 close view, doubled and unreadable keyword titles, the helmet strap, the bench sit, the finish arch and sign, stray grass and reeds. The list is in the package's [`STATUS-HANDOFF.md`](videos/004-five-things-first-triathlon-65s/STATUS-HANDOFF.md).
+- **Waiting on the user:** approval of the stills, and of W2 and W4 now being ankle-deep water instead of waist-deep.
+- **Not verified:** motion and timing of every shot; `render.mjs` and `qc/run-qc.mjs` on this source (both now find FFmpeg from `FFMPEG_PATH`, `~/.local/bin/ffmpeg.exe` or PATH); the QC brightness and saturation targets, which were tuned to the old dark output.
 - **Drift from project direction:** narration runs at about 160 to 178 words per minute against the 130 target; the film is 65 seconds against the 45-second project default.
-- **Missing script:** nothing in the repository produces `audio/first-tri-mix-v1.m4a` or `-v2.m4a` from the pre-mix WAV.
-- **Next step:** on a machine with Node and FFmpeg, run the smoke render, review one still per shot, get the stills approved, then render v4. Details are in the package's [`STATUS-HANDOFF.md`](videos/004-five-things-first-triathlon-65s/STATUS-HANDOFF.md).
+- **Missing script:** nothing in the repository produces `audio/first-tri-mix-v1.m4a` or `-v2.m4a` from the pre-mix WAV. Both files are in the repository, so the render does not need it.
+- **Next step:** after approval, on a machine with Node and FFmpeg, run the smoke render, then the v4 render and QC. Commands are in the package's `STATUS-HANDOFF.md`.
 
 ## Videos
 
@@ -54,5 +55,5 @@ Rebuilding 001 to 003 needs their render step first: the picture-only intermedia
 
 - Renders need Node, Remotion's Chrome for Testing and FFmpeg at `~/.local/bin/ffmpeg.exe`, with the Chrome flags in `animations/cycling/render-cycle-videos.mjs`.
 - The machine used on 2026-12-22 has none of these and no `node_modules/`. Stills can still be checked there by serving the project folder and loading a film page in a browser with Three.js from a CDN.
-- As of 2026-12-23 Node v24.20.0 and npm 11.19.0 are installed at `C:\Program Files\nodejs\` (a session started before the install may need the full path). FFmpeg is still not installed and `node_modules/` still does not exist, so smoke renders and the Node audits still cannot run. The user chose stills only; no installs were approved. Video 004's `STATUS-HANDOFF.md` has the pick-up note for the P2 arm fix and the open W2 and W4 water decision.
+- As of 2026-12-23 Node v24.20.0 and npm 11.19.0 are installed at `C:\Program Files\nodejs\` (a session started before the install may need the full path). FFmpeg is still not installed and `node_modules/` still does not exist, so smoke renders and the Node audits still cannot run. The user chose stills only; no installs were approved. Video 004's `STATUS-HANDOFF.md` has the pick-up note for the P2 arm fix (the arm was later removed at the user's request, same day) and the open W2 and W4 water decision.
 - Superseded media is in `../../video-generation-archive/`, outside Git.

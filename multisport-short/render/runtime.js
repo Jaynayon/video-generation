@@ -131,6 +131,58 @@ function faceExpression(head,expression){
   }else curve([[.282,.772,-.053],[.284,.77,0],[.282,.772,.053]],.006,mouthColor);
   return group;
 }
+// Road-bike helmet: a long, low shell with a tapered rear tail, a rim that drops over the temples,
+// dark vent slots and a dark edge band. Head-local space, +X forward. Not a detailed model.
+const HELMET_THETA=Math.PI*.6;
+function helmetPoint(d){
+  let [x,y,z]=d;const len=Math.hypot(x,y,z)||1;x/=len;y/=len;z/=len;
+  let X=x*.300,Y=y*.212,Z=z*.238;
+  if(x<0){const t=-x;X=x*(.300-.075*t+.17*t*Math.sqrt(Math.max(0,y))*(1-.3*t));Z*=1-.10*t*t;Y-=.11*Math.pow(t,1.6);}
+  else Z*=1-.10*x*x;
+  if(y<0)Y*=1-.9*Math.max(0,x)*Math.max(0,x);
+  return [X,Y,Z];
+}
+function addRoadHelmet(head,p,shellMaterial,trimMaterial,ventMaterial){
+  const geometry=new THREE.SphereGeometry(1,56,30,0,Math.PI*2,0,HELMET_THETA),pos=geometry.attributes.position;
+  for(let i=0;i<pos.count;i++){const q=helmetPoint([pos.getX(i),pos.getY(i),pos.getZ(i)]);pos.setXYZ(i,q[0],q[1],q[2]);}
+  geometry.computeVertexNormals();
+  const origin=p(-.01,.975,0),shell=addMesh(head,geometry,shellMaterial,origin);
+  const at=d=>{const q=helmetPoint(d);return new THREE.Vector3(q[0]+origin[0],q[1]+origin[1],q[2]+origin[2]);};
+  const norm=d=>{const l=Math.hypot(...d);return d.map(c=>c/l);};
+  // Dark edge band along the rim.
+  const rim=[];for(let i=0;i<=48;i++){const a=i/48*Math.PI*2,s=Math.sin(HELMET_THETA)*1.004;rim.push(helmetPoint([-Math.cos(a)*s,Math.cos(HELMET_THETA),Math.sin(a)*s]).map((c,k)=>c+origin[k]));}
+  const band=tube(head,rim,.012,trimMaterial,96);band.userData.helmetTrim=true;
+  // Vent slots: thin dark ribbons that follow the shell surface, long axis front to back.
+  const vents=[[.42,0,.020,.30],[.12,0,.020,.26],[.22,.5,.018,.26],[.22,-.5,.018,.26],[.02,.55,.016,.20],[.02,-.55,.016,.20],[-.55,0,.014,.16]];
+  for(const [vx,vz,w,l] of vents){
+    const rows=[],N=10;
+    for(let i=0;i<=N;i++){
+      const u=i/N*2-1,x=vx+u*l,taper=Math.sqrt(Math.max(0,1-u*u)),hw=w*taper;
+      const pt=zz=>{const y=Math.sqrt(Math.max(.04,1-x*x-zz*zz));const q=helmetPoint([x,y,zz]),n=new THREE.Vector3(q[0],q[1],q[2]).normalize();return new THREE.Vector3(q[0]+origin[0],q[1]+origin[1],q[2]+origin[2]).addScaledVector(n,.0025);};
+      rows.push([pt(vz-hw/.238),pt(vz+hw/.238)]);
+    }
+    const verts=[],idx=[];
+    rows.forEach(([a,b])=>{verts.push(a.x,a.y,a.z,b.x,b.y,b.z);});
+    for(let i=0;i<N;i++){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(idx);g.computeVertexNormals();
+    const vm=ventMaterial.clone();vm.side=THREE.DoubleSide;const vent=new THREE.Mesh(g,vm);vent.userData.helmetVent=true;head.add(vent);
+  }
+  return shell;
+}
+// Chin strap: runs down in front of the ear, around the jaw and under the chin, leaving the mouth and chin clear.
+// Points sit 1 cm outside a sphere fitted to the head (centre [0,.1,0], radius .225), mirrored left and right.
+function chinStrap(head,strapMaterial){
+  const C=[0,.1,0],R=.238,dirs=[[0,.62,.78],[.10,.25,.96],[.16,-.12,.98],[.32,-.55,.78],[.52,-.80,.30]];
+  const pt=d=>{const l=Math.hypot(...d),k=1+.28*Math.min(0,d[1]/l);return d.map((c,i)=>C[i]+c/l*R*k);};
+  // The strap starts on the helmet rim (side, just in front of the ear) so the two read as one piece.
+  const q=helmetPoint([0,Math.cos(HELMET_THETA),Math.sin(HELMET_THETA)]),anchor=[-.01+q[0],.315+q[1]-.004,q[2]*.985];
+  const right=[anchor,...dirs.map(pt)],left=[...right].reverse().map(([x,y,z])=>[x,y,-z]);
+  const under=pt([.57,-.82,0]);
+  for(const z of [-1,1])addMesh(head,new THREE.BoxGeometry(.036,.06,.022),strapMaterial,[anchor[0],anchor[1]-.016,z*(anchor[2]-.004)]);
+  const strap=tube(head,[...right,under,...left],.013,strapMaterial,40);
+  const buckle=addMesh(head,new THREE.BoxGeometry(.04,.03,.05),strapMaterial,[under[0],under[1]-.006,0]);
+  return {strap,buckle};
+}
 function headAccessory(head,kind,which){
   for(const child of [...head.children])if(child.isMesh)child.visible=false;
   head.userData.earless=true;
@@ -141,6 +193,7 @@ function headAccessory(head,kind,which){
   const gearColor=kind==='swim'?accent:kind==='bike'?(which==='kai'?C.coral:C.teal):C.ink;
   let headwear;
   if(kind==='swim')headwear=attachSwimCap(head,{color:gearColor,position:p(.04,.85,0)});
+  else if(kind==='bike'){const shellMat=material(gearColor,.5);shellMat.side=THREE.DoubleSide;headwear=addRoadHelmet(head,p,shellMat,dark,material(C.ink,.8));}
   else{
     const capMaterial=material(gearColor,.58);
     // The shell overlaps the full scalp crown slightly, so the head's skin cannot show above or through it.
@@ -362,6 +415,6 @@ function characterSource(kind,suit=defaultSuit){
 }
 const cloneCharacter=(kind,suit)=>cloneSkeleton(characterSource(kind,suit));
 
-export {THREE,W,H,C,renderer,assets,material,mat,setupRig,prepareSwim,setupScene,addMesh,rod,tube,ellipse,labelTexture,faceExpression,headAccessory,addOutline,addBikeOutline,addPerson,addFittedCyclist,applyApprovedRunPose,ground,hillLayer,addTree,addRoad,addCrowd,addBunting,addBike,setDefaultSuit,TRISUITS,DEFAULT_TRISUIT};
+export {chinStrap,THREE,W,H,C,renderer,assets,material,mat,setupRig,prepareSwim,setupScene,addMesh,rod,tube,ellipse,labelTexture,faceExpression,headAccessory,addOutline,addBikeOutline,addPerson,addFittedCyclist,applyApprovedRunPose,ground,hillLayer,addTree,addRoad,addCrowd,addBunting,addBike,setDefaultSuit,TRISUITS,DEFAULT_TRISUIT};
 // Film pages read the same helpers from window.gate3Runtime.
-window.gate3Runtime={THREE,W,H,C,renderer,assets,setupRig,prepareSwim,setupScene,addMesh,rod,tube,ellipse,labelTexture,faceExpression,headAccessory,addOutline,addBikeOutline,addPerson,addFittedCyclist,applyApprovedRunPose,ground,hillLayer,addTree,addRoad,addCrowd,addBunting,addBike,setDefaultSuit,TRISUITS,DEFAULT_TRISUIT};
+window.gate3Runtime={chinStrap,THREE,W,H,C,renderer,assets,setupRig,prepareSwim,setupScene,addMesh,rod,tube,ellipse,labelTexture,faceExpression,headAccessory,addOutline,addBikeOutline,addPerson,addFittedCyclist,applyApprovedRunPose,ground,hillLayer,addTree,addRoad,addCrowd,addBunting,addBike,setDefaultSuit,TRISUITS,DEFAULT_TRISUIT};

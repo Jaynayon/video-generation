@@ -1,5 +1,7 @@
 import '../../render/runtime.js';
 import {captionAt,drawCaption as drawSharedCaption} from '../../render/captions.js';
+import {createLook,lightMode,SHOT_LOOK} from './gate3-look.js';
+import {buildBike} from '../../animations/cycling/bikes.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
@@ -15,6 +17,7 @@ const shotlist=await fetch('/videos/004-five-things-first-triathlon-65s/shotlist
 const narration=await fetch('/videos/004-five-things-first-triathlon-65s/narration-script.json').then(r=>r.json());
 const lineMap=new Map(shotlist.narration_lines.map(x=>[x.id,x]));
 const specMap=new Map(narration.lines.map(x=>[x.id,x]));
+const look=createLook(R); // chapter light, sky and background depth (gate3-look.js)
 R.renderer.setSize(W,H,false);
 R.renderer.domElement.style.display='none';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),mix=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -26,10 +29,11 @@ function mat(hex,roughness=.82){if(!materialCache.has(hex))materialCache.set(hex
 function addBox(ctx,color,pos,scale,rot=[0,0,0]){return R.addMesh(ctx.scene,new T.BoxGeometry(1,1,1),mat(color),pos,scale,rot);}
 function addPlane(ctx,color,pos,size,opacity=1){return R.addMesh(ctx.scene,new T.PlaneGeometry(size[0],size[1]),new T.MeshStandardMaterial({color,roughness:.9,transparent:opacity<1,opacity,side:T.DoubleSide}),pos,[1,1,1],[-Math.PI/2,0,0]);}
 function addSky(ctx){
-  R.ellipse(ctx.scene,0xffd779,[-3.3,3.5,-6],[.43,.43,.12]);
+  R.ellipse(ctx.scene,0xffd779,[-3.3,3.5,-6],[.43,.43,.43]); // a sphere, so the sun stays round from every camera angle
   for(let i=0;i<5;i++){
     const x=-4.4+i*2.1,y=2.75+(i%2)*.42,z=-5.2-(i%3)*.15;
-    for(const [dx,dy,s] of [[0,0,.36],[.27,.04,.31],[-.26,.02,.27]])R.ellipse(ctx.scene,0xf8fbf5,[x+dx,y+dy,z],[s,s*.42,.16]);
+    // Clouds keep their own material per scene so the chapter light can tint them.
+    for(const [dx,dy,s] of [[0,0,.36],[.27,.04,.31],[-.26,.02,.27]]){const cloud=R.ellipse(ctx.scene,0xf8fbf5,[x+dx,y+dy,z],[s,s*.42,.16]);cloud.material=cloud.material.clone();(ctx.lookClouds??=[]).push(cloud);}
   }
 }
 function addForeground(ctx,id){
@@ -42,18 +46,15 @@ function addForeground(ctx,id){
   }
   ctx.hasForeground=true;
 }
-function addBeach(ctx,{water=false,grass=false}={}){
+function addBeach(ctx,{water=false,grass=false,level=.68}={}){
+  // level is the height of the water surface: .68 for swimming, low for the shallows Mara runs out through.
   R.ground(ctx.scene,{color:grass?0x82a679:0xe8cf9a,size:18});addSky(ctx);
   if(water){
     const surface=new T.Mesh(new T.PlaneGeometry(22,18),new T.MeshBasicMaterial({color:0x2ba9ad,transparent:true,opacity:.92,side:T.DoubleSide,depthWrite:false}));
-    surface.rotation.x=-Math.PI/2;surface.position.set(0,.68,-.5);surface.name='WaterSurface';ctx.scene.add(surface);
+    surface.rotation.x=-Math.PI/2;surface.position.set(0,level,-.5);surface.name='WaterSurface';ctx.scene.add(surface);
     for(let i=0;i<5;i++){
-      const buoy=R.ellipse(ctx.scene,i%2?C.coral:C.gold,[-2.8+i*1.4,.73,-2.5],[.12,.2,.1]);
+      const buoy=R.ellipse(ctx.scene,i%2?C.coral:C.gold,[-2.8+i*1.4,level+.05,-2.5],[.12,.2,.1]);
       buoy.rotation.z=.12;
-    }
-    for(let i=0;i<300;i++){
-      const x=-5+(i%30)*.34,z=-3.1-Math.floor(i/30)*.3;
-      R.rod(ctx.scene,[x,.02,z],[x+Math.sin(i*2.4)*.08,.28+(i%4)*.07,z],.008,mat(i%3?0x7d9d68:0x6e8c60));
     }
   }else if(grass)addGrass(ctx,700);
 }
@@ -69,13 +70,14 @@ function addRunSet(ctx,finish=false){
   }
   if(finish){
     // The arch spans the track (along z) at FINISH_X, so the runner passes through it.
-    const fx=FINISH_X;addBox(ctx,C.ink,[fx,1.25,-1.3],[.16,2.5,.12]);addBox(ctx,C.ink,[fx,1.25,2.3],[.16,2.5,.12]);
-    addBox(ctx,C.coral,[fx,2.45,.5],[.18,.35,3.8]);
+    // The beam's underside (2.675) clears Mara's raised hands (2.11 at the wrist).
+    const fx=FINISH_X;addBox(ctx,C.ink,[fx,1.5,-1.3],[.16,3.0,.12]);addBox(ctx,C.ink,[fx,1.5,2.3],[.16,3.0,.12]);
+    addBox(ctx,C.coral,[fx,2.85,.5],[.18,.35,3.8]);
     ctx.finishTape={left:addBox(ctx,C.cream,[fx,TAPE_Y,-.4],[.025,.025,1.8]),right:addBox(ctx,C.cream,[fx,TAPE_Y,1.4],[.025,.025,1.8])};
   }
   addGrass(ctx,2000,{clearZ:[-2.1,3.1]});
 }
-const FINISH_X=1.6,TAPE_Y=1.32;
+const FINISH_X=1.6,TAPE_Y=1.32,SWIM_WATER_Y=.68,SHALLOWS_Y=.15; // W2 and W4: ankle-deep water at the swim exit
 function addGrass(ctx,count,{clearZ=null}={}){
   // White base material: instance colours multiply the material colour, so a green base made the blades near-black.
   // clearZ keeps blades off a surface such as the run track by collapsing the instances inside that z range.
@@ -90,23 +92,30 @@ function addGrass(ctx,count,{clearZ=null}={}){
   }
   mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;ctx.scene.add(mesh);ctx.grassCount=count;
 }
-function addTransitionBikes(ctx){
-  const count=120,wheelGeo=new T.TorusGeometry(.15,.012,5,12),rodGeo=new T.CylinderGeometry(.008,.008,1,5);
-  const wheel=new T.InstancedMesh(wheelGeo,mat(C.ink),count*2),dummy=new T.Object3D();
-  const tubeMeshes=Array.from({length:5},()=>new T.InstancedMesh(rodGeo,new T.MeshStandardMaterial({color:C.teal,roughness:.5}),count));
-  const palette=[C.teal,C.coral,C.gold,0xcdd8d4];
-  function rodMatrix(mesh,index,a,b,color){
-    const aa=V(...a),bb=V(...b),d=bb.clone().sub(aa);dummy.position.copy(aa.add(bb).multiplyScalar(.5));dummy.quaternion.setFromUnitVectors(V(0,1,0),d.clone().normalize());dummy.scale.set(1,d.length(),1);dummy.updateMatrix();mesh.setMatrixAt(index,dummy.matrix);mesh.setColorAt(index,new T.Color(color));
+// The approved road bike (animations/cycling/bikes.js) with the shared ink outline, tyres on the ground.
+// Scaled to sit beside the film's characters, who stand at 0.88.
+const BIKE_SCALE=.82;let bikeTemplate=null;
+function bikeModel(){
+  if(!bikeTemplate){
+    const bike=buildBike('road');R.addBikeOutline(bike.group);
+    const holder=new T.Group();holder.add(bike.group);holder.updateMatrixWorld(true);
+    bike.group.position.y-=new T.Box3().setFromObject(holder).min.y;
+    holder.traverse(o=>{if(o.isMesh&&!o.userData.isOutlineHull&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true;}});
+    bikeTemplate=holder;
   }
-  for(let i=0;i<count;i++){
-    const row=Math.floor(i/20),col=i%20,x=(col-9.5)*.36,z=(row-2.5)*.68,y=.44,color=palette[(i+row)%4];
-    for(let w=0;w<2;w++){dummy.position.set(x+(w?1:-1)*.18,y,z);dummy.rotation.set(Math.PI/2,0,0);dummy.scale.setScalar(1);dummy.updateMatrix();wheel.setMatrixAt(i*2+w,dummy.matrix);wheel.setColorAt(i*2+w,new T.Color(C.ink));}
-    const rear=[x-.18,y,z],seat=[x-.03,y+.12,z],front=[x+.18,y,z],center=[x,y-.04,z],head=[x+.18,y+.18,z];
-    rodMatrix(tubeMeshes[0],i,rear,seat,color);rodMatrix(tubeMeshes[1],i,seat,center,color);rodMatrix(tubeMeshes[2],i,center,rear,color);rodMatrix(tubeMeshes[3],i,center,head,color);rodMatrix(tubeMeshes[4],i,head,front,color);
+  const copy=bikeTemplate.clone();copy.scale.setScalar(BIKE_SCALE);return copy;
+}
+// Rows of racked bikes behind the aisle Mara uses. Each bike hangs across the bar by its saddle,
+// alternating direction, as in the X-sequence test set. z0 is the bar of the row nearest the camera.
+function addTransitionBikes(ctx,{z0=-1.5,rows=3,perRow=24}={}){
+  const metal=mat(0xcdd8d4,.5),pitch=.62*BIKE_SCALE,x0=-(perRow-1)/2*pitch,x1=-x0,barY=1.0*BIKE_SCALE;let count=0;
+  for(let r=0;r<rows;r++){
+    const z=z0-r*1.9;R.rod(ctx.scene,[x0-.4,barY,z],[x1+.4,barY,z],.024,metal);
+    for(let k=0;k<=6;k++){const x=x0-.4+k*(x1-x0+.8)/6;for(const s of [-1,1])R.rod(ctx.scene,[x,0,z+s*.35],[x,barY,z],.02,metal);}
+    for(let i=0;i<perRow;i++){
+      const dir=i%2?1:-1,bike=bikeModel();bike.position.set(x0+i*pitch,0,z+dir*.17*BIKE_SCALE);bike.rotation.y=dir>0?-Math.PI/2:Math.PI/2;ctx.scene.add(bike);count++;
+    }
   }
-  wheel.instanceMatrix.needsUpdate=true;for(const m of tubeMeshes){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;}
-  ctx.scene.add(wheel,...tubeMeshes);
-  for(let row=0;row<6;row++)addBox(ctx,C.ink,[0,.12,(row-2.5)*.68],[7.4,.06,.045]);
   ctx.rackedBikeCount=count;
 }
 function addSign(ctx,text,pos,{bg=C.ink,fg=C.cream,w=1.1,h=.42}={}){
@@ -166,9 +175,10 @@ function makeWetsuit(root){
     shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvSuitBind=position;\nvSuitA=suitA;\nvSuitLegR=suitLegR;');
     shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform vec4 uCoverageA;\nuniform float uLegR;\nvarying vec3 vSuitBind;\nvarying vec4 vSuitA;\nvarying float vSuitLegR;');
     const mask='float torsoT=clamp((vSuitBind.y+0.12)/0.58,0.0,1.0);float armT=1.0-clamp((abs(vSuitBind.z)-0.19)/0.77,0.0,1.0);float legT=clamp((vSuitBind.y+1.02)/0.90,0.0,1.0);float keep=0.0;if(torsoT<=uCoverageA.x+0.001)keep=max(keep,vSuitA.x);if(armT<=uCoverageA.y+0.001)keep=max(keep,vSuitA.y);if(armT<=uCoverageA.z+0.001)keep=max(keep,vSuitA.z);if(legT<=uCoverageA.w+0.001)keep=max(keep,vSuitA.w);if(legT<=uLegR+0.001)keep=max(keep,vSuitLegR);if(keep<0.24)discard;';
-    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>\n${mask}\nfloat panel=smoothstep(0.145,0.175,abs(vSuitBind.z))*(1.0-smoothstep(0.205,0.23,abs(vSuitBind.z)));float suitZone=clamp(vSuitA.x+vSuitA.y+vSuitA.z+vSuitA.w+vSuitLegR,0.0,1.0);diffuseColor.rgb=mix(${inkGL},${tealGL},panel*suitZone);`);
+    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>\n${mask}\nfloat armW=smoothstep(0.0,0.3,vSuitA.y+vSuitA.z);float panel=smoothstep(0.145,0.175,abs(vSuitBind.z))*(1.0-smoothstep(0.205,0.23,abs(vSuitBind.z))*armW);float suitZone=clamp(vSuitA.x+vSuitA.y+vSuitA.z+vSuitA.w+vSuitLegR,0.0,1.0);diffuseColor.rgb=mix(${inkGL},${tealGL},panel*suitZone);`);
   };
-  material.customProgramCacheKey=()=> 'gate2-wetsuit-coverage-v1';
+  // The side panel's outer limit applies to the arms only: the hips are wider than it (0.231), which left an ink blotch in the teal.
+  material.customProgramCacheKey=()=> 'gate2-wetsuit-coverage-v2';
   const shell=new T.SkinnedMesh(geometry,material);shell.name='Gate3WetsuitShell';shell.bind(body.skeleton,body.bindMatrix);shell.position.copy(body.position);shell.quaternion.copy(body.quaternion);shell.scale.copy(body.scale);shell.castShadow=true;shell.receiveShadow=true;shell.frustumCulled=false;body.parent.add(shell);
   const ringMat=new T.MeshStandardMaterial({color:0x173b42,roughness:.37,metalness:.04}),holder=root.parent||root;
   const rings={legs:[],arms:[],torso:new T.Mesh(new T.TorusGeometry(.145,.009,8,36),ringMat)};rings.torso.rotation.x=Math.PI/2;holder.add(rings.torso);
@@ -179,7 +189,9 @@ function makeWetsuit(root){
     uniforms.coverageA.value.set(values.torso,values.armL,values.armR,values.legL);uniforms.legR.value=values.legR;root.updateMatrixWorld(true);
     const rig=root.userData.gate2Rig;rig.sides.forEach((s,i)=>{const hip=meshWorld(s.thigh),knee=meshWorld(s.shin),ankle=meshWorld(s.foot),shoulder=meshWorld(s.upper),elbow=meshWorld(s.fore),wrist=meshWorld(s.hand);ringAlong(rings.legs[i],[ankle,knee,hip],i===0?values.legL:values.legR);ringAlong(rings.arms[i],[wrist,elbow,shoulder],i===0?values.armL:values.armR);});
     const chest=rig.get('Chest');rings.torso.position.copy(chest.localToWorld(V(0,.31*values.torso,0)));rings.torso.quaternion.copy(chest.getWorldQuaternion(new T.Quaternion())).multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),Math.PI/2));
-    for(const mesh of [...rings.legs,...rings.arms,rings.torso])mesh.visible=true;
+    for(const mesh of [...rings.legs,rings.torso])mesh.visible=true;
+    // A sleeve that is fully off has no cuff to show.
+    rings.arms[0].visible=values.armL>.02;rings.arms[1].visible=values.armR>.02;
   }
   coverage({torso:1,armL:1,armR:1,legL:1,legR:1});return {shell,rings,coverage,offset_m:.004};
 }
@@ -215,7 +227,8 @@ function addBrickShards(ctx,root,count=26){
 }
 function addHelmetStrap(root){
   const head=root.getObjectByName('Head');if(!head)return null;
-  const strap=R.tube(head,[[.08,.28,-.17],[.13,.19,-.12],[.18,.12,0],[.13,.19,.12],[.08,.28,.17]],.008,mat(C.ink),16);
+  // Runs down the jaw and under the chin so the mouth and chin stay clear; path defined in render/runtime.js.
+  const {strap}=R.chinStrap(head,mat(C.ink));
   strap.name='BuckledHelmetStrap';strap.userData.buckled=true;return strap;
 }
 function setExpression(root,name){
@@ -247,14 +260,18 @@ function setupShot(shot){
   if(id==='F2')opts={cameraPosition:[1.6,1.8,5.8],target:[-1.2,1.08,0],fov:34,exposure:1.08};
   if(id==='F3')opts={cameraPosition:[7.6,1.5,2.1],target:[2.0,1.15,-.05],fov:34,exposure:1.08};
   if(['B1','B2'].includes(id))opts={cameraPosition:[3.0,1.9,6.2],target:[.45,.9,.2],fov:35,exposure:1.08};
-  const ctx=R.setupScene(opts);ctx.id=id;ctx.actors=[];ctx.basePosition=ctx.camera.position.clone();ctx.baseTarget=ctx.camera.getWorldDirection(V()).multiplyScalar(4).add(ctx.camera.position.clone());ctx.baseUp=ctx.camera.up.clone();
+  // Camera position, target and lens come from the look table; the values above are the earlier flat framings.
+  const shotLook=SHOT_LOOK[id];if(shotLook)opts={...opts,cameraPosition:shotLook.cam,target:shotLook.target,fov:shotLook.fov};
+  const ctx=R.setupScene(opts);ctx.id=id;ctx.actors=[];ctx.shotLook=shotLook||{};ctx.basePosition=ctx.camera.position.clone();ctx.baseTarget=V(...opts.target);ctx.baseUp=ctx.camera.up.clone();
   ctx.contactMetrics=[];
   const beach=['H1','P1','P2','P3','P4','W1','W2','W3','W4'].includes(id);
-  if(beach)addBeach(ctx,{water:['H1','P1','P2','P3','P4','W2','W4'].includes(id),grass:['W1','W3'].includes(id)});else if(id==='X1'||id==='X2'||id==='X3'||id==='X4'){R.ground(ctx.scene,{color:0x87a978,size:18});addSky(ctx);addTransitionBikes(ctx);}else if(id.startsWith('R')||id.startsWith('F'))addRunSet(ctx,id.startsWith('F'));
+  if(beach)addBeach(ctx,{water:['H1','P1','P2','P3','P4','W2','W4'].includes(id),grass:['W1','W3'].includes(id),level:id==='W2'||id==='W4'?SHALLOWS_Y:.68});else if(id==='X1'||id==='X2'||id==='X3'||id==='X4'){R.ground(ctx.scene,{color:0x87a978,size:18});addSky(ctx);addTransitionBikes(ctx,id==='X1'?{z0:1.0,rows:5}:{z0:-1.5,rows:3});}else if(id.startsWith('R')||id.startsWith('F'))addRunSet(ctx,id.startsWith('F'));
   // Only shots without a set of their own (H2, B1, B2) get the plain grass ground and sky.
   else{R.ground(ctx.scene,{color:0x8ca878,size:20});addSky(ctx);}
   if(id==='H1'){const water=ctx.scene.getObjectByName('WaterSurface');if(water)water.material.opacity=.68;}
-  addForeground(ctx,id);
+  look.addDepth(ctx,id[0]==='X'?{z:-9.6}:{});look.applyLight(ctx,lightMode(id));
+  // Foreground blades only where the ground under them is grass (not open water, the shallows or the run track).
+  if(!['H1','P1','P2','P3','P4','W2','W4'].includes(id)&&!id.startsWith('R')&&!id.startsWith('F'))addForeground(ctx,id);
   const mpos={H1:[0,.82,.15],H2:[-.25,1.02,.1],P1:[0,.78,.1],P2:[-.2,.78,.15],P3:[0,.78,.1],P4:[-.25,.78,.1],W1:[-.35,1.02,.1],W2:[-.1,1.02,.1],W3:[-.45,1.02,.1],W4:[-.25,1.02,.1],X1:[0,.08,2.8],X2:[0,1.02,.1],X3:[-.35,1.02,.1],X4:[-.25,1.02,.1],R1:[-.15,1.02,.1],R2:[-.08,1.02,.1],R3:[-.1,1.02,.1],F1:[-.25,1.02,.1],F2:[-.2,1.02,.1],F3:[-.24,1.02,.1],B1:[-.38,.65,.1],B2:[-.25,.65,.1]};
   const pose=['H1','P1','P2','P3','P4'].includes(id)?'swim':['W3','B1','B2'].includes(id)?'rest':'run';
   const expression=id==='H1'||id==='P3'||id==='W1'||id==='W2'||id==='X2'||id==='R2'?'strain':id==='F3'||id==='B2'?'happy':'determined';
@@ -272,19 +289,18 @@ function setupShot(shot){
   }
   if(['H2','X4','R1'].includes(id))addHelmetStrap(ctx.mara);
   if(['P1','P2'].includes(id))addSwimPack(ctx,id==='P1'?30:9);
-  if(['W1','W2','W3'].includes(id))ctx.kai=actor(ctx,'kai',{pose:'run',position:[1.25,.95,-.4],scale:.62,expression:'happy',gear:'run'});
-  if(id==='P2'){ctx.packArm=R.rod(ctx.scene,[1.2,1.5,1.8],[-.15,1.3,1.8],.075,mat(0xa96340),.04);ctx.packArmBase=ctx.packArm.quaternion.clone();}
+  if(['W1','W2','W3'].includes(id))ctx.kai=actor(ctx,'kai',{pose:'run',position:[1.25,.725,-.4],scale:.62,expression:'happy',gear:'run'});
   if(id==='P4'){
-    ctx.bubbles=[];for(let i=0;i<34;i++){const bubble=R.ellipse(ctx.scene,0xd9f5e9,[-1.7+(i%9)*.4,.25+(i%5)*.12,-.2],[.035,.05,.035]);ctx.bubbles.push({mesh:bubble,base:bubble.position.clone(),phase:i*.72});}
+    ctx.bubbles=[];for(let i=0;i<34;i++){const bubble=R.ellipse(ctx.scene,0xd9f5e9,[-1.7+(i%9)*.4,.2+(i%5)*.09,-.2],[.035,.05,.035]);ctx.bubbles.push({mesh:bubble,base:bubble.position.clone(),phase:i*.72});}
   }
   if(id==='X2')ctx.kai=actor(ctx,'kai',{pose:'rest',position:[1.0,1.02,-.3],scale:.65,expression:'neutral',gear:'run'});
   if(id==='X3'){
-    addSign(ctx,'ROW D',[.35,1.52,-.8],{bg:C.ink,w:1.7,h:.55});
+    addSign(ctx,'ROW D',[.35,1.52,-.8],{bg:C.ink,w:1.7,h:.55});addBox(ctx,C.ink,[.35,.62,-.82],[.06,1.25,.06]); // on a post, so it does not float
     const towel=addBox(ctx,C.coral,[-.2,.03,.1],[.65,.025,.9]);ctx.towel=towel;
   }
   if(id==='X4'||id==='H2'||id==='R1'){
-    ctx.bike=addSimpleBike(ctx,[.8,.02,-.2],.82);
-    if(id==='X4')addSign(ctx,'MOUNT LINE',[1.4,1.0,-1.7],{bg:C.coral,w:1.45,h:.38});
+    ctx.bike=addSimpleBike(ctx,[.8,0,-.2]);
+    if(id==='X4'){addSign(ctx,'MOUNT LINE',[.2,1.95,-1.7],{bg:C.coral,w:1.2,h:.32});addBox(ctx,C.ink,[.2,.9,-1.72],[.05,1.8,.05]);} // above the racked bikes, on a post
   }
   if(id==='R1'){
     addSign(ctx,'DISMOUNT',[1.7,1.5,-.9],{bg:C.coral,w:1.25,h:.42});
@@ -294,7 +310,8 @@ function setupShot(shot){
     const bib=R.labelTexture('MARA 214',{fg:'#264653',bg:'#FFF4E0',font:'bold 108px Arial'});
     const plate=new T.Mesh(new T.PlaneGeometry(.28,.14),new T.MeshStandardMaterial({map:bib,roughness:.8,side:T.DoubleSide}));plate.rotation.y=Math.PI/2;plate.position.set(.15,.21,0);ctx.mara.getObjectByName('Chest')?.add(plate);
   }
-  if(id==='F1')addSign(ctx,'GO MARA!',[-4.4,2.15,-1.5],{bg:C.gold,w:2.1,h:.62}).rotation.y=.75;
+  // Sized and placed to sit whole in the right of frame, clear of Mara's raised arms, on a pole so it does not float.
+  if(id==='F1'){addSign(ctx,'GO MARA!',[-3.5,2.3,-1.5],{bg:C.gold,w:1.1,h:.36}).rotation.y=.75;addBox(ctx,C.ink,[-3.5,1.06,-1.52],[.05,2.12,.05]);}
   if(id==='F2')ctx.kids=addKids(ctx);
   if(id==='F3'||id==='B1'||id==='B2')ctx.kai=actor(ctx,'kai',{pose:id==='F3'?'run':'rest',position:id==='F3'?[3.1,.96,-1.1]:[.75,.96,-.85],scale:.82,expression:id==='B2'?'happy':'determined',gear:'run'});
   if(id==='F3'){
@@ -303,8 +320,9 @@ function setupShot(shot){
   }
   if(id==='B1'||id==='B2'){
     addBox(ctx,C.cream,[-.3,.25,.1],[.5,.5,1.3]);addBox(ctx,C.ink,[-.3,.515,.1],[.56,.03,1.36]); // bench under Mara
-    ctx.mara.rotation.z=.08;ctx.mara.position.y=.62;
-    for(const side of ctx.mara.userData.gate2Rig.sides){side.thigh.rotation.z+=1.18;side.shin.rotation.z-=1.24;side.foot.rotation.z+=.18;}
+    // Seated: hips above the bench top (.53), thighs level along it, shins hanging in front of its edge.
+    ctx.mara.rotation.z=.08;ctx.mara.position.y=.72;
+    for(const side of ctx.mara.userData.gate2Rig.sides){side.thigh.rotation.z+=1.45;side.shin.rotation.z-=1.5;side.foot.rotation.z+=.18;}
     if(ctx.kai){ctx.kai.rotation.z=Math.PI/2;ctx.kai.position.y=.18;}
     ctx.phone=addPhone(ctx,ctx.scene,[0,0,0]);ctx.phoneSide=ctx.mara.userData.gate2Rig.sides.find(side=>side.s===1);
     ctx.medal=addMedal(ctx.mara.getObjectByName('Chest'));
@@ -316,11 +334,9 @@ function setupShot(shot){
   ctx.camera.lookAt(...opts.target);ctx.scene.updateMatrixWorld(true);
   return ctx;
 }
-function addSimpleBike(ctx,pos,scale){
-  const g=new T.Group();g.position.set(...pos);g.scale.setScalar(scale);ctx.scene.add(g);
-  for(const x of [-.55,.55])R.addMesh(g,new T.TorusGeometry(.46,.023,8,36),mat(C.ink),[x,.5,0]);
-  for(const [a,b]of [[[-.55,.5,0],[-.1,.5,0]],[[-.1,.5,0],[-.26,.82,0]],[[-.26,.82,0],[.25,.82,0]],[[.25,.82,0],[.55,.5,0]],[[-.1,.5,0],[.25,.82,0]]])R.rod(g,a,b,.018,mat(C.teal));
-  return g;
+// Mara's own bike: the approved road bike, standing beside her.
+function addSimpleBike(ctx,pos){
+  const g=bikeModel();g.position.set(pos[0],0,pos[2]);ctx.scene.add(g);return g;
 }
 function addSwimPack(ctx,count){
   const palette=[C.teal,C.coral,C.gold,0x739cbb,0xe7a5a4,0xd8e6d8];
@@ -366,7 +382,7 @@ function updateShot(ctx,shot,frame){
   const target=ctx.baseTarget.clone();
   const move=id=>{
     if(id==='X2'){ctx.camera.position.x+=Math.sin(u*Math.PI*2)*.22;ctx.camera.position.z+=Math.cos(u*Math.PI*2)*.22;}
-    else if(id!=='W1'){ctx.camera.position.x+=.12*u;ctx.camera.position.y+=.05*Math.sin(u*Math.PI);ctx.camera.position.z-=.12*u;target.x+=.1*u;}
+    else{const mv=ctx.shotLook.move,k=u-.5;if(mv?.dp)ctx.camera.position.add(V(...mv.dp).multiplyScalar(k));if(mv?.dt)target.add(V(...mv.dt).multiplyScalar(k));}
   };move(shot.id);ctx.camera.lookAt(target);
   const m=ctx.mara;
   if(['H1','P1','P2','P3','P4'].includes(shot.id)){
@@ -375,23 +391,27 @@ function updateShot(ctx,shot,frame){
     m.userData.swimRig?.pose(swimPhase,{roll:45,glide:.6,kickAmp:1.1,breath:true});
     m.position.x=m.userData.gate3BaseTransform.position.x+(shot.id==='P4'?u*.8:Math.sin(local*.08)*.05);
     if(shot.id==='P3')m.position.y=.92+.045*Math.max(0,Math.sin(local*.52));
-    if(shot.id==='P4'&&u>.56){ctx.camera.position.set(2.2,1.05,4.25);ctx.camera.lookAt(0,.78,0);for(const b of ctx.bubbles||[]){b.mesh.position.copy(b.base);b.mesh.position.y+=Math.max(0,local-duration*.56)*.006+Math.sin(local*.1+b.phase)*.025;}}
-    if(shot.id==='P2'&&ctx.packArm){const arms=wordChunk('S1',2)?.start_frame||frame;const sway=frame>=arms&&frame<arms+12?-.6:Math.sin(local*.06)*.08;ctx.packArm.quaternion.copy(ctx.packArmBase).premultiply(new T.Quaternion().setFromAxisAngle(V(0,0,1),sway));}
+    if(shot.id==='P4'&&u>.56){
+      // The close view travels with Mara so she stays in frame; bubbles stop at the water surface (.68) instead of rising into the air.
+      ctx.camera.position.set(m.position.x+1.9,1.05,4.25);ctx.camera.lookAt(m.position.x+.35,.78,0);
+      for(const b of ctx.bubbles||[]){b.mesh.position.copy(b.base);b.mesh.position.y+=Math.max(0,local-duration*.56)*.006+Math.sin(local*.1+b.phase)*.025;b.mesh.visible=b.mesh.position.y<.62;}
+    }
   }else if(shot.id==='W1'){
     R.applyApprovedRunPose(m,.08+local/17,{celebrate:false});
-    const suitState={torso:0,armL:0,armR:0,legL:.4,legR:1};ctx.wetsuit.coverage(suitState);
     m.rotation.z=local<6?Math.sin(local*.7)*.08:local<14?mix(0,1.35,smooth((local-6)/8)):1.35;
     m.position.y=local<6?1.02:local<14?mix(1.02,.35,smooth((local-6)/8)):.35;
     if(local>=24&&local<30)m.position.y=.35+.10*Math.sin(Math.PI*(local-24)/6);
     if(local>=24&&local<30)m.scale.copy(m.userData.gate3BaseTransform.scale).multiplyScalar(1+.04*Math.sin(Math.PI*(local-24)/6));
+    // Place the suit's edge rings after the body has moved; they are positioned in world space.
+    ctx.wetsuit.coverage({torso:0,armL:0,armR:0,legL:.4,legR:1});
   }else if(shot.id==='W2'){
     R.applyApprovedRunPose(m,.08+local/17,{celebrate:false});
     if(local<4)m.rotation.y=Math.sin(local*.9)*.12;else if(local<28)m.rotation.y=2*Math.PI*(local-4)/24;else if(local<34)m.rotation.y=2*Math.PI+Math.sin(local*.25)*.12;else m.rotation.y=2*Math.PI+Math.sin(local*.12)*.03;
     m.position.x=m.userData.gate3BaseTransform.position.x+Math.sin(local*.26)*.06;
-    ctx.wetsuit.coverage({torso:1,armL:1,armR:1,legL:1,legR:1});
     ctx.zip.update(local);
     const missSide=m.userData.gate2Rig.sides.find(side=>side.s===1),missTarget=ctx.zip.at(.36).add(V(0,0,.028));
     setHandTarget(m,missSide,missTarget);
+    ctx.wetsuit.coverage({torso:1,armL:1,armR:1,legL:1,legR:1}); // after the arm is solved, so the cuff ring follows it
     ctx.contactMetrics.push({shot:'W2',frame,hand_to_cord_m:meshWorld(missSide.hand).distanceTo(ctx.zip.at(.36))});
   }else if(shot.id==='W3'){
     ctx.wetsuit.coverage({torso:1,armL:1,armR:1,legL:1,legR:1});
@@ -401,17 +421,18 @@ function updateShot(ctx,shot,frame){
     R.applyApprovedRunPose(m,.10+local/17,{celebrate:false});
     m.position.x=m.userData.gate3BaseTransform.position.x+.035*Math.sin(local*.10);
     m.position.y=m.userData.gate3BaseTransform.position.y+.018*Math.sin(local*.42);
-    const progress=1-smooth(local/30);ctx.wetsuit.coverage({torso:progress,armL:progress,armR:progress,legL:1,legR:1});
     ctx.zip.update(local);
     const gripSide=m.userData.gate2Rig.sides.find(side=>side.s===1),gripTarget=ctx.zip.at(.36).add(V(0,0,.012));
     setHandTarget(m,gripSide,gripTarget);
+    const progress=1-smooth(local/30);ctx.wetsuit.coverage({torso:progress,armL:progress,armR:progress,legL:1,legR:1}); // after the arm is solved, so the cuff ring follows it
     ctx.contactMetrics.push({shot:'W4',frame,hand_to_cord_m:meshWorld(gripSide.hand).distanceTo(ctx.zip.at(.36))});
   }else if(shot.id==='X1'){
     ctx.camera.position.set(ctx.basePosition.x,ctx.basePosition.y-u*.25,ctx.basePosition.z-u*.25);ctx.camera.lookAt(0,.85,0);R.applyApprovedRunPose(m,.08+local/17,{celebrate:false});m.position.x=-.55+u*1.1;
   }else if(shot.id==='X2'){
     const turn=local<12?-.42:local<24?.42:0;m.rotation.y=turn;m.position.y=1.02+(local>=24&&local<36?.1:0)+.02*Math.sin(local*.12);
   }else if(shot.id==='X3'){
-    ctx.scene.userData.exposure=frame<shot.start_frame+Math.floor(duration*.55)?.82:1.08;
+    // Dawn for the towel and the sign, then the same view in race light.
+    look.applyLight(ctx,frame<shot.start_frame+Math.floor(duration*.55)?'dawn':'gold');
     R.applyApprovedRunPose(m,.08+local/20,{celebrate:false});m.position.x=-.75+u*.95;
   }else if(shot.id==='X4'){
     R.applyApprovedRunPose(m,.08+local/20,{celebrate:false});m.position.x=-.25+u*.6;if(ctx.bike)ctx.bike.position.x=.8+u*.45;
@@ -503,7 +524,7 @@ function drawNumberCard(shot,frame){
   screen2d.save();screen2d.lineJoin='round';
   const wipe=smooth(Math.min(age,8)/8),x0=W*(1-wipe),cardAlpha=age>=36?1-(age-36)/6:1;
   if(age<8){screen2d.save();screen2d.beginPath();screen2d.rect(x0,0,W-x0,H);screen2d.clip();screen2d.textAlign='center';screen2d.textBaseline='middle';screen2d.font='bold 520px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.lineWidth=14;screen2d.strokeStyle=colors.ink;screen2d.fillStyle=colors.cream;screen2d.strokeText(String(num),W/2,H*.47);screen2d.fillText(String(num),W/2,H*.47);screen2d.restore();}
-  if(age>=8){const settle=smooth((age-8)/6),scale=mix(2.2,1,settle);screen2d.save();screen2d.translate(90,260);screen2d.scale(scale,scale);screen2d.textAlign='left';screen2d.textBaseline='top';screen2d.font='bold 180px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.lineWidth=14;screen2d.strokeStyle=colors.ink;screen2d.fillStyle=colors.cream;screen2d.strokeText(String(num),0,0);screen2d.fillText(String(num),0,0);if(age<42){screen2d.globalAlpha=clamp(cardAlpha,0,1);screen2d.translate(205,58);screen2d.font='bold 72px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.lineWidth=8;screen2d.strokeStyle=colors.ink;screen2d.strokeText(title,0,0,645);screen2d.fillStyle=cssColor(color);screen2d.fillText(title,0,0,645);}screen2d.restore();}
+  if(age>=8){const settle=smooth((age-8)/6),scale=mix(2.2,1,settle);screen2d.save();screen2d.translate(90,260);screen2d.scale(scale,scale);screen2d.textAlign='left';screen2d.textBaseline='top';screen2d.font='bold 180px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.lineWidth=14;screen2d.strokeStyle=colors.ink;screen2d.fillStyle=colors.cream;screen2d.strokeText(String(num),0,0);screen2d.fillText(String(num),0,0);if(age<42){screen2d.globalAlpha=clamp(cardAlpha,0,1);screen2d.translate(205,58);screen2d.font='bold 72px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.lineWidth=8;screen2d.strokeStyle=colors.ink;screen2d.strokeText(title,0,0,520);screen2d.fillStyle=cssColor(color);screen2d.fillText(title,0,0,520);}screen2d.restore();}
   screen2d.restore();
 }
 function drawProgress(frame){
@@ -515,7 +536,8 @@ function popText(text,start,end,color,frame,{keyword=false}={}){
   if(frame<start||frame>=end)return;
   const age=frame-start,enter=clamp(age/5,0,1),scale=age<5?mix(0,1.15,smooth(enter)):age<10?mix(1.15,1,smooth((age-5)/5)):1;
   screen2d.save();screen2d.globalAlpha=frame>end-6?Math.max(0,(end-frame)/6):1;screen2d.translate(keyword?90:W/2,keyword?310:1470);screen2d.scale(scale,scale);screen2d.textAlign=keyword?'left':'center';screen2d.textBaseline='middle';
-  if(keyword){screen2d.font='bold 44px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.fillStyle=colors.white;screen2d.fillText('the',0,-45);screen2d.font='bold 120px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.strokeStyle=cssColor(color);screen2d.lineWidth=8;screen2d.strokeText(text,0,30,850);screen2d.fillStyle=cssColor(color);screen2d.fillText(text,0,30,850);}
+  if(keyword){// Ink outline so gold and cream words read against the sky; 720 px keeps the word clear of the counter pill.
+    screen2d.lineJoin='round';screen2d.font='bold 120px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.strokeStyle=colors.ink;screen2d.lineWidth=12;screen2d.strokeText(text,0,30,720);screen2d.fillStyle=cssColor(color);screen2d.fillText(text,0,30,720);}
   else{screen2d.font='600 38px Poppins, "Trebuchet MS", Arial, sans-serif';const m=screen2d.measureText(text),w=m.width+56;screen2d.fillStyle='rgba(38,70,83,.92)';screen2d.strokeStyle=colors.cream;screen2d.lineWidth=3;screen2d.beginPath();screen2d.roundRect(-w/2,-32,w,64,32);screen2d.fill();screen2d.stroke();screen2d.fillStyle=colors.cream;screen2d.fillText(text,0,1);}
   screen2d.restore();
 }
@@ -555,7 +577,7 @@ function frameShot(frame){return shotlist.shots.find(s=>frame>=s.start_frame&&fr
 function renderFrame(frame){
   const shot=frameShot(frame),ctx=contexts.get(shot.id);updateShot(ctx,shot,frame);
   renderPass.scene=ctx.scene;renderPass.camera=ctx.camera;bokehPass.scene=ctx.scene;bokehPass.camera=ctx.camera;bokehPass.uniforms.aspect.value=ctx.camera.aspect;
-  ctx.mara.updateMatrixWorld(true);const head=ctx.mara.getObjectByName('Head');const focus=head?ctx.camera.position.distanceTo(head.getWorldPosition(V())):3;bokehPass.uniforms.focus.value=focus;bokehPass.uniforms.aperture.value=.0002;bokehPass.uniforms.maxblur.value=.01;
+  ctx.mara.updateMatrixWorld(true);const head=ctx.mara.getObjectByName('Head');const focus=head?ctx.camera.position.distanceTo(head.getWorldPosition(V())):3;bokehPass.uniforms.focus.value=focus;bokehPass.uniforms.aperture.value=ctx.shotLook.aperture??.0002;bokehPass.uniforms.maxblur.value=.01;
   R.renderer.toneMappingExposure=ctx.scene.userData.exposure||1.08;composer.render(1/fps);
   // The per-shot brightness/saturate filters that used to be here compensated for the missing
   // OutputPass. Adjust lighting or exposure in setupShot instead of grading the canvas.
