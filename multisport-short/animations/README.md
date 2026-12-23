@@ -2,6 +2,8 @@
 
 This is the central hub for reusable sport movement code, animation studies, review tools, and their evidence.
 
+Read [`MOTION-STANDARDS.md`](MOTION-STANDARDS.md) first: the rules for believable movement, what every library motion must provide, how to add a new motion, and the catalogue of motions with their status. Reuse is the default, not a limit: when a shot needs a motion that is not here, build it here and get it approved, then use it.
+
 ## Disciplines
 
 - [`running/`](running/README.md) — running poses, cycle sampling, audits, and previews.

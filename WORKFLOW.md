@@ -31,10 +31,10 @@ Each stage ends with something the user can look at and an explicit approval. Do
 | --- | --- | --- | --- |
 | 1 | Script | The narration as plain text, with a word count and an estimated duration against the project's words-per-minute target. The estimate is a guide only | The words. Approval locks the wording |
 | 2 | Narration | The audio generated from the approved script with the shared narration module: measured per-line and per-phrase timings, the measured pace and total length against the project target, and a note of any staged pauses | How it sounds. The user listens. Approval locks the audio and its timings |
-| 3 | Shot list | One table row per shot, built from the locked timings: what we see, what the subject does, camera, caption, start and end taken from the audio, and any minimum hold the action needs | That each line of narration has a visible action and fits its time |
+| 3 | Shot list | One table row per shot, built from the locked timings: what we see, what the subject does, camera, caption, start and end taken from the audio, and any minimum hold the action needs. For every shot with movement, a motion plan: which library motion it uses (or that a new one is needed), how far and how fast the subject travels, whether the camera travels with it, and each contact and its frame | That each line of narration has a visible action and fits its time, and the list of new motions to build |
 | 4 | Look frame | One still from one representative shot: final colour, lighting, character, caption style | The look. This becomes the visual standard for the video |
 | 5 | Shot stills | A contact sheet with one still per shot at its midpoint, plus a second still for any shot whose action changes | Framing and staging of every shot. The user marks shots to fix; only those are redone |
-| 6 | Motion check | Low-resolution clips of only the shots with difficult action or timing | That the action reads |
+| 6 | Motion check | A low-resolution clip at real speed of every shot in which anything moves, a frame strip of each (every second frame for cycles and contacts), and the motion measurements | That every shot moves believably and the action reads. The user watches the clips |
 | 7 | Full render | The final export, its contact sheet and the QC report | The video |
 
 Rules for the stages:
@@ -44,9 +44,11 @@ Rules for the stages:
 - Stage the timing in the narration, not the edit. A pause, a beat or a slowed line that a gag needs belongs in the narration (as a pause or phrase break) so the shots follow it. If a shot cannot be staged in the time its line allows, change the line or its pauses and go back to stage 1 (new words) or stage 2 (new pauses or pace). Do not stretch or retime the audio to fit a shot.
 - Once a stage is approved, a change to it reopens that stage and every later one. New words reopen the script (stage 1) and with it the narration; a new voice, pace or pause reopens the narration (stage 2); either way the shot list and everything after it are affected. Say which approved artifacts it affects and get the change approved.
 - Look frames and framing of stills do not depend on timing and may be worked on while the script or narration is open, but they are not final until the shot list is approved. Midpoint stills and motion checks use the locked timeline.
-- No full render before stage 5 is approved. A full render is the most expensive step and should hold no surprises.
+- No full render before stage 6 is approved. A full render is the most expensive step and should hold no surprises. Stills cannot show motion: a film whose stills are approved but whose motion has not been watched is not ready to render. A full render made anyway (for example to try a machine) is a test, is named as one, and is not reviewed as the film.
+- The motion check covers every shot with movement, not a sample. Animation is what the viewer watches; it gets the most thorough check in the workflow. The rules for believable movement are in the project's motion standards (multisport: [`multisport-short/animations/MOTION-STANDARDS.md`](multisport-short/animations/MOTION-STANDARDS.md)).
 - Build one shot at a time. Each shot has its own setup and update code, is rendered and looked at alone, and is then added to the film. Do not write all shots in one pass.
 - Reuse approved pieces. Characters, sets, motion cycles and caption styles live in the project's shared folders and are imported, not rebuilt or copied from another video's package.
+- Reuse is the default, not a limit. When a shot needs a motion the library does not have, build a new one. Do not bend an unsuitable existing cycle to fit, and do not write the motion as one-off code inside the video's package. A new motion is built in the project's animation library, checked and approved on its own (key poses, then a review clip the user watches), and only then used in the shot. The shot list names the new motions a video needs so they can be built before the shots that depend on them.
 - When a later stage forces a change to an earlier one (a line that cannot be staged, for example), go back, change the earlier artifact, and get that change approved.
 
 ## Checks by stage
@@ -57,10 +59,10 @@ Each stage has its own checks. Before asking for approval, run them, report each
 | --- | --- |
 | 1 Script | Fixed lines kept word for word; word count and estimate reported; the wording is the final text |
 | 2 Narration | Made with the shared tool and the project voice (or a declared override); matches the approved script; measured pace and length reported against the target; no dead air; delivery suits each line (the user listens) |
-| 3 Shot list | Built from the measured timings; contiguous frame ranges and the right total; minimum holds; every narration line has a visible action; continuity written and consistent |
+| 3 Shot list | Built from the measured timings; contiguous frame ranges and the right total; minimum holds; every narration line has a visible action; continuity written and consistent; a motion plan for every moving shot, with travel that fits the set and the time |
 | 4 Look frame | Matches the project direction; shared defaults (outline, suit, text style) applied; brightness and saturation targets set from it |
 | 5 Shot stills | One line per shot on what the viewer sees; subject and head in frame; text clear of faces, hands, equipment and safe zones; gear, coverage and planned contacts right at the still; no empty void; brightness and saturation within targets |
-| 6 Motion check | Rig and contact rules hold over time; no interpenetration; approved cycles used; actions land on their words; text stays clear as the subject moves |
+| 6 Motion check | Every moving shot watched as a clip; no sliding feet, hands or wheels; travel matches the cycle; bodies bend through the joints and keep a support; falls follow gravity; props move with what holds them; every action in the shot list is built; rig and contact rules hold over time; library motions used and approved; actions land on their words; text stays clear as the subject moves |
 | 7 Full render | Frame count, format and cuts match the shot list; speech under every caption and no orphan captions; loudness and music; per-shot brightness and saturation; end-card motion; the approved narration is in the mix; report, contact sheet and handoff delivered |
 
 ## Rules for agents
@@ -69,6 +71,8 @@ Each stage has its own checks. Before asking for approval, run them, report each
 
 - Before reporting a visual result, open the rendered still and describe what is in it, including anything that looks wrong. "It rendered without errors" is not a visual result.
 - Compare new stills against the approved look frame. Report differences.
+- A check measures the output, not the source. Finding a function name in the code, or a setting in a file, does not show that the picture is right. A motion check is passed by positions measured from the posed scene or by frames that were opened and described.
+- Motion is judged from consecutive frames or a clip. A still, or a strip of widely spaced stills, cannot pass a motion check.
 - A check that could not be run is reported as "not verified", with the reason. For anything the viewer will see, "not verified" blocks the next stage in the same way a failure does. "Pending" is not a pass.
 
 ### Fix causes, not symptoms
@@ -94,6 +98,7 @@ A video's numbered package holds, as they come to exist:
 - `BRIEF.md`: the user's brief.
 - The narration script (stage 1), its generated audio and measurement file (stage 2), then the shot list built from them (stage 3).
 - `look-frame.png` (stage 4) and the latest shot-still contact sheet (stage 5).
+- The motion-check clips, frame strips and measurements (stage 6).
 - The film source, one current export, its contact sheet and its QC report (stage 7).
 - `STATUS-HANDOFF.md`: current state only.
 

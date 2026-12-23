@@ -38,9 +38,10 @@ Rows marked **New** were added when the checks were regrouped by stage (2026-12-
 |---|---|---|
 | Built from locked timings | Measure | Every shot's start and end come from the measured narration, not from an estimate. Total frames equal the narration length at the frame rate. **New** |
 | Frame count and ranges | Measure | Shots are contiguous and frame-accurate; the total is exactly the shot-list total. |
-| Minimum hold | Measure | No shot is shorter than its minimum hold (Video 004 uses 36 frames), and a shot whose action needs more room than its words allow says so in the shot list. **New** |
+| Minimum hold | Measure | No shot is shorter than its minimum hold (Video 004 used 36 frames on its first timeline; on narration v3 the user set 27 frames on 2026-12-24, with one action in any shot under 36), and a shot whose action needs more room than its words allow says so in the shot list. **New** |
 | Each line has a visible action | Look | Every line of narration has an action, consequence or change of scene that the viewer can see. **New** |
 | Continuity table | Measure | Write `continuity.json`: for every shot, the set (location), each character's gear (cap, goggles, helmet, sunglasses, shoes, bib) and their position (lane / side). The check fails if gear changes between two shots without a shot that shows the change; if a set appears out of race order (for example the run track during T1); or if Kai's side (left or right of Mara) flips between consecutive shots without a planned crossing. |
+| Motion plan | Look | Every shot with movement names its library motion (or says a new one is needed), the distance and speed the subject travels, whether the camera travels with it, and each contact with its frame. The travel fits the set and the shot's length at the motion's speed; if it does not, the shot is restaged or a slower motion variant is planned. New motions are listed so they can be built and approved first. **Motion** |
 | Captions planned | Look | Caption timing follows the narration phrases; any shot that needs a raised caption (to keep a subject clear) says so. **New** |
 
 ## 4. Look frame
@@ -88,7 +89,38 @@ One still per shot at its midpoint, plus a second still for any shot whose actio
 
 ## 6. Motion check
 
-Low-resolution clips of only the shots with difficult action or timing.
+Animation is the heart of the film, so this is the most thorough stage. It covers **every shot in which anything moves**, not a sample. The rules behind these checks are in [`animations/MOTION-STANDARDS.md`](animations/MOTION-STANDARDS.md).
+
+What is produced for each moving shot, before approval:
+
+- a low-resolution clip at real speed, with the narration under it;
+- a frame strip: every second frame across at least one full cycle for runs, swims and rides, and every frame across a contact, fall, sit or stand;
+- the measurements below, taken from the posed scene on every frame of the shot (world positions of feet, hands, pelvis, wheels and props), written to `qc/motion-metrics-<version>.json`;
+- one line per shot on what the motion looks like in the strip and anything odd.
+
+A "Measure" row with no script yet is done by eye on the frame strip against a fixed thing in the picture (a ground marking, a post, the horizon) and written down. A check that passes because a function name or setting appears in the source is not a check. The user watches the clips; this stage is not approved from stills or strips alone.
+
+Rows marked **Motion** were added on 2026-12-24 after the review of the Video 004 test render; they have no automation yet.
+
+**Movement and physics**
+
+| Check | Type | Rule |
+|---|---|---|
+| Every moving shot covered | Look | Each shot with movement has its clip, strip and one-line note. A shot left out is "not verified". **Motion** |
+| No foot slide | Measure | While a foot is in stance, its sole stays on one world point: at most 1 cm of horizontal slip per frame and 3 cm over the stance. **Motion** |
+| Travel matches the cycle | Measure | The root's speed over the ground is within 10% of the motion's design speed times its playback rate (the approved run: 2.43 m/s at 172 steps per minute). If the subject holds its place on screen, the camera travels and ground markings and props pass through frame at that speed. Legs cycling against a still background fail. **Motion** |
+| Wheels roll | Measure | Each wheel turns by distance travelled divided by its radius, within 10%. A bike that moves with still wheels, or the reverse, fails. Cranks and feet turn together. **Motion** |
+| Held props move with the holder | Measure | A bike, towel, phone or tape that a character holds or pushes keeps a constant offset from the hand (± 2 cm) and moves at the character's speed. **Motion** |
+| No rigid pivots | Look | A character changes posture through hips, knees, spine and arms. Rotating, lifting or sliding a whole character as one stiff piece (to fall, lie down, stand up or turn) fails. **Motion** |
+| Supported weight | Look | On every frame something visible holds the body up, and the pelvis is over or between the supports, except in a fall or a flight phase. No hovering above the ground, seat or water. **Motion** |
+| Gravity | Measure | Anything in the air accelerates downward at the video's stated gravity. A fall from standing takes about 10 to 14 frames at 24 fps and has a cause, a landing and a settle. **Motion** |
+| Anticipation and settle | Look | Each action beat has a wind-up and a settle. No hold is fully frozen for more than 12 frames. **Motion** |
+| Cause before effect | Look | Tape breaks, splashes, bubbles and scattering pieces start on the frame of the contact that causes them, at the place of contact. **Motion** |
+| The shot list's action is built | Look | Every action the shot list names for the shot is visible in the clip. A missing action is reported and either built or removed from the shot list with the user's approval. **Motion** |
+| Swim | Measure | Swimmer's torso centre within ±0.15 m of the water plane, with part of the torso and head below the surface; bubbles only below the water plane. The body rolls with the stroke and moves forward by the motion's stated distance per stroke; the surface reacts at hand entry. |
+| Library motions | Measure | Each motion in the shot is a library motion listed as approved in the motion standards' catalogue, compared per frame against its approved clip (bone angles), not by looking for its name in the source. A one-off or unapproved motion is reported. |
+
+**Rig, contact and timing**
 
 | Check | Type | Rule |
 |---|---|---|
@@ -97,15 +129,13 @@ Low-resolution clips of only the shots with difficult action or timing.
 | Body interpenetration | Measure | Capsule per limb segment for every character; no capsule of one character overlaps another character's capsules, or the other bike, by more than 5 mm. |
 | Planned contacts over time | Measure | The contact rules from stage 5 hold across the contact frames, not only at the still. |
 | Riding pose | Measure | Both hands within 3 cm of their grip points and both feet on pedals on every frame except planned dismounts. |
-| Swim | Measure | Swimmer's torso centre within ±0.15 m of the water plane; bubbles only below the water plane. |
 | Finish | Measure | Tape height 1.1–1.3 m; tape splits on contact; root advances past the line. |
-| Approved cycles | Measure | Swim, run and bike cycles are the approved versions (hash or per-frame bone comparison against the approved clip). |
 | Action lands on the words | Look | Each gag or action beat lands on its narration phrase and has room to read. **New** |
 | Text over motion | Look | Captions and cards stay clear of faces, hands, equipment and contact points as the subject moves. **New** |
 
 ## 7. Full render
 
-Write these as a script (`qc/run-qc.mjs`) that runs on the scene and on the final MP4. Deliver `qc/qc-report.json` and `qc/qc-contact.png` (2 fps, labelled) with every render. **A render with any FAIL is not delivered.**
+A full render is made only after stage 6 is approved. Write these as a script (`qc/run-qc.mjs`) that runs on the scene and on the final MP4. Deliver `qc/qc-report.json` and `qc/qc-contact.png` (2 fps, labelled) with every render. **A render with any FAIL is not delivered.**
 
 | Check | Type | Rule |
 |---|---|---|
