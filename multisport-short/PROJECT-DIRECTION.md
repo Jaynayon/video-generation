@@ -46,7 +46,7 @@ visual:
     treatment: 'Thin dark ink rim on visible athletes and bicycle meshes; no outline on scenery.'
     status: preferred
   shoulder_profile:
-    treatment: 'Slightly broader athletic shoulders, using the Video 003 Gate 2 shoulder widening as the candidate reference.'
+    treatment: 'Slightly broader athletic shoulders, using the Video 003 shoulder widening (its look and model work, stages 4 to 6) as the candidate reference.'
     status: proposed
   status: current
 voice_over:
@@ -120,7 +120,7 @@ The `proposed_travelling_camera` block in the settings lists the rules. Three th
 
 Keep Mara recognizable and stage believable athletic motion. Use the warm clay look and established palette with restrained, detailed environments. Set default hair to neutral near-black (`#171411`) so it reads as natural black under clay lighting. Use the TriScript uniform trisuit (`triscript-uniform`) as the default; the original white and ink suit (`race-white-ink`), teal and coral suit (`teal-coral`), and Video 003 Mara and Kai colorways (`video-003-mara`, `video-003-kai`) remain available as presets. Apply the shared dark ink rim to visible athletes and bicycle meshes, while keeping scenery unoutlined.
 
-The broader shoulder profile is proposed, not yet the approved model default. Candidate v1 mirrors the small shoulder width edits from Video 003's Gate 2 Kai model without applying Kai's separate 1.05 height scale. Keep the approved Mara GLB in use until the user reviews and approves the candidate. If approved, update the shared generator and default model reference so new characters inherit the same profile.
+The broader shoulder profile is proposed, not yet the approved model default. Candidate v1 mirrors the small shoulder width edits from Video 003's Kai model (its look and model work, stages 4 to 6) without applying Kai's separate 1.05 height scale. Keep the approved Mara GLB in use until the user reviews and approves the candidate. If approved, update the shared generator and default model reference so new characters inherit the same profile.
 
 The recent YouTube story and Facebook reel inform the directing choices: the story uses scene changes and framing to carry the narrative, while the reel visualizes claims through specific actions and close details. Keep our own art direction and original character designs.
 

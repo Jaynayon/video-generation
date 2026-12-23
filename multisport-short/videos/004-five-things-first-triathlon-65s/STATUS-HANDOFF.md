@@ -1,4 +1,4 @@
-# Short #2 — Gate 3 status handoff
+# Short #2 — status handoff
 
 > **Narration v3, 2026-12-24 (latest; **stage 2 narration approved by the user on 2026-12-24**, and this delivery is the project standard; not yet used by the film, so the shot list (stage 3) is next): tighter and more varied than v2, at the user's request ("too much dead air", "monotonous").** Wording is the approved script; only punctuation changed (statements that carry energy end in "!"). `narration.json` is the v3 script (v2's is kept as `narration-v2-script.json`); outputs `narration-measurements-v3.json`, `voice-lines-v3/`, Git-ignored `narration-v3-24k.wav`. Changes: Kokoro's leading and trailing silence is trimmed in the shared module, line gaps are 0.1 s, gag pauses are 0.2 to 0.3 s, and each line or phrase has its own speed (0.75 to 1.3) to carry the emotion. *Measured:* 44.7 s long (v2 61.8 s); silence 20% of the audio (v2 48%); pauses of 0.2 s or more: 17 totalling 4.6 s, longest 0.42 s (v2: 27, 27.2 s, 1.2 s); 224 words per minute; the project target is now 220 (it was 200 when this was measured, so the run reported `within_target: false`; against 220 it is within 10%). *Not improved by the measure used:* a rough pitch-variation check is unchanged (about 4 semitones deviation, 10.5 st range, v2 and v3). *Heard:* the user listened and found it much better than v2. *Not verified:* clipped word edges from the silence trim (not reported by the user), and a regeneration under the new 220 target. The shot list, captions and film still use the 65.4 s v1 timeline.
 
@@ -144,7 +144,7 @@
 
 **Current gate:** stage 4, shot stills awaiting approval (see the note at the top). No v4 render exists; the v4 statements below are out of date. The approved shot map is 1,570 frames at 24 fps (65.417 s), with 22 shots. The full render is in the numbered `videos/004-...` package; the legacy `shorts/02-first-tri/` files remain preserved.
 
-## Gate 3 outputs
+## Full render outputs (stage 7)
 
 - Current full film: `first-tri-v4.mp4` — rendering; QC has not run
 - Current 1 fps, shot-start and 2 fps contact sheets — pending v4 render completion
@@ -155,7 +155,7 @@ The v4 48-frame renderer preflight completed without browser or encoder errors. 
 
 V1 was rendered and retained for review. Its contact sheet showed the transition overhead obscured Mara, the zip was hidden from the W2/W4 camera, and the finish tape did not visibly break. V2 added the rear zip angle and split finish tape. V3 added shot-specific grading and a lower X1 camera; its QC report has 22 passes, 1 failed look check, 10 pending checks and 2 not applicable checks. V3 measured H1 at 0.46 luminance / 0.57 saturation; P1 0.49/0.54, P2 0.48/0.54, P4 0.49/0.54, W2 0.48/0.54, W4 0.49/0.54, and X3 0.47/0.47. The v4 grade tightens these values, and its caption is raised above Mara in X1. V4 also stages Mara sitting with the phone in hand and Kai's facepalm.
 
-## Gate 1 timing carried forward
+## Timing from the earlier shot list (stage 3, superseded)
 
 The exact narration and word order are unchanged. Speech rate uses measured generated line duration; the hook is allowed up to 3.2 words/s. All between-line gaps are at least six frames; number-card lines have eight frames before the spoken number. The user-approved 65.417-second extension is within the 68-second ceiling.
 
@@ -211,16 +211,16 @@ Ranges use `[start, end)`; end frame is exclusive. The new ranges are the source
 | B1 | 1392–1464 | 1431–1467 |
 | B2 | 1464–1536 | 1467–1570 |
 
-## Gate 2 source and evidence
+## Look, stills and motion evidence (stages 4 to 6)
 
-- Gate 2 v6 remains the test baseline; the swim crowd review v8 is the current swim recovery wrist update.
-- The Gate 3 swim uses the shared 48-frame cycle, with its recovery hand aligned to the forearm on entry.
+- The v6 look and QC baseline remains the test baseline; the swim crowd review v8 is the current swim recovery wrist update.
+- The film's swim uses the shared 48-frame cycle, with its recovery hand aligned to the forearm on entry.
 - W1 uses suit coverage torso 0, arms 0, left leg 0.4 and right leg 1. W4 peels torso/arm coverage over 30 frames while keeping both legs covered.
 - W2 targets a 28 mm zip-cord miss; W4 targets a 12 mm grip. The final render records world-space hand-to-cord distance every frame.
-- R2 uses the Gate 2 26-piece gravity release and the original Heavy/Wobbly/Wrong voice starts. F3 uses the half-speed run phase.
+- R2 uses the 26-piece gravity release and the original Heavy/Wobbly/Wrong voice starts. F3 uses the half-speed run phase.
 - `characters/seamless-mara.glb` and its generator are unchanged. New shot-specific files are package-local.
 
-## Gate 3 QC and visual review
+## Full render QC and visual review (stage 7)
 
 V4 QC is pending. V3's full-resolution file and labelled contact sheets are preserved. Its failed check is the per-shot brightness/saturation range; v4 measures every decoded frame at 270×480 with Rec.709 sRGB luminance and HSV saturation. V3's B1 card-stop window included sound energy, so v4 mutes the complete 12-frame lead-in before the card wipe.
 

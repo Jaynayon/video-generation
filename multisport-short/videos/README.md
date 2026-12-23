@@ -14,8 +14,8 @@ Keep the ID stable once assigned. Use the next zero-padded number for new videos
 | --- | --- | --- | --- |
 | `001` | What Is a Triathlon? (45 seconds) | Preserved original export | [`001-what-is-a-triathlon-45s/SPEC.md`](001-what-is-a-triathlon-45s/SPEC.md) |
 | `002` | What Is a Triathlon? Directed revision (45 seconds) | Rendered review export | [`002-what-is-a-triathlon-directed-45s/SPEC.md`](002-what-is-a-triathlon-directed-45s/SPEC.md) |
-| `003` | Life in Three Paces (32 seconds) | Gate 3 render complete; 14/14 acceptance checks pass | [`003-life-in-three-paces-32s/SPEC.md`](003-life-in-three-paces-32s/SPEC.md) |
-| `004` | Five Things Before Your First Triathlon (65 seconds) | Gate 3 v3 rendered, QC failed one look check; v4 not rendered | [`004-five-things-first-triathlon-65s/SPEC.md`](004-five-things-first-triathlon-65s/SPEC.md) |
+| `003` | Life in Three Paces (32 seconds) | Full render (stage 7) complete; 14/14 acceptance checks pass | [`003-life-in-three-paces-32s/SPEC.md`](003-life-in-three-paces-32s/SPEC.md) |
+| `004` | Five Things Before Your First Triathlon (65 seconds) | Full render (stage 7) v3 rendered, QC failed one look check; v4 not rendered | [`004-five-things-first-triathlon-65s/SPEC.md`](004-five-things-first-triathlon-65s/SPEC.md) |
 
 Shared character models and wardrobe stay in `characters/`. Reusable running, swimming and cycling animation code and studies live in `animations/`. Video packages reference those shared sources; each package keeps its own shot choreography and deliverable assets. Private reference footage remains under `teardown/`.
 

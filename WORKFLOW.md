@@ -27,15 +27,15 @@ A link to a reference video is not usable on its own. Ask for stills with notes.
 
 Each stage ends with something the user can look at and an explicit approval. Do not start a stage until the one before it is approved. Approval of one stage is not approval of the next.
 
-| # | Stage | What the agent produces | What the user approves | Older gate name |
-| --- | --- | --- | --- | --- |
-| 1 | Script | The narration as plain text, with a word count and an estimated duration against the project's words-per-minute target. The estimate is a guide only | The words. Approval locks the wording | Gate 1 |
-| 2 | Narration | The audio generated from the approved script with the shared narration module: measured per-line and per-phrase timings, the measured pace and total length against the project target, and a note of any staged pauses | How it sounds. The user listens. Approval locks the audio and its timings | Gate 1 |
-| 3 | Shot list | One table row per shot, built from the locked timings: what we see, what the subject does, camera, caption, start and end taken from the audio, and any minimum hold the action needs | That each line of narration has a visible action and fits its time | Gate 1 |
-| 4 | Look frame | One still from one representative shot: final colour, lighting, character, caption style | The look. This becomes the visual standard for the video | Gate 2 |
-| 5 | Shot stills | A contact sheet with one still per shot at its midpoint, plus a second still for any shot whose action changes | Framing and staging of every shot. The user marks shots to fix; only those are redone | Gate 2 |
-| 6 | Motion check | Low-resolution clips of only the shots with difficult action or timing | That the action reads | Gate 2 |
-| 7 | Full render | The final export, its contact sheet and the QC report | The video | Gate 3 |
+| # | Stage | What the agent produces | What the user approves |
+| --- | --- | --- | --- |
+| 1 | Script | The narration as plain text, with a word count and an estimated duration against the project's words-per-minute target. The estimate is a guide only | The words. Approval locks the wording |
+| 2 | Narration | The audio generated from the approved script with the shared narration module: measured per-line and per-phrase timings, the measured pace and total length against the project target, and a note of any staged pauses | How it sounds. The user listens. Approval locks the audio and its timings |
+| 3 | Shot list | One table row per shot, built from the locked timings: what we see, what the subject does, camera, caption, start and end taken from the audio, and any minimum hold the action needs | That each line of narration has a visible action and fits its time |
+| 4 | Look frame | One still from one representative shot: final colour, lighting, character, caption style | The look. This becomes the visual standard for the video |
+| 5 | Shot stills | A contact sheet with one still per shot at its midpoint, plus a second still for any shot whose action changes | Framing and staging of every shot. The user marks shots to fix; only those are redone |
+| 6 | Motion check | Low-resolution clips of only the shots with difficult action or timing | That the action reads |
+| 7 | Full render | The final export, its contact sheet and the QC report | The video |
 
 Rules for the stages:
 
