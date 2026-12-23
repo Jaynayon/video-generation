@@ -1,5 +1,7 @@
 import '../../render/runtime.js';
 import {captionAt,drawCaption as drawSharedCaption} from '../../render/captions.js';
+import {TEXT_COLORS} from '../../render/text-style.js';
+import {drawHookTitle,drawCardWipe,drawCardSettled,drawChip,drawKeyword,drawPill,drawEndTitle as drawSharedEndTitle} from '../../render/text-graphics.js';
 import {createLook,lightMode,venueSpot,SHOT_LOOK} from './gate3-look.js';
 import {buildVenue} from '../../render/venue.js';
 import {buildBike} from '../../animations/cycling/bikes.js';
@@ -30,7 +32,7 @@ R.renderer.setSize(W,H,false);
 R.renderer.domElement.style.display='none';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),mix=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
-const colors={teal:'#2A9D8F',coral:'#E76F51',gold:'#E9C46A',ink:'#264653',cream:'#FFF4E0',white:'#FFFFFF'};
+const colors=TEXT_COLORS;
 const cssColor=value=>typeof value==='string'?value:'#'+new T.Color(value).getHexString();
 const materialCache=new Map();
 function mat(hex,roughness=.82){if(!materialCache.has(hex))materialCache.set(hex,new T.MeshStandardMaterial({color:new T.Color(hex),roughness}));return materialCache.get(hex);}
@@ -491,36 +493,27 @@ function drawCaption(frame){
 function drawHook(frame){
   const h1=shotlist.shots[0];if(frame<h1.start_frame||frame>=Math.min(h1.start_frame+66,h1.end_frame))return;
   const fade=frame>=h1.start_frame+60?1-(frame-(h1.start_frame+60))/6:1;
-  screen2d.save();screen2d.globalAlpha=clamp(fade,0,1);screen2d.textAlign='center';screen2d.textBaseline='middle';screen2d.lineJoin='round';
-  function line(text,y,font,fill,stroke=6){screen2d.font=font;screen2d.strokeStyle='#264653';screen2d.lineWidth=stroke;screen2d.strokeText(text,W/2,y,800);screen2d.fillStyle=fill;screen2d.fillText(text,W/2,y,800);}
-  line('5 things I wish I knew',285,'600 58px Poppins, "Trebuchet MS", Arial, sans-serif','#fff',5);
-  line('before my first',365,'600 58px Poppins, "Trebuchet MS", Arial, sans-serif','#fff',5);
-  const breathe=1+.015*Math.sin(frame*Math.PI/12);screen2d.translate(W/2,485);screen2d.scale(breathe,breathe);screen2d.textAlign='center';screen2d.font='bold 150px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.strokeStyle=colors.ink;screen2d.lineWidth=10;screen2d.strokeText('TRIATHLON',0,0,800);screen2d.fillStyle=colors.coral;screen2d.fillText('TRIATHLON',0,0,800);screen2d.restore();
+  drawHookTitle(screen2d,{intro:['5 things I wish I knew','before my first'],title:'TRIATHLON',frame,alpha:fade});
 }
 function drawNumberCard(shot,frame){
   const age=frame-shot.start_frame;if(age<0)return;
   const num=shot.id==='P1'?1:shot.id==='W1'?2:shot.id==='X1'?3:shot.id==='R1'?4:shot.id==='F1'?5:null;
   if(!num)return;
   const title={1:'THE SWIM START',2:'THE WETSUIT',3:'TRANSITION',4:'THE FIRST RUN',5:'THE FINISH'}[num],color=[C.teal,C.coral,C.gold,C.coral,C.teal][num-1];
-  screen2d.save();screen2d.lineJoin='round';
-  const wipe=smooth(Math.min(age,8)/8),x0=W*(1-wipe),cardAlpha=age>=36?1-(age-36)/6:1;
-  if(age<8){screen2d.save();screen2d.beginPath();screen2d.rect(x0,0,W-x0,H);screen2d.clip();screen2d.textAlign='center';screen2d.textBaseline='middle';screen2d.font='bold 520px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.lineWidth=14;screen2d.strokeStyle=colors.ink;screen2d.fillStyle=colors.cream;screen2d.strokeText(String(num),W/2,H*.47);screen2d.fillText(String(num),W/2,H*.47);screen2d.restore();}
-  if(age>=8){const settle=smooth((age-8)/6),scale=mix(2.2,1,settle);screen2d.save();screen2d.translate(90,260);screen2d.scale(scale,scale);screen2d.textAlign='left';screen2d.textBaseline='top';screen2d.font='bold 180px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.lineWidth=14;screen2d.strokeStyle=colors.ink;screen2d.fillStyle=colors.cream;screen2d.strokeText(String(num),0,0);screen2d.fillText(String(num),0,0);if(age<42){screen2d.globalAlpha=clamp(cardAlpha,0,1);screen2d.translate(205,58);screen2d.font='bold 72px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.lineWidth=8;screen2d.strokeStyle=colors.ink;screen2d.strokeText(title,0,0,520);screen2d.fillStyle=cssColor(color);screen2d.fillText(title,0,0,520);}screen2d.restore();}
-  screen2d.restore();
+  const wipe=smooth(Math.min(age,8)/8),cardAlpha=age>=36?1-(age-36)/6:1;
+  if(age<8)drawCardWipe(screen2d,{text:String(num),wipe});
+  if(age>=8){const settle=smooth((age-8)/6),scale=mix(2.2,1,settle);drawCardSettled(screen2d,{text:String(num),scale,title:age<42?{text:title,color:cssColor(color),alpha:cardAlpha}:undefined});}
 }
 function drawProgress(frame){
   const sections=[['P1','W1',1],['W1','X1',2],['X1','R1',3],['R1','F1',4],['F1','B1',5]];let active=0,activeStart=0;
   for(const [a,b,n]of sections){const start=shotlist.shots.find(s=>s.id===a).start_frame,end=shotlist.shots.find(s=>s.id===b).start_frame;if(frame>=start&&frame<end){active=n;activeStart=start;break;}}
-  if(!active)return;const age=frame-activeStart,pop=age<6?mix(1,1.2,smooth(age/6)):age<12?mix(1.2,1,smooth((age-6)/6)):1,value=`${active}/5`;screen2d.save();screen2d.translate(888,287);screen2d.scale(pop,pop);screen2d.font='600 34px Poppins, "Trebuchet MS", Arial, sans-serif';const w=104;screen2d.fillStyle='rgba(38,70,83,.92)';screen2d.beginPath();screen2d.roundRect(-w/2,-27,w,54,27);screen2d.fill();screen2d.fillStyle=colors.cream;screen2d.textAlign='center';screen2d.textBaseline='middle';screen2d.fillText(value,0,0);screen2d.restore();
+  if(!active)return;const age=frame-activeStart,pop=age<6?mix(1,1.2,smooth(age/6)):age<12?mix(1.2,1,smooth((age-6)/6)):1;
+  drawChip(screen2d,{text:`${active}/5`,pop});
 }
 function popText(text,start,end,color,frame,{keyword=false}={}){
   if(frame<start||frame>=end)return;
-  const age=frame-start,enter=clamp(age/5,0,1),scale=age<5?mix(0,1.15,smooth(enter)):age<10?mix(1.15,1,smooth((age-5)/5)):1;
-  screen2d.save();screen2d.globalAlpha=frame>end-6?Math.max(0,(end-frame)/6):1;screen2d.translate(keyword?90:W/2,keyword?310:1470);screen2d.scale(scale,scale);screen2d.textAlign=keyword?'left':'center';screen2d.textBaseline='middle';
-  if(keyword){// Ink outline so gold and cream words read against the sky; 720 px keeps the word clear of the counter pill.
-    screen2d.lineJoin='round';screen2d.font='bold 120px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.strokeStyle=colors.ink;screen2d.lineWidth=12;screen2d.strokeText(text,0,30,720);screen2d.fillStyle=cssColor(color);screen2d.fillText(text,0,30,720);}
-  else{screen2d.font='600 38px Poppins, "Trebuchet MS", Arial, sans-serif';const m=screen2d.measureText(text),w=m.width+56;screen2d.fillStyle='rgba(38,70,83,.92)';screen2d.strokeStyle=colors.cream;screen2d.lineWidth=3;screen2d.beginPath();screen2d.roundRect(-w/2,-32,w,64,32);screen2d.fill();screen2d.stroke();screen2d.fillStyle=colors.cream;screen2d.fillText(text,0,1);}
-  screen2d.restore();
+  const age=frame-start,enter=clamp(age/5,0,1),scale=age<5?mix(0,1.15,smooth(enter)):age<10?mix(1.15,1,smooth((age-5)/5)):1,alpha=frame>end-6?Math.max(0,(end-frame)/6):1;
+  if(keyword)drawKeyword(screen2d,{text,color:cssColor(color),scale,alpha});else drawPill(screen2d,{text,scale,alpha});
 }
 function drawPops(shot,frame){
   const s=shotlist.shots.find(x=>x.id===shot.id),lineId=s.line_id;
@@ -534,15 +527,15 @@ function drawPops(shot,frame){
 function drawBonusCard(frame){
   const six=wordChunk('B1',1);if(!six)return;
   const start=six.start_frame-8,age=frame-start;if(age<0||age>42)return;
-  const wipe=smooth(Math.min(age,8)/8);screen2d.save();screen2d.lineJoin='round';
-  if(age<8){screen2d.save();screen2d.beginPath();screen2d.rect(W*(1-wipe),0,W,H);screen2d.clip();screen2d.textAlign='center';screen2d.textBaseline='middle';screen2d.font='bold 520px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.lineWidth=14;screen2d.strokeStyle=cssColor(C.ink);screen2d.fillStyle=cssColor(C.gold);screen2d.strokeText('6?',W/2,H*.47);screen2d.fillText('6?',W/2,H*.47);screen2d.restore();}
-  else{const scale=mix(2.2,1,smooth((age-8)/6));screen2d.save();screen2d.translate(90,260);screen2d.scale(scale,scale);screen2d.textAlign='left';screen2d.textBaseline='top';screen2d.font='bold 180px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.lineWidth=14;screen2d.strokeStyle=cssColor(C.ink);screen2d.fillStyle=cssColor(C.gold);screen2d.strokeText('6?',0,0);screen2d.fillText('6?',0,0);screen2d.restore();for(let i=0;i<6;i++){const a=i*Math.PI/3,r=34+8*Math.sin(frame*.4);screen2d.fillStyle=cssColor(C.gold);screen2d.beginPath();screen2d.arc(W/2+Math.cos(a)*r,350+Math.sin(a)*r,5,0,Math.PI*2);screen2d.fill();}}
-  screen2d.restore();
+  const wipe=smooth(Math.min(age,8)/8),gold=cssColor(C.gold);
+  if(age<8)drawCardWipe(screen2d,{text:'6?',fill:gold,wipe});
+  else{const scale=mix(2.2,1,smooth((age-8)/6));drawCardSettled(screen2d,{text:'6?',fill:gold,scale});
+    screen2d.save();screen2d.lineJoin='round';for(let i=0;i<6;i++){const a=i*Math.PI/3,r=34+8*Math.sin(frame*.4);screen2d.fillStyle=gold;screen2d.beginPath();screen2d.arc(W/2+Math.cos(a)*r,350+Math.sin(a)*r,5,0,Math.PI*2);screen2d.fill();}screen2d.restore();}
 }
 function drawEndTitle(shot,frame){
-  const line=wordChunk('B2',2),start=shot.end_frame-42;if(frame<start)return;
+  const start=shot.end_frame-42;if(frame<start)return;
   const age=frame-start,alpha=smooth(age/8),scale=mix(1.06,1,smooth(age/12));
-  screen2d.save();screen2d.globalAlpha=alpha;screen2d.translate(W/2,400);screen2d.scale(scale,scale);screen2d.textAlign='center';screen2d.textBaseline='middle';screen2d.font='bold 96px Fredoka, "Trebuchet MS", Arial, sans-serif';screen2d.lineJoin='round';screen2d.lineWidth=8;screen2d.strokeStyle=cssColor(C.ink);screen2d.fillStyle=cssColor(C.cream);screen2d.strokeText('5 THINGS I WISH I KNEW',0,-40,800);screen2d.fillText('5 THINGS I WISH I KNEW',0,-40,800);screen2d.font='600 48px Poppins, "Trebuchet MS", Arial, sans-serif';screen2d.shadowColor='rgba(0,0,0,.35)';screen2d.shadowBlur=8;screen2d.fillStyle='#fff';screen2d.fillText('(and 1 I didn’t see coming)',0,40,800);screen2d.restore();
+  drawSharedEndTitle(screen2d,{title:'5 THINGS I WISH I KNEW',subtitle:'(and 1 I didn’t see coming)',alpha,scale});
 }
 const contexts=new Map();
 for(const shot of shotlist.shots)contexts.set(shot.id,setupShot(shot));

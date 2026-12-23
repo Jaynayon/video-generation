@@ -66,11 +66,10 @@ audio:
 captions:
   placement: 'Lower safe area'
   style: 'Short, high-contrast phrases; emphasize key action words when helpful.'
-  shared_module: 'render/captions.js (CAPTION_STYLE, captionAt, drawCaption); values below are for a 1080 x 1920 frame'
-  look: 'White text, 10 px ink (#264653) outline, soft drop shadow; taken from Video 004'
-  font: '600 64px Poppins, falling back to Trebuchet MS, then Arial'
-  position: 'Centred horizontally, vertical centre at y = 1330; a shot may override y to keep the subject clear'
-  entrance: 'Grows from 92% to full size over 3 frames'
+  source_of_truth: 'render/text-style.js holds every number (fonts, sizes, colours, outlines, positions, entrances) for captions and for titles, number cards, chips, keywords, pills and end titles. render/captions.js and render/text-graphics.js draw them. Change the look there, not in a video, and it follows in every video that draws through them.'
+  look: 'Captions: white text with a thick ink outline and soft drop shadow, centred in the lower third, a small pop on entrance. Titles and cards: Fredoka display type with ink outlines in the project palette; chips and pills in Poppins on ink. Taken from Video 004.'
+  position: 'A shot may override a caption y to keep the subject clear.'
+  scope: 'Video 004 and later videos use the shared text style. Videos 001 to 003 keep their own text and are not migrated.'
   rule: 'Keep faces, hands, sports equipment and contact points unobstructed.'
   status: preferred
 assets:

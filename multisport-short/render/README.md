@@ -10,11 +10,19 @@ Characters wear the project default suit (`DEFAULT_TRISUIT` in `characters/wardr
 
 ## Captions
 
-`captions.js` holds the one caption look for the project: white text with an ink outline in the lower third. `captionAt(lines, frame)` finds the phrase for a frame from the shot list's `narration_lines`, and `drawCaption(ctx, text, {frame, startFrame})` draws it on the film's 2D canvas. Pass `y` to move it for one shot. The values are in `CAPTION_STYLE` and are also recorded in `PROJECT-DIRECTION.md`.
+## On-screen text
+
+`text-style.js` is the one place for every number in the project's on-screen text: palette (`TEXT_COLORS`), font families, and a `TEXT_STYLE` block each for captions, the hook title, number cards, the progress chip, keyword titles, pills and the end title. Change the look there.
+
+`text-graphics.js` draws them on a 2D canvas: `drawHookTitle`, `drawCardWipe`, `drawCardSettled`, `drawChip`, `drawKeyword`, `drawPill`, `drawEndTitle`. A video passes the words, the colour choice and the animation state (alpha, scale, wipe progress); the look comes from the style file. The timing, which shot gets which card, and any decoration stay in the video.
+
+`captions.js` draws the spoken captions: `captionAt(lines, frame)` finds the phrase for a frame from the shot list's `narration_lines`, and `drawCaption(ctx, text, {frame, startFrame})` draws it. Pass `y` to move it for one shot. `CAPTION_STYLE` is `TEXT_STYLE.caption`.
+
+Video 004 uses all of these. Videos 001 to 003 keep their own text and are not migrated.
 
 ## Checking a change here
 
-This file affects every video. After editing it, render the same frames of Videos 003 and 004 before and after and compare them.
+`runtime.js` affects every video that uses it. After editing it, render the same frames of the videos that use it before and after and compare them. After editing `text-style.js`, `text-graphics.js` or `captions.js`, do the same for the text layer: Video 004 is the only user today.
 
 ## Venue (look frame v1 approved 2026-12-23)
 

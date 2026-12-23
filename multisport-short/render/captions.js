@@ -1,23 +1,9 @@
-// Shared caption style for every multisport video, taken from Video 004:
-// white phrase with a thick ink outline and a soft drop shadow, centred in
-// the lower third, with a small pop when each phrase appears.
+// Spoken captions for every multisport video: white phrase with a thick ink outline and a soft
+// drop shadow, centred in the lower third, with a small pop when each phrase appears.
 //
-// Values are for a 1080 x 1920 frame. Record any change to them in the
-// `captions` settings of PROJECT-DIRECTION.md as well.
-export const CAPTION_STYLE = Object.freeze({
-  // Poppins is used when the machine has it; otherwise the next font applies.
-  font: '600 64px Poppins, "Trebuchet MS", Arial, sans-serif',
-  fill: '#fff',
-  outline: '#264653',
-  outlineWidth: 10,
-  shadow: 'rgba(0,0,0,.45)',
-  shadowOffsetY: 4,
-  shadowBlur: 8,
-  y: 1330,          // vertical centre of the phrase
-  maxWidth: 800,    // longer phrases are squeezed to fit
-  popFrames: 3,     // frames over which a new phrase grows in
-  popFrom: .92,     // starting scale of that pop
-});
+// The look lives in render/text-style.js (TEXT_STYLE.caption), next to the other on-screen text.
+import {TEXT_STYLE} from './text-style.js';
+export const CAPTION_STYLE = TEXT_STYLE.caption;
 
 // Returns the phrase to show on a frame, or null.
 // `lines` is the shot list's narration_lines: each line has an id and chunks,
