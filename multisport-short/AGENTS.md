@@ -31,6 +31,8 @@ The workspace root `AGENTS.md` applies here. Start with [`README.md`](README.md)
 
 ## Verification
 
+The quality checks are grouped by workflow stage in [`GUIDELINES-QC.md`](GUIDELINES-QC.md). Run the checks for a stage and report them before asking for that stage's approval.
+
 For a film, the first check is always visual: render one still per shot at its midpoint, open the contact sheet, and write one line per shot on what the viewer sees and anything odd. Do this before any full render and again on the final export. A film page exposes a per-frame render function (for example `window.renderGate3Frame(frame)` in Video 004), so stills can be produced from the page without encoding a video.
 
 Run the following commands from `multisport-short/`.

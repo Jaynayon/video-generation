@@ -49,6 +49,20 @@ Rules for the stages:
 - Reuse approved pieces. Characters, sets, motion cycles and caption styles live in the project's shared folders and are imported, not rebuilt or copied from another video's package.
 - When a later stage forces a change to an earlier one (a line that cannot be staged, for example), go back, change the earlier artifact, and get that change approved.
 
+## Checks by stage
+
+Each stage has its own checks. Before asking for approval, run them, report each result, and list any check not run with the reason. A stage with a failed check, or a "not verified" check on something the viewer sees or hears, is not put forward for approval. The project's checklist, with the rules and how each is checked, is its quality-checks file (multisport: [`multisport-short/GUIDELINES-QC.md`](multisport-short/GUIDELINES-QC.md)).
+
+| Stage | The checks, in short |
+| --- | --- |
+| 1 Script | Fixed lines kept word for word; word count and estimate reported; the wording is the final text |
+| 2 Narration | Made with the shared tool and the project voice (or a declared override); matches the approved script; measured pace and length reported against the target; no dead air; delivery suits each line (the user listens) |
+| 3 Shot list | Built from the measured timings; contiguous frame ranges and the right total; minimum holds; every narration line has a visible action; continuity written and consistent |
+| 4 Look frame | Matches the project direction; shared defaults (outline, suit, text style) applied; brightness and saturation targets set from it |
+| 5 Shot stills | One line per shot on what the viewer sees; subject and head in frame; text clear of faces, hands, equipment and safe zones; gear, coverage and planned contacts right at the still; no empty void; brightness and saturation within targets |
+| 6 Motion check | Rig and contact rules hold over time; no interpenetration; approved cycles used; actions land on their words; text stays clear as the subject moves |
+| 7 Full render | Frame count, format and cuts match the shot list; speech under every caption and no orphan captions; loudness and music; per-shot brightness and saturation; end-card motion; the approved narration is in the mix; report, contact sheet and handoff delivered |
+
 ## Rules for agents
 
 ### Show evidence, not claims
