@@ -9,7 +9,6 @@ Last updated: 2026-12-23.
 - **What it is (2026-12-23):** one connected race venue for every film to shoot inside, replacing the separate flat sets and the repeated hill-and-tree band. Code: `render/venue.js` (`buildVenue(scene)`), with a map of swim bay, beach, transition, road and finish chute along X, the lake behind all of it, a far-shore town and four hazy ridges. Look frame: [`render/venue-look-frame-v1.png`](render/venue-look-frame-v1.png), four views from `render/venue-look.html`. The user approved look frame v1 on 2026-12-23. That approves the look only; putting it into a film is a separate step and has not been asked for.
 - **Applied to Video 004 (2026-12-23):** every shot sits in the venue; review set `videos/004-five-things-first-triathlon-65s/shot-stills-contact-v6.png` (v5 plus a round of fixes), approved by the user on 2026-12-23. Motion check is next. Details and the list of odd things are in that package's `STATUS-HANDOFF.md`. The light setups are now shared in `render/look.js`.
 - **Not verified:** motion; page load time in a film; cast shadows; other light setups (only the morning light was tried, and it is copied into `venue-look.js`; the five setups in Video 004's `gate3-look.js` would need to move into `render/`); swim shots in the water (the look frame shows the swim exit, not a swimmer).
-- **Not committed.**
 
 ## Active work: Video 004, Five Things Before Your First Triathlon
 
