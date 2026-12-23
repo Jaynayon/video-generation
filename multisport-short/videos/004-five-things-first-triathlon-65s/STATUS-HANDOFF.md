@@ -1,6 +1,6 @@
 # Short #2 — status handoff
 
-> **Film moved onto narration v3, 2026-12-24 (latest; ready to re-render once the user approves the shot list, stills and motion check).** At the user's request. The film now runs on `shotlist-v2.json`: 1,096 frames, 45.7 s (narration 44.7 s plus a one-second hold for the end title), 22 shots, with this session's motion work kept. No full-resolution render was made. Nothing is committed.
+> **Film moved onto narration v3, 2026-12-24 (latest; ready to re-render once the user approves the shot list, stills and motion check).** At the user's request. The film now runs on `shotlist-v2.json`: 1,096 frames, 45.7 s (narration 44.7 s plus a one-second hold for the end title), 22 shots, with this session's motion work kept. No full-resolution render was made. Committed and pushed to master on 2026-12-24 at the user's request; the older notes below that say nothing is committed predate that.
 >
 > *User decision:* keep all 22 shots and lower this video's minimum hold from 36 to 27 frames. Shots under 36 frames (P1 34, P2 30, P3 32, W3 27, X3 30) carry one action.
 >
