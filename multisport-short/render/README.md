@@ -15,3 +15,7 @@ Characters wear the project default suit (`DEFAULT_TRISUIT` in `characters/wardr
 ## Checking a change here
 
 This file affects every video. After editing it, render the same frames of Videos 003 and 004 before and after and compare them.
+
+## Venue (look frame v1 approved 2026-12-23)
+
+`venue.js` builds one connected lakeside race venue with `buildVenue(scene)`: swim bay, beach, transition, road and finish chute along X, the lake behind them, a far-shore town and four hazy ridges. The map and coordinates are in the file's header. The camera side (z of 3 to 8) is kept clear. `venue-look.html` renders the look frame, `venue-look-frame-v1.png`; `window.venueLook.sheet()` draws its four views. Video 004 uses it (see `venueSpot` in its `gate3-look.js`). The venue has changed since the look frame was approved (five rack rows, lower arch, matte water), so the frame no longer matches exactly. `look.js` holds the five shared light setups.

@@ -1,6 +1,7 @@
 import '../../render/runtime.js';
 import {captionAt,drawCaption as drawSharedCaption} from '../../render/captions.js';
-import {createLook,lightMode,SHOT_LOOK} from './gate3-look.js';
+import {createLook,lightMode,venueSpot,SHOT_LOOK} from './gate3-look.js';
+import {buildVenue} from '../../render/venue.js';
 import {buildBike} from '../../animations/cycling/bikes.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
@@ -17,7 +18,14 @@ const shotlist=await fetch('/videos/004-five-things-first-triathlon-65s/shotlist
 const narration=await fetch('/videos/004-five-things-first-triathlon-65s/narration-script.json').then(r=>r.json());
 const lineMap=new Map(shotlist.narration_lines.map(x=>[x.id,x]));
 const specMap=new Map(narration.lines.map(x=>[x.id,x]));
-const look=createLook(R); // chapter light, sky and background depth (gate3-look.js)
+const look=createLook(R); // chapter light, sky and haze (render/look.js)
+// One shared lakeside venue. It is a single object, moved into whichever shot is being drawn (useVenue).
+const venue=buildVenue(new T.Group());
+function useVenue(ctx){
+  const {at,lift,ownWater}=ctx.venueSpot;
+  if(venue.group.parent!==ctx.scene)ctx.scene.add(venue.group);
+  venue.group.position.set(-at[0],lift,-at[1]);venue.water.visible=!ownWater;
+}
 R.renderer.setSize(W,H,false);
 R.renderer.domElement.style.display='none';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),mix=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -28,14 +36,6 @@ const materialCache=new Map();
 function mat(hex,roughness=.82){if(!materialCache.has(hex))materialCache.set(hex,new T.MeshStandardMaterial({color:new T.Color(hex),roughness}));return materialCache.get(hex);}
 function addBox(ctx,color,pos,scale,rot=[0,0,0]){return R.addMesh(ctx.scene,new T.BoxGeometry(1,1,1),mat(color),pos,scale,rot);}
 function addPlane(ctx,color,pos,size,opacity=1){return R.addMesh(ctx.scene,new T.PlaneGeometry(size[0],size[1]),new T.MeshStandardMaterial({color,roughness:.9,transparent:opacity<1,opacity,side:T.DoubleSide}),pos,[1,1,1],[-Math.PI/2,0,0]);}
-function addSky(ctx){
-  R.ellipse(ctx.scene,0xffd779,[-3.3,3.5,-6],[.43,.43,.43]); // a sphere, so the sun stays round from every camera angle
-  for(let i=0;i<5;i++){
-    const x=-4.4+i*2.1,y=2.75+(i%2)*.42,z=-5.2-(i%3)*.15;
-    // Clouds keep their own material per scene so the chapter light can tint them.
-    for(const [dx,dy,s] of [[0,0,.36],[.27,.04,.31],[-.26,.02,.27]]){const cloud=R.ellipse(ctx.scene,0xf8fbf5,[x+dx,y+dy,z],[s,s*.42,.16]);cloud.material=cloud.material.clone();(ctx.lookClouds??=[]).push(cloud);}
-  }
-}
 function addForeground(ctx,id){
   const mats=[mat(0x587f68),mat(0x7da37d),mat(0x9bb787)];
   const z=id.startsWith('H')||id.startsWith('P')||id.startsWith('W')?1.6:1.9;
@@ -48,37 +48,31 @@ function addForeground(ctx,id){
 }
 function addBeach(ctx,{water=false,grass=false,level=.68}={}){
   // level is the height of the water surface: .68 for swimming, low for the shallows Mara runs out through.
-  R.ground(ctx.scene,{color:grass?0x82a679:0xe8cf9a,size:18});addSky(ctx);
+  if(water)R.ground(ctx.scene,{color:0xe8cf9a,size:700}); // sand under the water; on land the venue is the ground
   if(water){
-    const surface=new T.Mesh(new T.PlaneGeometry(22,18),new T.MeshBasicMaterial({color:0x2ba9ad,transparent:true,opacity:.92,side:T.DoubleSide,depthWrite:false}));
+    const surface=new T.Mesh(new T.PlaneGeometry(700,520),new T.MeshBasicMaterial({color:0x2ba9ad,transparent:true,opacity:.92,side:T.DoubleSide,depthWrite:false}));
     surface.rotation.x=-Math.PI/2;surface.position.set(0,level,-.5);surface.name='WaterSurface';ctx.scene.add(surface);
     for(let i=0;i<5;i++){
       const buoy=R.ellipse(ctx.scene,i%2?C.coral:C.gold,[-2.8+i*1.4,level+.05,-2.5],[.12,.2,.1]);
       buoy.rotation.z=.12;
     }
-  }else if(grass)addGrass(ctx,700);
+  }else if(grass)addGrass(ctx,700,{keep:(x,z)=>x>-3.4&&z>-2.9}); // only where the venue has grass under it
 }
 function addRunSet(ctx,finish=false){
-  R.ground(ctx.scene,{color:0x82a679,size:22});addSky(ctx);
-  addPlane(ctx,0xd77d60,[0,-.015,.5],[18,5],1);
-  for(let x=-8;x<8;x+=1.2)addBox(ctx,0xffe9c0,[x,.008,.5],[.62,.012,.06]);
-  for(let i=0;i<10;i++)R.addTree(ctx.scene,-4.3+i*.95,-3.5,i,.65+(i%3)*.06);
-  R.addCrowd(ctx.scene,{count:finish?30:22,z:-2.4,baseY:.1,centerX:0,spacing:.3});
+  // Ground, track, crowd, trees and the arch come from the shared venue; this adds only what the action needs.
   for(const x of [-2.2,2.2]){
     addBox(ctx,C.ink,[x,.48,-1.1],[.09,.96,.1]);
     addBox(ctx,finish?C.gold:C.coral,[x,.83,-1.07],[.58,.34,.035]);
   }
   if(finish){
     // The arch spans the track (along z) at FINISH_X, so the runner passes through it.
-    // The beam's underside (2.675) clears Mara's raised hands (2.11 at the wrist).
-    const fx=FINISH_X;addBox(ctx,C.ink,[fx,1.5,-1.3],[.16,3.0,.12]);addBox(ctx,C.ink,[fx,1.5,2.3],[.16,3.0,.12]);
-    addBox(ctx,C.coral,[fx,2.85,.5],[.18,.35,3.8]);
-    ctx.finishTape={left:addBox(ctx,C.cream,[fx,TAPE_Y,-.4],[.025,.025,1.8]),right:addBox(ctx,C.cream,[fx,TAPE_Y,1.4],[.025,.025,1.8])};
+    // The arch itself is the venue's (see venueSpot); its beam underside (2.8) clears Mara's raised hands (2.11 at the wrist).
+    const fx=FINISH_X;
+    ctx.finishTape={left:addBox(ctx,C.cream,[fx,TAPE_Y,-.95],[.025,.025,2.2]),right:addBox(ctx,C.cream,[fx,TAPE_Y,1.1],[.025,.025,1.9])};
   }
-  addGrass(ctx,2000,{clearZ:[-2.1,3.1]});
 }
-const FINISH_X=1.6,TAPE_Y=1.32,SWIM_WATER_Y=.68,SHALLOWS_Y=.15; // W2 and W4: ankle-deep water at the swim exit
-function addGrass(ctx,count,{clearZ=null}={}){
+const FINISH_X=1.6,TAPE_Y=1.32,SHALLOWS_Y=.15; // W2 and W4: ankle-deep water at the swim exit
+function addGrass(ctx,count,{clearZ=null,keep=null}={}){
   // White base material: instance colours multiply the material colour, so a green base made the blades near-black.
   // clearZ keeps blades off a surface such as the run track by collapsing the instances inside that z range.
   const geo=new T.ConeGeometry(.018,.11,3),mesh=new T.InstancedMesh(geo,new T.MeshStandardMaterial({color:0xffffff,roughness:.9}),count);
@@ -86,7 +80,7 @@ function addGrass(ctx,count,{clearZ=null}={}){
   for(let i=0;i<count;i++){
     const x=((i*73)%991)/991*16-8,z=((i*137)%997)/997*8-4;
     // clearZ keeps blades off a surface such as the run track by collapsing those instances.
-    const hidden=clearZ&&z>clearZ[0]&&z<clearZ[1];
+    const hidden=(clearZ&&z>clearZ[0]&&z<clearZ[1])||(keep&&!keep(x,z));
     dummy.position.set(x,.05,z);dummy.rotation.y=(i%11)*.4;dummy.scale.setScalar(hidden?0:.6+(i%4)*.12);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
     mesh.setColorAt(i,new T.Color(i%5===0?0x8fb278:i%3===0?0x638760:0x789b6d));
   }
@@ -105,19 +99,7 @@ function bikeModel(){
   }
   const copy=bikeTemplate.clone();copy.scale.setScalar(BIKE_SCALE);return copy;
 }
-// Rows of racked bikes behind the aisle Mara uses. Each bike hangs across the bar by its saddle,
-// alternating direction, as in the X-sequence test set. z0 is the bar of the row nearest the camera.
-function addTransitionBikes(ctx,{z0=-1.5,rows=3,perRow=24}={}){
-  const metal=mat(0xcdd8d4,.5),pitch=.62*BIKE_SCALE,x0=-(perRow-1)/2*pitch,x1=-x0,barY=1.0*BIKE_SCALE;let count=0;
-  for(let r=0;r<rows;r++){
-    const z=z0-r*1.9;R.rod(ctx.scene,[x0-.4,barY,z],[x1+.4,barY,z],.024,metal);
-    for(let k=0;k<=6;k++){const x=x0-.4+k*(x1-x0+.8)/6;for(const s of [-1,1])R.rod(ctx.scene,[x,0,z+s*.35],[x,barY,z],.02,metal);}
-    for(let i=0;i<perRow;i++){
-      const dir=i%2?1:-1,bike=bikeModel();bike.position.set(x0+i*pitch,0,z+dir*.17*BIKE_SCALE);bike.rotation.y=dir>0?-Math.PI/2:Math.PI/2;ctx.scene.add(bike);count++;
-    }
-  }
-  ctx.rackedBikeCount=count;
-}
+// The racks and racked bikes are part of the shared venue (render/venue.js).
 function addSign(ctx,text,pos,{bg=C.ink,fg=C.cream,w=1.1,h=.42}={}){
   const c=document.createElement('canvas');c.width=512;c.height=192;const x=c.getContext('2d');x.fillStyle='#'+new T.Color(bg).getHexString();x.fillRect(0,0,512,192);x.fillStyle='#'+new T.Color(fg).getHexString();x.font='bold 82px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(text,256,96,480);
   const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;
@@ -265,11 +247,10 @@ function setupShot(shot){
   const ctx=R.setupScene(opts);ctx.id=id;ctx.actors=[];ctx.shotLook=shotLook||{};ctx.basePosition=ctx.camera.position.clone();ctx.baseTarget=V(...opts.target);ctx.baseUp=ctx.camera.up.clone();
   ctx.contactMetrics=[];
   const beach=['H1','P1','P2','P3','P4','W1','W2','W3','W4'].includes(id);
-  if(beach)addBeach(ctx,{water:['H1','P1','P2','P3','P4','W2','W4'].includes(id),grass:['W1','W3'].includes(id),level:id==='W2'||id==='W4'?SHALLOWS_Y:.68});else if(id==='X1'||id==='X2'||id==='X3'||id==='X4'){R.ground(ctx.scene,{color:0x87a978,size:18});addSky(ctx);addTransitionBikes(ctx,id==='X1'?{z0:1.0,rows:5}:{z0:-1.5,rows:3});}else if(id.startsWith('R')||id.startsWith('F'))addRunSet(ctx,id.startsWith('F'));
-  // Only shots without a set of their own (H2, B1, B2) get the plain grass ground and sky.
-  else{R.ground(ctx.scene,{color:0x8ca878,size:20});addSky(ctx);}
+  if(beach)addBeach(ctx,{water:['H1','P1','P2','P3','P4','W2','W4'].includes(id),grass:['W1','W3'].includes(id),level:id==='W2'||id==='W4'?SHALLOWS_Y:.68});else if(id.startsWith('R')||id.startsWith('F'))addRunSet(ctx,id.startsWith('F'));
+  // The transition shots (X) and the shots without a set of their own (H2, B1, B2) use the venue as it is.
   if(id==='H1'){const water=ctx.scene.getObjectByName('WaterSurface');if(water)water.material.opacity=.68;}
-  look.addDepth(ctx,id[0]==='X'?{z:-9.6}:{});look.applyLight(ctx,lightMode(id));
+  ctx.venueSpot=venueSpot(id);ctx.camera.far=600;ctx.camera.updateProjectionMatrix();look.applyLight(ctx,lightMode(id));
   // Foreground blades only where the ground under them is grass (not open water, the shallows or the run track).
   if(!['H1','P1','P2','P3','P4','W2','W4'].includes(id)&&!id.startsWith('R')&&!id.startsWith('F'))addForeground(ctx,id);
   const mpos={H1:[0,.82,.15],H2:[-.25,1.02,.1],P1:[0,.78,.1],P2:[-.2,.78,.15],P3:[0,.78,.1],P4:[-.25,.78,.1],W1:[-.35,1.02,.1],W2:[-.1,1.02,.1],W3:[-.45,1.02,.1],W4:[-.25,1.02,.1],X1:[0,.08,2.8],X2:[0,1.02,.1],X3:[-.35,1.02,.1],X4:[-.25,1.02,.1],R1:[-.15,1.02,.1],R2:[-.08,1.02,.1],R3:[-.1,1.02,.1],F1:[-.25,1.02,.1],F2:[-.2,1.02,.1],F3:[-.24,1.02,.1],B1:[-.38,.65,.1],B2:[-.25,.65,.1]};
@@ -467,7 +448,7 @@ function updateShot(ctx,shot,frame){
     if(shot.id==='F1'){m.position.x=-1.7+u*1.3;m.position.z=.5;}else m.position.x=-1.4+u*.4;
   }else if(shot.id==='F3'){
     R.applyApprovedRunPose(m,.35+local/34,{celebrate:true});m.position.x=.9+u*1.3;m.position.z=.5;setExpression(m,'happy');
-    if(ctx.finishTape){const hit=Math.ceil((FINISH_X-.9)/1.3*duration),split=smooth((local-hit)/4);ctx.finishTape.left.position.set(FINISH_X+.5*split,TAPE_Y-.55*split,-.4-.5*split);ctx.finishTape.left.rotation.y=-1.0*split;ctx.finishTape.right.position.set(FINISH_X+.5*split,TAPE_Y-.55*split,1.4+.5*split);ctx.finishTape.right.rotation.y=1.0*split;}
+    if(ctx.finishTape){const hit=Math.ceil((FINISH_X-.9)/1.3*duration),split=smooth((local-hit)/4);ctx.finishTape.left.position.set(FINISH_X+.5*split,TAPE_Y-.55*split,-.95-.5*split);ctx.finishTape.left.rotation.y=-1.0*split;ctx.finishTape.right.position.set(FINISH_X+.5*split,TAPE_Y-.55*split,1.1+.5*split);ctx.finishTape.right.rotation.y=1.0*split;}
     if(ctx.kai){const approach=smooth((local-24)/21);ctx.kai.rotation.y=Math.PI;ctx.kai.position.x=3.1-.4*approach;ctx.kai.position.z=-1.1+.5*approach;ctx.kai.position.y=.96+.018*Math.sin(local*.25);R.applyApprovedRunPose(ctx.kai,.35+local/17,{celebrate:false});setExpression(ctx.kai,'happy');if(local>=24){const hugSide=ctx.kai.userData.gate2Rig.sides.find(s=>s.s===1);ctx.kai.updateMatrixWorld(true);m.updateMatrixWorld(true);setHandTarget(ctx.kai,hugSide,meshWorld(m.getObjectByName('Chest')).add(V(0,.08,.18)));}}
   }else if(shot.id==='H2'){
     R.applyApprovedRunPose(m,.12+local/20);m.position.x=-.45+u*.5;m.position.y=1.02-.08*Math.abs(Math.sin(local*.18));
@@ -575,8 +556,8 @@ const qc=document.createElement('canvas'),qcCols=6,qcW=180,qcH=320,qcFrames=Math
 const qc2=document.createElement('canvas'),qc2Frames=Math.ceil(shotlist.duration_frames/12);qc2.width=qcCols*qcW;qc2.height=Math.ceil(qc2Frames/qcCols)*qcH;const qc2x=qc2.getContext('2d');qc2x.fillStyle=cssColor(C.cream);qc2x.fillRect(0,0,qc2.width,qc2.height);
 function frameShot(frame){return shotlist.shots.find(s=>frame>=s.start_frame&&frame<s.end_frame)||shotlist.shots.at(-1);}
 function renderFrame(frame){
-  const shot=frameShot(frame),ctx=contexts.get(shot.id);updateShot(ctx,shot,frame);
-  renderPass.scene=ctx.scene;renderPass.camera=ctx.camera;bokehPass.scene=ctx.scene;bokehPass.camera=ctx.camera;bokehPass.uniforms.aspect.value=ctx.camera.aspect;
+  const shot=frameShot(frame),ctx=contexts.get(shot.id);useVenue(ctx);updateShot(ctx,shot,frame);look.tintVenue(venue,ctx.lightMode);
+  renderPass.scene=ctx.scene;renderPass.camera=ctx.camera;bokehPass.scene=ctx.scene;bokehPass.camera=ctx.camera;bokehPass.uniforms.aspect.value=ctx.camera.aspect;bokehPass.uniforms.nearClip.value=ctx.camera.near;bokehPass.uniforms.farClip.value=ctx.camera.far;
   ctx.mara.updateMatrixWorld(true);const head=ctx.mara.getObjectByName('Head');const focus=head?ctx.camera.position.distanceTo(head.getWorldPosition(V())):3;bokehPass.uniforms.focus.value=focus;bokehPass.uniforms.aperture.value=ctx.shotLook.aperture??.0002;bokehPass.uniforms.maxblur.value=.01;
   R.renderer.toneMappingExposure=ctx.scene.userData.exposure||1.08;composer.render(1/fps);
   // The per-shot brightness/saturate filters that used to be here compensated for the missing
