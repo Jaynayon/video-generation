@@ -101,7 +101,7 @@ function pose(phi){
   const along=(l1*l1-l2*l2+reach*reach)/(2*reach);
   const pole=V(1,0,0).addScaledVector(d,-d.x).normalize();
   const knee=hip.clone().addScaledVector(d,along).addScaledVector(pole,Math.sqrt(Math.max(0,l1*l1-along*along)));
-  const w=p<=.30?1:p<.42?1-smooth((p-.30)/.12):p<.88?0:smooth((p-.88)/.12);
+  const w=p<=.36?1:p<.48?1-smooth((p-.36)/.12):p<.88?0:smooth((p-.88)/.12);
   orient(thigh,shin,knee);orient(shin,foot,ankle);
   const ikT=thigh.quaternion.clone(),ikS=shin.quaternion.clone();
   thigh.quaternion.copy(fkT).slerp(ikT,w);shin.quaternion.copy(fkS).slerp(ikS,w);
@@ -158,7 +158,7 @@ window.runTests=()=>{
  let slip=0,pop=0;
  for(let i=1;i<rows.length;i++){
   const a=rows[i-1],b=rows[i];
-  if(b.phi>=.03&&b.phi<=.30)slip=Math.max(slip,Math.abs((b.ballWorldX-a.ballWorldX)/(Tcycle/720)+speed)/speed);
+  if(b.phi>=.03&&b.phi<=.36)slip=Math.max(slip,Math.abs((b.ballWorldX-a.ballWorldX)/(Tcycle/720)+speed)/speed);
   pop=Math.max(pop,Math.abs(b.knee-a.knee),Math.abs(b.thigh-a.thigh));
  }
  const table=[0,.08,.15,.25,.36,.43,.52,.62,.70,.80,.90].map(phi=>{

@@ -42,6 +42,7 @@ function rounded(p,at,length,width,height,m){
  g.rotateX(-Math.PI/2);return add(p,g,m,at);
 }
 function saddle(p,at,tt){
+ {const a=new T.Object3D();a.name='SaddleAnchor';a.position.copy(at);p.add(a);} // where a hand holds a pushed bike
  const s=new T.Shape(),nose=tt?145:130,back=tt?95:110;
  s.moveTo(nose,0);s.quadraticCurveTo(nose,16,75,19);
  s.bezierCurveTo(10,20,-8,75,-65,72);s.quadraticCurveTo(-back,68,-back,0);
@@ -51,7 +52,7 @@ function saddle(p,at,tt){
  g.rotateX(-Math.PI/2);add(p,g,coral,at);
 }
 function wheel(p,at,disc,depth){
- const g=new T.Group();p.add(g);g.position.copy(at);const R=335.4;
+ const g=new T.Group();p.add(g);g.position.copy(at);const R=335.4;g.name='Wheel';g.userData.wheelRadius=R;
  add(g,new T.TorusGeometry(R-13,13,20,120),ink);
  const rim=add(g,new T.CylinderGeometry(R-20,R-20,34,120,1,true),teal);rim.rotation.x=Math.PI/2;
  for(const z of [-17,17]){
@@ -110,6 +111,14 @@ export function buildFrame(spec){
  }
  tube(group,j('HT_bot'),j('Crown'),tt?64:58,tt?90:58);
  return {group,joints,setSaddle};
+}
+// Roll a bike's wheels for a distance travelled along its own forward (+X) direction: each wheel turns by
+// distance / radius, so the tyre does not slip on the ground (animations/MOTION-STANDARDS.md). Works on a
+// built bike or a clone of one, at any scale. Returns the angle in radians.
+export function rollWheels(root,distance){
+ let angle=0;root.updateMatrixWorld(true);
+ root.traverse(o=>{if(o.name!=='Wheel')return;const radius=o.userData.wheelRadius*o.getWorldScale(new T.Vector3()).x;angle=-distance/radius;o.rotation.z=angle;});
+ return angle;
 }
 export function buildBike(kind,frameSpec=null){
  const tt=kind==='tt',spec=frameSpec||specs[kind],{group,joints:j,setSaddle}=buildFrame(spec),anchors={};

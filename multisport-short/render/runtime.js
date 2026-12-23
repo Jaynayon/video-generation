@@ -249,7 +249,7 @@ function applyApprovedRunPose(model,phi,{celebrate=false}={}){
     const footQ=new THREE.Quaternion().setFromAxisAngle(v(0,0,1),rad(pitch)),offset=v(.16,-.1028,0).applyQuaternion(footQ),contact=pos(pelvis).x+.075*H+.16;
     let ballX,ballY=0;if(p<=.36){ballX=contact-speed*Tcycle*p;ballY=.21*Math.sin(rad(Math.max(0,pitch)));}else{const u=(p-.36)/.64;ballX=contact-speed*Tcycle*.36*(1-smooth(u));ballY=.24*H*Math.sin(Math.PI*u);}
     const ankle=v(ballX,ballY,hip.z+.025*s).sub(offset),d=ankle.clone().sub(hip),len=d.length();d.normalize();const maxReach=Math.sqrt(l1*l1+l2*l2+2*l1*l2*Math.cos(rad(3))),reach=clamp(len,Math.abs(l1-l2)+.0001,maxReach),along=(l1*l1-l2*l2+reach*reach)/(2*reach),pole=v(1,0,0).addScaledVector(d,-d.x).normalize(),knee=hip.clone().addScaledVector(d,along).addScaledVector(pole,Math.sqrt(Math.max(0,l1*l1-along*along)));
-    const w=p<=.30?1:p<.42?1-smooth((p-.30)/.12):p<.88?0:smooth((p-.88)/.12);orient(thigh,shin,knee);orient(shin,foot,ankle);const ikT=thigh.quaternion.clone(),ikS=shin.quaternion.clone();thigh.quaternion.copy(fkT).slerp(ikT,w);shin.quaternion.copy(fkS).slerp(ikS,w);update();foot.quaternion.copy(foot.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(footQ));update();
+    const w=p<=.36?1:p<.48?1-smooth((p-.36)/.12):p<.88?0:smooth((p-.88)/.12);orient(thigh,shin,knee);orient(shin,foot,ankle);const ikT=thigh.quaternion.clone(),ikS=shin.quaternion.clone();thigh.quaternion.copy(fkT).slerp(ikT,w);shin.quaternion.copy(fkS).slerp(ikS,w);update();foot.quaternion.copy(foot.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(footQ));update();
   }
   if(celebrate){
     for(const {s,upper,fore,hand} of rig.sides){
@@ -261,6 +261,31 @@ function applyApprovedRunPose(model,phi,{celebrate=false}={}){
       }
     }
   }
+}
+// The approved run's built-in numbers (animations/MOTION-STANDARDS.md). The cycle plants the stance
+// foot on the assumption that the body advances at `speed`; at any other root speed the feet slide.
+const RUN_SPEED=.9428*.95*(Math.sin(rad(24))+Math.sin(rad(16)))/(.36*(120/172));
+const RUN={cycleSeconds:120/172,stepsPerMinute:172,speed:RUN_SPEED,stepLength:RUN_SPEED*60/172,plantedPhase:[0,.36]};
+// Run entry point that owns the root. Give it the time since the run started; it sets the phase and
+// the distance travelled together, so the stance foot stays on one world point. The run goes along +X
+// from startX. `rate` plays the same stride faster or slower (speed scales with it); it does not
+// shorten the step, so a jog or shuffle needs its own cycle. Returns what it set.
+// The run pose is solved in metres for a full-size body. A scaled character (the film's Mara is 0.88)
+// is posed at full size and then scaled about the ground, so its feet reach the ground and its speed
+// and step length shrink with it. Calling applyApprovedRunPose directly on a scaled character leaves
+// the feet short of the ground.
+function runAlong(model,seconds,{startX=0,phase0=0,rate=1,celebrate=false}={}){
+  const s=model.scale.x,phase=phase0+seconds*rate/RUN.cycleSeconds,speed=RUN.speed*rate*s,x=startX+speed*seconds,z=model.position.z;
+  model.scale.setScalar(1);model.position.x=x/s;model.position.z=z/s;
+  applyApprovedRunPose(model,phase,{celebrate});
+  model.scale.setScalar(s);model.position.set(x,model.position.y*s,z);model.updateMatrixWorld(true);
+  return {phase,x,speed,scale:s};
+}
+// World position of the ball of each foot after a run pose, for the foot-slide and ground checks.
+function runFootProbe(model){
+  const rig=model.userData.approvedRunState?.rig;if(!rig)return [];
+  model.updateMatrixWorld(true);
+  return rig.sides.map(({s,foot})=>{const p=foot.getWorldPosition(v(0,0,0)),q=foot.getWorldQuaternion(new THREE.Quaternion()),ball=p.add(v(.16,-.1028,0).multiplyScalar(model.scale.x).applyQuaternion(q));return {side:s,x:ball.x,y:ball.y,z:ball.z};});
 }
 function applyCharacterScale(root,kind,scale=1){
   if(kind==='kai'){
@@ -415,6 +440,6 @@ function characterSource(kind,suit=defaultSuit){
 }
 const cloneCharacter=(kind,suit)=>cloneSkeleton(characterSource(kind,suit));
 
-export {chinStrap,THREE,W,H,C,renderer,assets,material,mat,setupRig,prepareSwim,setupScene,addMesh,rod,tube,ellipse,labelTexture,faceExpression,headAccessory,addOutline,addBikeOutline,addPerson,addFittedCyclist,applyApprovedRunPose,ground,hillLayer,addTree,addRoad,addCrowd,addBunting,addBike,setDefaultSuit,TRISUITS,DEFAULT_TRISUIT};
+export {chinStrap,THREE,W,H,C,renderer,assets,material,mat,setupRig,prepareSwim,setupScene,addMesh,rod,tube,ellipse,labelTexture,faceExpression,headAccessory,addOutline,addBikeOutline,addPerson,addFittedCyclist,applyApprovedRunPose,RUN,runAlong,runFootProbe,ground,hillLayer,addTree,addRoad,addCrowd,addBunting,addBike,setDefaultSuit,TRISUITS,DEFAULT_TRISUIT};
 // Film pages read the same helpers from window.gate3Runtime.
-window.gate3Runtime={chinStrap,THREE,W,H,C,renderer,assets,setupRig,prepareSwim,setupScene,addMesh,rod,tube,ellipse,labelTexture,faceExpression,headAccessory,addOutline,addBikeOutline,addPerson,addFittedCyclist,applyApprovedRunPose,ground,hillLayer,addTree,addRoad,addCrowd,addBunting,addBike,setDefaultSuit,TRISUITS,DEFAULT_TRISUIT};
+window.gate3Runtime={chinStrap,THREE,W,H,C,renderer,assets,setupRig,prepareSwim,setupScene,addMesh,rod,tube,ellipse,labelTexture,faceExpression,headAccessory,addOutline,addBikeOutline,addPerson,addFittedCyclist,applyApprovedRunPose,RUN,runAlong,runFootProbe,ground,hillLayer,addTree,addRoad,addCrowd,addBunting,addBike,setDefaultSuit,TRISUITS,DEFAULT_TRISUIT};
