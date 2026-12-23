@@ -273,7 +273,7 @@ function setupShot(shot){
   if(['H2','X4','R1'].includes(id))addHelmetStrap(ctx.mara);
   if(['P1','P2'].includes(id))addSwimPack(ctx,id==='P1'?30:9);
   if(['W1','W2','W3'].includes(id))ctx.kai=actor(ctx,'kai',{pose:'run',position:[1.25,.95,-.4],scale:.62,expression:'happy',gear:'run'});
-  if(id==='P2')ctx.packArm=R.rod(ctx.scene,[1.2,1.5,1.8],[-.15,1.3,1.8],.075,mat(0xa96340),.04);
+  if(id==='P2'){ctx.packArm=R.rod(ctx.scene,[1.2,1.5,1.8],[-.15,1.3,1.8],.075,mat(0xa96340),.04);ctx.packArmBase=ctx.packArm.quaternion.clone();}
   if(id==='P4'){
     ctx.bubbles=[];for(let i=0;i<34;i++){const bubble=R.ellipse(ctx.scene,0xd9f5e9,[-1.7+(i%9)*.4,.25+(i%5)*.12,-.2],[.035,.05,.035]);ctx.bubbles.push({mesh:bubble,base:bubble.position.clone(),phase:i*.72});}
   }
@@ -376,7 +376,7 @@ function updateShot(ctx,shot,frame){
     m.position.x=m.userData.gate3BaseTransform.position.x+(shot.id==='P4'?u*.8:Math.sin(local*.08)*.05);
     if(shot.id==='P3')m.position.y=.92+.045*Math.max(0,Math.sin(local*.52));
     if(shot.id==='P4'&&u>.56){ctx.camera.position.set(2.2,1.05,4.25);ctx.camera.lookAt(0,.78,0);for(const b of ctx.bubbles||[]){b.mesh.position.copy(b.base);b.mesh.position.y+=Math.max(0,local-duration*.56)*.006+Math.sin(local*.1+b.phase)*.025;}}
-    if(shot.id==='P2'&&ctx.packArm){const arms=wordChunk('S1',2)?.start_frame||frame;ctx.packArm.rotation.z=frame>=arms&&frame<arms+12?-.6:Math.sin(local*.06)*.08;}
+    if(shot.id==='P2'&&ctx.packArm){const arms=wordChunk('S1',2)?.start_frame||frame;const sway=frame>=arms&&frame<arms+12?-.6:Math.sin(local*.06)*.08;ctx.packArm.quaternion.copy(ctx.packArmBase).premultiply(new T.Quaternion().setFromAxisAngle(V(0,0,1),sway));}
   }else if(shot.id==='W1'){
     R.applyApprovedRunPose(m,.08+local/17,{celebrate:false});
     const suitState={torso:0,armL:0,armR:0,legL:.4,legR:1};ctx.wetsuit.coverage(suitState);

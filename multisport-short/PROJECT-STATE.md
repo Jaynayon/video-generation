@@ -54,4 +54,5 @@ Rebuilding 001 to 003 needs their render step first: the picture-only intermedia
 
 - Renders need Node, Remotion's Chrome for Testing and FFmpeg at `~/.local/bin/ffmpeg.exe`, with the Chrome flags in `animations/cycling/render-cycle-videos.mjs`.
 - The machine used on 2026-12-22 has none of these and no `node_modules/`. Stills can still be checked there by serving the project folder and loading a film page in a browser with Three.js from a CDN.
+- As of 2026-12-23 Node v24.20.0 and npm 11.19.0 are installed at `C:\Program Files\nodejs\` (a session started before the install may need the full path). FFmpeg is still not installed and `node_modules/` still does not exist, so smoke renders and the Node audits still cannot run. The user chose stills only; no installs were approved. Video 004's `STATUS-HANDOFF.md` has the pick-up note for the P2 arm fix and the open W2 and W4 water decision.
 - Superseded media is in `../../video-generation-archive/`, outside Git.

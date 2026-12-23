@@ -1,5 +1,26 @@
 # Short #2 — Gate 3 status handoff
 
+> **Pick-up note for the next agent, 2026-12-23 (full-film stills review, main film, not the X-sequence test):**
+>
+> *What was done.* Rendered one still per shot (22 shots, midpoints) from the current `gate3-film.js` in a browser and looked at the contact sheet. The picture is light (the `OutputPass` fix shows), the suit is TriScript, captions sit in the lower third. Looked at P2 and W2 at full size. Nothing was saved to disk and no render script ran. The user has not approved these stills.
+>
+> *P2 arm fixed in source (not committed).* The pole in P2 was the pack swimmer's arm. `gate3-film.js` assigned `packArm.rotation.z` each frame, which overwrote the orientation the rod helper had set and stood it upright. The film now saves the rod's orientation as `ctx.packArmBase` and adds the sway on top (about lines 276 and 379). Checked as stills at frames 202 and 227: the arm lies roughly horizontal across the lens and tilts across the swimmer at frame 202 ("arms. feet."). **Not verified:** motion, timing against "Arms", and whether a flat-ended cylinder with no hand reads as an arm (it looks like a log; a hand or rounded end may be wanted). Only P2 was re-stilled after the edit.
+>
+> *W2 and W4 water: open decision for the user.* The water is deliberate staging (line 253 gives W2 and W4 a water plane at y 0.68, opacity 0.92; W1 and W3 get grass). `shotlist-v1.json` says nothing about water for W2. The user was asked whether to keep the water or move both shots to the beach like W1 and W3; no answer yet. The 300 grass blades visible through the water come from `addBeach` lines 54 to 57, placed under the plane and behind the characters; intent unknown. Also seen, not investigated: a dark smudge on Mara's wetsuit torso in W2.
+>
+> *Other things seen at thumbnail size only:* every other shot not re-checked in detail; shoulders and the wetsuit shell over the new shoulders still not verified.
+>
+> *How to look at stills on this machine (no `node_modules`, no FFmpeg).* Node v24.20.0 and npm 11.19.0 are installed at `C:\Program Files\nodejs\` but a session started before the install may not have them on PATH; use the full path. Serve `multisport-short/` with any static server, redirecting `/node_modules/three/*` to `https://cdn.jsdelivr.net/npm/three@0.187.0/*` (the page's import map points there). Open `/videos/004-five-things-first-triathlon-65s/gate3-film.html`; the WebGL canvas is hidden by design. `window.renderGate3Frame(frame)` draws a frame and returns a JPEG data URL with captions and overlays. `window.captureGate3Shot(frame, index)` only copies the last drawn frame into the contact sheet, so call `renderGate3Frame(frame)` first, then read `window.gate3ShotContact()`. Shot midpoints are in `shotlist-v1.json` (start and end frame per shot). The temporary server script was in the session scratchpad and is not kept.
+>
+> *Still blocked for a motion preview or full render:* FFmpeg is not installed (`~/.local/bin/ffmpeg.exe` expected), `npm install` has not been run, and no script produces the mixed audio. The user chose "stills only" and has not approved installs.
+>
+> *Next steps, in order:* get the user's call on W2 and W4; decide on the P2 arm's look; re-still any shot changed; get stills approved before any render.
+>
+> **Note:** the X-sequence pick-up note further down is a separate thread and is still current.
+>
+> ---
+>
+
 > **Correction, 2026-12-22:** No v4 render exists in this package; statements below that v4 is rendering are out of date. `first-tri-v3.mp4` is the latest render. V1, v2, the picture-only renders and the former `shorts/02-first-tri/` package were moved to `../video-generation-archive/` beside the repository; the audio source scripts and voice lines now live in this package.
 >
 > **Source changes since v3, not yet rendered:** `gate3-film.js` now adds the missing `OutputPass` (the cause of the dark v1–v3 picture) and drops the per-shot canvas grade; fixes the duplicate ground/sky, grass colour and track; runs the cycle in X1, X3 and X4; moves captions to the lower third; and restages H1, P3, F1–F3 and B1/B2 (finish arch now spans the track at `FINISH_X`, Mara sits on a bench, medal worn on the chest). Checked only as browser stills; the `look.brightness-saturation` QC targets were tuned to the old output and need re-deriving.
