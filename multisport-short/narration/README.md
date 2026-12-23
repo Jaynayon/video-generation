@@ -16,7 +16,9 @@ Keep a `narration.json` in the video's package:
       ]
     }
 
-A line is a string or an object. Object fields: `id` (used for the file name; defaults to `L01`, `L02`, ...), `text`, `pause_before` in seconds (default 0.25 between lines), and `speed`, a multiplier for that line only.
+A line is a string or an object. Object fields: `id` (used for the file name; defaults to `L01`, `L02`, ...), `text`, `pause_before` in seconds (default 0.4 between lines), and `speed`, a multiplier for that line only.
+
+Use a complete sentence or natural phrase as each line. Each line is synthesized separately, so splitting one sentence into several fragments resets its phrasing and can sound choppy.
 
 A video whose brief calls for a different voice or pace sets `voice` or `words_per_minute` at the top of its script file. The outputs then record `overrides_project_settings: true`.
 
@@ -46,6 +48,6 @@ It refuses to overwrite existing outputs. Use a new version name for a revision.
 
 ## Status
 
-The script handling, pace correction and file writing were tested with a stand-in voice on 2026-12-22. Generation with the real Kokoro voice is not verified: the machine used had no `node_modules`. The first real run should confirm the pace the voice reaches at speed 1.
+The script handling, pace correction and file writing were tested with a stand-in voice on 2026-12-22. The real Kokoro model and male presets were run for audition samples on 2026-12-23, verifying that the model loads on this machine. The shared CLI correction loop has not yet been run end to end with the new `am_fenrir` / 200 WPM project defaults.
 
 Videos 001 to 004 keep their own generator scripts, which made their existing audio. New videos use this module.

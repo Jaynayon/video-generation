@@ -52,11 +52,11 @@ visual:
 voice_over:
   language: English
   engine: Kokoro
-  voice_id: af_heart
-  current_use: 'Used for the current 45-second triathlon explainer.'
-  delivery_preference: 'Warm, clear, conversational and supportive, with moderate energy and natural breathing room.'
-  target_words_per_minute: 130
-  preference_status: 'The voice is a current implementation default; delivery qualities are a working preference, not separately confirmed as a permanent choice.'
+  voice_id: am_fenrir
+  current_use: 'Working male narrator default for new short-form multisport videos and future narration revisions.'
+  delivery_preference: 'Compact, fluent and direct, with brisk but controlled energy and natural breathing room of about 0.4 seconds between sentence lines. Aim near 200 words per minute in generated speech lines, about 164 overall with pauses. Set emotional colour per video and scene rather than using one fixed emotion across the channel.'
+  target_words_per_minute: 200
+  preference_status: 'The user selected am_fenrir and the reference-reel cadence on 2026-12-23. Per-video emotional direction is the working recommendation; Kokoro currently receives voice and speed, not a direct emotion control.'
 audio:
   mix: 'Keep narration clear and forward; use music to support motion without competing with the words.'
   effects: 'Use brief, natural accents for meaningful contact and transitions, such as splash, pedal engagement and footfall.'
@@ -110,7 +110,7 @@ The idea is a hybrid: keep realistic athletic motion as the anchor, and wrap it 
 
 The `proposed_travelling_camera` block in the settings lists the rules. Three things to know when applying it:
 
-- Hero holds of 2–3 seconds need narration slow enough to leave room for them. At Video 004's measured pace (about 160–178 words per minute) most hero holds come out near 1.5 seconds. The 130 words-per-minute target matters more under this approach, not less.
+- Hero holds of 2–3 seconds need narration timed to leave room for the action. At the selected short-form cadence (about 200 words per minute in generated speech lines, about 164 overall with pauses), plan the line length and shot hold together so the main action still lands.
 - The travelling camera only works across physically connected sets. Budget for the connected venue before planning a film around it.
 - It is being tested on Video 004's transition-area sequence (X1–X4) before it becomes a default. If the user approves the test's look frame and motion, move these values into the main `direction`, `visual` and `captions` settings and remove this block.
 
@@ -124,7 +124,7 @@ The recent YouTube story and Facebook reel inform the directing choices: the sto
 
 ## Narration and sound
 
-The current 45-second explainer uses Kokoro `af_heart`. Keep it as the working voice default while the user evaluates the preference. The working delivery is warm, clear and conversational, with enough energy to carry a short explainer without turning into a hard-sell read. Aim near 130 words per minute for this reflective/explanatory voice, leaving space for visible actions to land. The shared module in `narration/` reads the voice and the pace from the `voice_over` block above; a video overrides them only in its own script file.
+Use Kokoro `am_fenrir` as the working male narrator default for new short-form videos. The user selected a compact, fluent read with brisk but controlled energy from a reference reel: about 200 words per minute in generated speech lines, with roughly 0.4-second natural gaps, or about 164 words per minute overall. Keep the baseline voice and cadence consistent, and direct emotional colour per video or scene. The shared module in `narration/` reads the voice and pace from the `voice_over` block above; a video can override them in its own script file. Kokoro accepts the voice and speed here, so emotional nuance is conveyed through wording and punctuation rather than an explicit emotion control.
 
 Keep the narration in front of the music. Add short sound accents when they clarify contact or movement; avoid using effects as a substitute for showing the action.
 

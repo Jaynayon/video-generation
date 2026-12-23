@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const DIRECTION_FILE = path.join(HERE, '..', 'PROJECT-DIRECTION.md');
 export const SAMPLE_RATE = 24000;
-export const DEFAULT_LINE_GAP_S = 0.25;
+export const DEFAULT_LINE_GAP_S = 0.4;
 // Measured pace may differ from the target by this fraction before it is flagged.
 export const PACE_TOLERANCE = 0.1;
 const MODEL_ID = 'onnx-community/Kokoro-82M-v1.0-ONNX';
