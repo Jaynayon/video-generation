@@ -1,0 +1,183 @@
+{
+  "target_seconds": 65,
+  "line_gap": 0.1,
+  "correct_pace": false,
+  "delivery_notes": "v3: punctuation and per-line/per-phrase speed carry the emotion (Kokoro has no emotion control). Wording is the approved script, unchanged; only punctuation differs.",
+  "lines": [
+    {
+      "id": "H1",
+      "speed": 1.25,
+      "text": "Five things I wish I knew before my first triathlon!"
+    },
+    {
+      "id": "H2",
+      "speed": 1.2,
+      "text": "Number four is the weirdest feeling ever!"
+    },
+    {
+      "id": "S1",
+      "phrases": [
+        {
+          "text": "One. The swim start is chaos!",
+          "speed": 1.25,
+          "pause_after": 0.05
+        },
+        {
+          "text": "Arms. Feet. Cold water!",
+          "speed": 1.3
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "speed": 1,
+      "text": "Suddenly, you can't breathe!"
+    },
+    {
+      "id": "S3",
+      "phrases": [
+        {
+          "text": "Totally normal.",
+          "speed": 0.95,
+          "pause_after": 0.12
+        },
+        {
+          "text": "Start wide or at the back, breathe out slowly, and ease in.",
+          "speed": 1.1
+        }
+      ]
+    },
+    {
+      "id": "W1",
+      "speed": 1.2,
+      "text": "Two. The wetsuit. Getting in is a workout!"
+    },
+    {
+      "id": "W2",
+      "speed": 1.25,
+      "text": "Getting out is a wrestling match!"
+    },
+    {
+      "id": "W3-W4",
+      "phrases": [
+        {
+          "text": "Put it on early.",
+          "speed": 1.1,
+          "pause_after": 0.3
+        },
+        {
+          "text": "And unzip it while you're still running!",
+          "speed": 1.3
+        }
+      ]
+    },
+    {
+      "id": "X1",
+      "speed": 1.2,
+      "text": "Three. Transition. A sea of bikes that all look like yours."
+    },
+    {
+      "id": "X2",
+      "pause_before": 0.15,
+      "phrases": [
+        {
+          "text": "Where…",
+          "speed": 0.85,
+          "pause_after": 0.2
+        },
+        {
+          "text": "is…",
+          "speed": 0.85,
+          "pause_after": 0.2
+        },
+        {
+          "text": "mine?",
+          "speed": 0.95
+        }
+      ]
+    },
+    {
+      "id": "X3",
+      "speed": 1.2,
+      "text": "Pick a landmark for your row."
+    },
+    {
+      "id": "X4",
+      "speed": 1.25,
+      "text": "And buckle your helmet before you touch the bike!"
+    },
+    {
+      "id": "R1",
+      "speed": 1.2,
+      "text": "Four. The first run off the bike. Your legs feel like someone else's."
+    },
+    {
+      "id": "R2",
+      "pause_before": 0.2,
+      "phrases": [
+        {
+          "text": "Heavy.",
+          "speed": 0.8,
+          "pause_after": 0.25
+        },
+        {
+          "text": "Wobbly.",
+          "speed": 0.8,
+          "pause_after": 0.25
+        },
+        {
+          "text": "Wrong.",
+          "speed": 0.75
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "speed": 1.25,
+      "text": "Take short, quick steps. It passes!"
+    },
+    {
+      "id": "F1",
+      "speed": 1.2,
+      "text": "Five. Nobody cares about your time!"
+    },
+    {
+      "id": "F2",
+      "speed": 1.3,
+      "text": "Strangers will cheer your name like you're winning!"
+    },
+    {
+      "id": "F3",
+      "phrases": [
+        {
+          "text": "Because finishing…",
+          "speed": 1,
+          "pause_after": 0.25
+        },
+        {
+          "text": "is winning!",
+          "speed": 1.15
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "phrases": [
+        {
+          "text": "And…",
+          "speed": 0.9,
+          "pause_after": 0.3
+        },
+        {
+          "text": "six?",
+          "speed": 1
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "speed": 1.2,
+      "text": "You'll sign up for the next one before you've even showered!"
+    }
+  ]
+}

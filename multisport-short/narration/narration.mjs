@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const DIRECTION_FILE = path.join(HERE, '..', 'PROJECT-DIRECTION.md');
 export const SAMPLE_RATE = 24000;
-export const DEFAULT_LINE_GAP_S = 0.4;
+export const DEFAULT_LINE_GAP_S = 0.1;
 // Measured pace may differ from the target by this fraction before it is flagged.
 export const PACE_TOLERANCE = 0.1;
 const MODEL_ID = 'onnx-community/Kokoro-82M-v1.0-ONNX';
@@ -51,13 +51,24 @@ export function normalizeScript(script) {
   return script.lines.map((entry, index) => {
     const line = typeof entry === 'string' ? {text: entry} : entry;
     const id = String(line.id ?? `L${String(index + 1).padStart(2, '0')}`);
-    const text = (line.text ?? (line.chunks || []).join(' ')).trim();
+    // `phrases` (strings or {text, pause_after}) are spoken one by one with a silent gap after each,
+    // for lines whose delivery needs staged beats; the line's text is the phrases joined.
+    const phrases = Array.isArray(line.phrases)
+      ? line.phrases.map(p => {
+          const item = typeof p === 'string' ? {text: p} : p;
+          const phraseText = String(item.text ?? '').trim();
+          if (!phraseText) throw new Error(`Line ${id} has an empty phrase`);
+          return {text: phraseText, words: countWords(phraseText), pauseAfter: item.pause_after ?? 0, speed: item.speed};
+        })
+      : null;
+    const text = (line.text ?? (phrases ? phrases.map(p => p.text).join(' ') : (line.chunks || []).join(' '))).trim();
     if (!/^[\w-]+$/.test(id)) throw new Error(`Line id "${id}" may only use letters, digits, _ and -`);
     if (seen.has(id)) throw new Error(`Duplicate line id "${id}"`);
     if (!text) throw new Error(`Line ${id} has no text`);
     seen.add(id);
-    const gapBefore = index === 0 ? (line.pause_before ?? 0) : (line.pause_before ?? DEFAULT_LINE_GAP_S);
-    return {id, text, words: countWords(text), gapBefore, speed: line.speed ?? 1};
+    const defaultGap = script.line_gap ?? DEFAULT_LINE_GAP_S;
+    const gapBefore = index === 0 ? (line.pause_before ?? 0) : (line.pause_before ?? defaultGap);
+    return {id, text, words: countWords(text), gapBefore, speed: line.speed ?? 1, phrases};
   });
 }
 
@@ -114,16 +125,26 @@ export function encodeWav(samples, sampleRate = SAMPLE_RATE) {
   return Buffer.concat([header, pcm]);
 }
 
+// Kokoro leaves silence at the start and end of every clip, which adds up to dead air between
+// lines. Trim it, keeping a short pad so words are not clipped; gaps are then set only by the script.
+export function trimSilence(samples, {threshold = 0.01, padSeconds = 0.03} = {}) {
+  let first = 0, last = samples.length - 1;
+  while (first < last && Math.abs(samples[first]) < threshold) first++;
+  while (last > first && Math.abs(samples[last]) < threshold) last--;
+  const pad = Math.round(padSeconds * SAMPLE_RATE);
+  return samples.slice(Math.max(0, first - pad), Math.min(samples.length, last + 1 + pad));
+}
+
 // Loads the speech model. speak() returns mono Float32 samples at SAMPLE_RATE.
 export async function createNarrator(settings) {
   if (settings.engine.toLowerCase() !== 'kokoro') throw new Error(`Unsupported voice engine "${settings.engine}"`);
   const {KokoroTTS} = await import('kokoro-js');
   const tts = await KokoroTTS.from_pretrained(MODEL_ID, {dtype: 'q8', device: 'cpu'});
   return {
-    async speak(text, speed = 1) {
+    async speak(text, speed = 1, {trim = true} = {}) {
       const audio = await tts.generate(text, {voice: settings.voiceId, speed});
       if (audio.sampling_rate !== SAMPLE_RATE) throw new Error(`Unexpected sample rate ${audio.sampling_rate}`);
-      return audio.audio;
+      return trim ? trimSilence(audio.audio) : audio.audio;
     },
   };
 }
@@ -132,14 +153,30 @@ async function speakAll(lines, narrator, baseSpeed) {
   const spoken = [];
   for (const line of lines) {
     const speed = round(clampSpeed(baseSpeed * line.speed));
-    spoken.push({line, speed, samples: await narrator.speak(line.text, speed)});
+    if (!line.phrases) {
+      const samples = await narrator.speak(line.text, speed);
+      spoken.push({line, speed, samples, voiced: samples.length, phraseTimes: null});
+      continue;
+    }
+    const parts = [], phraseTimes = [];
+    let at = 0, voiced = 0;
+    for (const phrase of line.phrases) {
+      const samples = await narrator.speak(phrase.text, phrase.speed ? round(clampSpeed(baseSpeed * phrase.speed)) : speed);
+      phraseTimes.push({text: phrase.text, start_s: round(at / SAMPLE_RATE), end_s: round((at + samples.length) / SAMPLE_RATE)});
+      parts.push(samples); at += samples.length; voiced += samples.length;
+      if (phrase.pauseAfter) { const pause = new Float32Array(Math.round(phrase.pauseAfter * SAMPLE_RATE)); parts.push(pause); at += pause.length; }
+    }
+    const samples = new Float32Array(at);
+    let offset = 0;
+    for (const part of parts) { samples.set(part, offset); offset += part.length; }
+    spoken.push({line, speed, samples, voiced, phraseTimes});
   }
   return spoken;
 }
 
 const measureWpm = spoken => {
   const words = spoken.reduce((sum, item) => sum + item.line.words, 0);
-  const seconds = spoken.reduce((sum, item) => sum + item.samples.length, 0) / SAMPLE_RATE;
+  const seconds = spoken.reduce((sum, item) => sum + item.voiced, 0) / SAMPLE_RATE;
   return words / seconds * 60;
 };
 
@@ -170,7 +207,7 @@ export async function generateNarration({scriptFile, version = 'v1', settings, n
   let measuredWpm = measureWpm(spoken);
   const passes = [{base_speed: baseSpeed, words_per_minute: round(measuredWpm, 1)}];
   const offTarget = wpm => Math.abs(wpm / resolved.targetWpm - 1) > PACE_TOLERANCE;
-  if (offTarget(measuredWpm)) {
+  if (script.correct_pace !== false && offTarget(measuredWpm)) {
     const corrected = round(clampSpeed(baseSpeed * resolved.targetWpm / measuredWpm));
     if (corrected !== baseSpeed) {
       log(`Measured ${measuredWpm.toFixed(1)} wpm against a target of ${resolved.targetWpm}; speaking again at speed ${corrected}`);
@@ -185,17 +222,19 @@ export async function generateNarration({scriptFile, version = 'v1', settings, n
   const parts = [];
   const measured = [];
   let cursor = 0;
-  for (const {line, speed, samples} of spoken) {
+  for (const {line, speed, samples, voiced, phraseTimes} of spoken) {
     const gap = new Float32Array(Math.round(line.gapBefore * SAMPLE_RATE));
     parts.push(gap, samples);
     cursor += gap.length;
     const wav = `voice-lines-${version}/${line.id}.wav`;
     await fs.writeFile(path.join(dir, wav), encodeWav(samples));
-    const seconds = samples.length / SAMPLE_RATE;
+    const seconds = voiced / SAMPLE_RATE;
     measured.push({
       id: line.id, text: line.text, words: line.words,
       start_s: round(cursor / SAMPLE_RATE), end_s: round((cursor + samples.length) / SAMPLE_RATE),
-      duration_s: round(seconds), gap_before_s: round(line.gapBefore), speed,
+      duration_s: round(samples.length / SAMPLE_RATE), voiced_s: round(seconds),
+      phrases: phraseTimes ? phraseTimes.map(p => ({...p, start_s: round(p.start_s + cursor / SAMPLE_RATE), end_s: round(p.end_s + cursor / SAMPLE_RATE)})) : undefined,
+      gap_before_s: round(line.gapBefore), speed,
       words_per_minute: round(line.words / seconds * 60, 1), wav,
     });
     cursor += samples.length;

@@ -22,11 +22,32 @@ Use a complete sentence or natural phrase as each line. Each line is synthesized
 
 A video whose brief calls for a different voice or pace sets `voice` or `words_per_minute` at the top of its script file. The outputs then record `overrides_project_settings: true`.
 
+## Standard delivery
+
+Approved 2026-12-24 from Video 004's narration v3. It is the project default; `../PROJECT-DIRECTION.md` holds the values.
+
+- **No dead air.** Silence at the start and end of every clip is trimmed (`trimSilence`). Lines follow each other `line_gap` apart, 0.1 s by default. Add a longer `pause_before`, or a `pause_after` on a phrase, only where a beat or gag needs it, usually 0.2 to 0.3 s.
+- **Emotion per line.** Kokoro has no emotion control. Give each line a `speed`, or each phrase its own `speed`, from 0.75 to 1.3, and write the punctuation to carry the feeling ("!" on energetic lines, "…" on hesitation). Fast for excited, slower for tense, confused or drained. Punctuation changes are not wording changes.
+- **Pace.** The target is about 220 words per minute in generated speech. A script that sets its own per-line speeds also sets `"correct_pace": false`, so the automatic correction pass does not flatten them; the measured pace is still reported against the target.
+- Script-level options: `line_gap` (seconds), `correct_pace` (false to skip the correction pass), `base_speed`, `voice`, `words_per_minute`.
+
+## Phrases: staged beats inside one line
+
+For a line that needs its own timing (a gag, a held pause), give `phrases` instead of `text`. Each phrase is spoken separately, with a silent gap after it:
+
+    {"id": "X2", "phrases": [{"text": "Where…", "speed": 0.85, "pause_after": 0.2}, {"text": "is…", "speed": 0.85, "pause_after": 0.2}, {"text": "mine?", "speed": 0.95}]}
+
+The measurements file then lists each phrase's start and end time, so shots and captions can follow them. Pauses count in the line's length but not in its measured words per minute.
+
+## Narration comes first
+
+Per [`../../WORKFLOW.md`](../../WORKFLOW.md), the narration is generated, measured and listened to before a shot list exists. The shot list, caption times and music follow the measured timings in `narration-measurements-<version>.json`; an estimate is never used in their place.
+
 ## Script stage: estimate
 
     node narration/cli.mjs estimate videos/<package>/narration.json
 
-Prints the word count, the estimated duration at the target pace, and, when `target_seconds` is set, the word budget and whether the script fits. No audio is made. Report these numbers with the script.
+Prints the word count, the estimated duration at the target pace, and, when `target_seconds` is set, the word budget and whether the script fits. No audio is made. Report these numbers with the script, and treat them as a guide only: the estimate assumes the target pace, while a voice at normal speed can run well below it (`am_fenrir` measured about 146 words per minute at speed 1; per-line speeds of 0.75 to 1.3 gave about 224). The measured audio decides the length.
 
 ## Generate
 
@@ -48,6 +69,6 @@ It refuses to overwrite existing outputs. Use a new version name for a revision.
 
 ## Status
 
-The script handling, pace correction and file writing were tested with a stand-in voice on 2026-12-22. The real Kokoro model and male presets were run for audition samples on 2026-12-23, verifying that the model loads on this machine. The shared CLI correction loop has not yet been run end to end with the new `am_fenrir` / 200 WPM project defaults.
+The standard delivery above was run end to end with Kokoro `am_fenrir` on Video 004's script (narration v3, 44.7 s, 224 words per minute, silence 20% of the audio) and approved by ear by the user on 2026-12-24. Not run with it: the automatic correction pass at the new 220 target, and a script that sets no per-line speeds.
 
-Videos 001 to 004 keep their own generator scripts, which made their existing audio. New videos use this module.
+Videos 001 to 003 keep their own generator scripts, which made their existing audio. Video 004's film still uses its older audio until its shot list is rebuilt around narration v3. New videos use this module.

@@ -4,7 +4,7 @@ Each numbered directory is a deliverable package: its scope, narration, video-sp
 
 All video formats use this catalog, including Shorts, Reels and long-form videos. Do not create a parallel format-specific deliverables folder. Keep shared character models, motion rigs and tools in their project-level folders, and put each deliverable's own files in its numbered package here.
 
-New packages follow [`../../WORKFLOW.md`](../../WORKFLOW.md): they start from a short `BRIEF.md`, pass through script, shot list, look frame, shot stills and motion check with an approval at each, and only then get a full render. Packages `001` to `004` predate that workflow and use `SPEC.md` instead of `BRIEF.md`.
+New packages follow [`../../WORKFLOW.md`](../../WORKFLOW.md): they start from a short `BRIEF.md`, pass through script, narration (audio), shot list, look frame, shot stills and motion check with an approval at each, and only then get a full render. Packages `001` to `004` predate that workflow and use `SPEC.md` instead of `BRIEF.md`.
 
 Animation-only preview renders and evidence remain beside the reusable animation system they document. Final or shot-specific video work belongs in a numbered package here.
 

@@ -54,9 +54,11 @@ voice_over:
   engine: Kokoro
   voice_id: am_fenrir
   current_use: 'Working male narrator default for new short-form multisport videos and future narration revisions.'
-  delivery_preference: 'Compact, fluent and direct, with brisk but controlled energy and natural breathing room of about 0.4 seconds between sentence lines. Aim near 200 words per minute in generated speech lines, about 164 overall with pauses. Set emotional colour per video and scene rather than using one fixed emotion across the channel.'
-  target_words_per_minute: 200
-  preference_status: 'The user selected am_fenrir and the reference-reel cadence on 2026-12-23. Per-video emotional direction is the working recommendation; Kokoro currently receives voice and speed, not a direct emotion control.'
+  delivery_preference: 'Keep the listener engaged: no dead air. Silence at the start and end of each clip is trimmed, lines follow each other about 0.1 seconds apart, and a pause longer than that (0.2 to 0.3 seconds) appears only where a beat or gag needs it. Direct the emotion line by line: each line, or phrase inside a line, gets its own speed (0.75 to 1.3) and punctuation. Energetic lines run fast and end in an exclamation mark; tense, confused or drained lines run slower. Aim near 220 words per minute in generated speech, about 200 overall with pauses.'
+  target_words_per_minute: 220
+  line_gap_seconds: 0.1
+  emotion: 'Set per line in the video script (speed per line or phrase, plus punctuation). Kokoro has no emotion control. Pace correction is switched off (correct_pace: false) for a script that sets its own delivery.'
+  preference_status: 'The user selected am_fenrir on 2026-12-23. On 2026-12-24 they approved the Video 004 narration v3 delivery (tight pauses, per-line emotion, 224 words per minute measured) as the standard for the project. The earlier 0.4-second gaps and 200 words per minute target are replaced.'
 audio:
   mix: 'Keep narration clear and forward; use music to support motion without competing with the words.'
   effects: 'Use brief, natural accents for meaningful contact and transitions, such as splash, pedal engagement and footfall.'
@@ -76,7 +78,7 @@ assets:
   preserve_scale_and_limb_proportions: true
   use_default_white_ink_suit: true
 approval_gates:
-  workflow: 'Follow ../WORKFLOW.md. Each stage needs approval before the next: script, shot list, look frame, shot stills, motion check, full render.'
+  workflow: 'Follow ../WORKFLOW.md. Each stage needs approval before the next: script, narration (audio), shot list, look frame, shot stills, motion check, full render.'
   mesh_changes: 'Ask before changing the approved Mara mesh.'
   full_film_render: 'Ask before rendering a full film. Never before the per-shot stills are approved.'
   preview_revisions: 'Preserve approved previews and give revised exports distinct names.'
@@ -110,7 +112,7 @@ The idea is a hybrid: keep realistic athletic motion as the anchor, and wrap it 
 
 The `proposed_travelling_camera` block in the settings lists the rules. Three things to know when applying it:
 
-- Hero holds of 2–3 seconds need narration timed to leave room for the action. At the selected short-form cadence (about 200 words per minute in generated speech lines, about 164 overall with pauses), plan the line length and shot hold together so the main action still lands.
+- Hero holds of 2–3 seconds need narration timed to leave room for the action. At the selected short-form cadence (about 220 words per minute in generated speech, about 200 overall with pauses), plan the line length and shot hold together so the main action still lands.
 - The travelling camera only works across physically connected sets. Budget for the connected venue before planning a film around it.
 - It is being tested on Video 004's transition-area sequence (X1–X4) before it becomes a default. If the user approves the test's look frame and motion, move these values into the main `direction`, `visual` and `captions` settings and remove this block.
 
@@ -124,7 +126,7 @@ The recent YouTube story and Facebook reel inform the directing choices: the sto
 
 ## Narration and sound
 
-Use Kokoro `am_fenrir` as the working male narrator default for new short-form videos. The user selected a compact, fluent read with brisk but controlled energy from a reference reel: about 200 words per minute in generated speech lines, with roughly 0.4-second natural gaps, or about 164 words per minute overall. Keep the baseline voice and cadence consistent, and direct emotional colour per video or scene. The shared module in `narration/` reads the voice and pace from the `voice_over` block above; a video can override them in its own script file. Kokoro accepts the voice and speed here, so emotional nuance is conveyed through wording and punctuation rather than an explicit emotion control.
+Use Kokoro `am_fenrir` as the working male narrator default for new short-form videos. The standard delivery was approved on 2026-12-24 from Video 004's narration v3: a compact, fluent read at about 220 words per minute in generated speech (about 200 overall), with no dead air. Silence at the edges of each clip is trimmed, lines follow each other about 0.1 seconds apart, and a longer pause (0.2 to 0.3 seconds) appears only where a beat or gag needs it. Keep the baseline voice and cadence consistent, and direct the emotion line by line in the video's script file: a speed per line or phrase (0.75 to 1.3) and punctuation that carries the feeling. The shared module in `narration/` reads the voice and pace from the `voice_over` block above; a video can override them in its own script file. Kokoro accepts the voice and speed here, so emotional nuance is conveyed through per-line speed, phrase breaks and punctuation rather than an explicit emotion control. Changing punctuation does not change the approved wording.
 
 Keep the narration in front of the music. Add short sound accents when they clarify contact or movement; avoid using effects as a substitute for showing the action.
 

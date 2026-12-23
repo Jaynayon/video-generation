@@ -6,8 +6,8 @@ Use [`VIDEO-GENERATION.md`](VIDEO-GENERATION.md) to find each project's creative
 
 Follow [`WORKFLOW.md`](WORKFLOW.md) for every new video. In short:
 
-- Start from the user's short brief. Draft the script and shot list for them to react to; do not ask for a full script.
-- Work through the stages in order: script, shot list, look frame, shot stills, motion check, full render. Each needs the user's approval before the next starts. Never run a full render before the per-shot stills are approved.
+- Start from the user's short brief. Draft the script for them to react to; do not ask for a full script. Finalize the script, then generate and lock the narration audio (measured timings, the user's listen), then build the shot list from those timings.
+- Work through the stages in order: script, narration (audio), shot list, look frame, shot stills, motion check, full render. Each needs the user's approval before the next starts. Never run a full render before the per-shot stills are approved.
 - Build and review one shot at a time.
 - Before reporting a visual result, open the still and describe what is in it. Report anything unchecked as "not verified"; for anything the viewer sees, that blocks the next stage.
 - When something looks wrong, find the cause before changing anything. Do not adjust output or thresholds to make a check pass.

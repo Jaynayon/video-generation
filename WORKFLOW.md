@@ -4,6 +4,8 @@ This is the process for every new video in this workspace, from idea to final ex
 
 The principle: catch each problem at the cheapest stage where it can be seen. Words are cheaper to change than stills, stills are cheaper than motion, and motion is cheaper than a full render.
 
+**The words come first, then the audio, and the picture is built around both.** The script is finalized, then the narration is generated from it, measured, listened to and locked. Shot lengths, cuts, caption times, music and sound effects all follow the timing of the spoken audio, so no shot list exists before it. An estimate is never a substitute for the measured audio.
+
 ## What the user provides
 
 A short brief is enough. Do not ask for a full script or shot list up front; draft them and let the user react.
@@ -27,16 +29,22 @@ Each stage ends with something the user can look at and an explicit approval. Do
 
 | # | Stage | What the agent produces | What the user approves | Older gate name |
 | --- | --- | --- | --- | --- |
-| 1 | Script | Narration as plain text, with word count and estimated duration against the project's words-per-minute target | The words | Gate 1 |
-| 2 | Shot list | One table row per shot: what we see, what the subject does, camera, caption, duration | That each line of narration has a visible action | Gate 1 |
-| 3 | Look frame | One still from one representative shot: final colour, lighting, character, caption style | The look. This becomes the visual standard for the video | Gate 2 |
-| 4 | Shot stills | A contact sheet with one still per shot at its midpoint, plus a second still for any shot whose action changes | Framing and staging of every shot. The user marks shots to fix; only those are redone | Gate 2 |
-| 5 | Motion check | Low-resolution clips of only the shots with difficult action or timing | That the action reads | Gate 2 |
-| 6 | Full render | The final export, its contact sheet and the QC report | The video | Gate 3 |
+| 1 | Script | The narration as plain text, with a word count and an estimated duration against the project's words-per-minute target. The estimate is a guide only | The words. Approval locks the wording | Gate 1 |
+| 2 | Narration | The audio generated from the approved script with the shared narration module: measured per-line and per-phrase timings, the measured pace and total length against the project target, and a note of any staged pauses | How it sounds. The user listens. Approval locks the audio and its timings | Gate 1 |
+| 3 | Shot list | One table row per shot, built from the locked timings: what we see, what the subject does, camera, caption, start and end taken from the audio, and any minimum hold the action needs | That each line of narration has a visible action and fits its time | Gate 1 |
+| 4 | Look frame | One still from one representative shot: final colour, lighting, character, caption style | The look. This becomes the visual standard for the video | Gate 2 |
+| 5 | Shot stills | A contact sheet with one still per shot at its midpoint, plus a second still for any shot whose action changes | Framing and staging of every shot. The user marks shots to fix; only those are redone | Gate 2 |
+| 6 | Motion check | Low-resolution clips of only the shots with difficult action or timing | That the action reads | Gate 2 |
+| 7 | Full render | The final export, its contact sheet and the QC report | The video | Gate 3 |
 
 Rules for the stages:
 
-- No full render before stage 4 is approved. A full render is the most expensive step and should hold no surprises.
+- Stage 2 is not approved from an estimate. Generate the audio with the shared narration module, report the measured pace and total length, and ask the user to listen. If the measured pace misses the project target, report it; do not widen the tolerance to pass.
+- Use one narration tool for every video. A video may override the voice or pace in its own script file and must say so; it does not get its own generator, voice or speed settings.
+- Stage the timing in the narration, not the edit. A pause, a beat or a slowed line that a gag needs belongs in the narration (as a pause or phrase break) so the shots follow it. If a shot cannot be staged in the time its line allows, change the line or its pauses and go back to stage 1 (new words) or stage 2 (new pauses or pace). Do not stretch or retime the audio to fit a shot.
+- Once a stage is approved, a change to it reopens that stage and every later one. New words reopen the script (stage 1) and with it the narration; a new voice, pace or pause reopens the narration (stage 2); either way the shot list and everything after it are affected. Say which approved artifacts it affects and get the change approved.
+- Look frames and framing of stills do not depend on timing and may be worked on while the script or narration is open, but they are not final until the shot list is approved. Midpoint stills and motion checks use the locked timeline.
+- No full render before stage 5 is approved. A full render is the most expensive step and should hold no surprises.
 - Build one shot at a time. Each shot has its own setup and update code, is rendered and looked at alone, and is then added to the film. Do not write all shots in one pass.
 - Reuse approved pieces. Characters, sets, motion cycles and caption styles live in the project's shared folders and are imported, not rebuilt or copied from another video's package.
 - When a later stage forces a change to an earlier one (a line that cannot be staged, for example), go back, change the earlier artifact, and get that change approved.
@@ -70,9 +78,9 @@ Rules for the stages:
 A video's numbered package holds, as they come to exist:
 
 - `BRIEF.md`: the user's brief.
-- The script and shot list (stages 1 and 2).
-- `look-frame.png` (stage 3) and the latest shot-still contact sheet (stage 4).
-- The film source, one current export, its contact sheet and its QC report (stage 6).
+- The narration script (stage 1), its generated audio and measurement file (stage 2), then the shot list built from them (stage 3).
+- `look-frame.png` (stage 4) and the latest shot-still contact sheet (stage 5).
+- The film source, one current export, its contact sheet and its QC report (stage 7).
 - `STATUS-HANDOFF.md`: current state only.
 
 Superseded exports and stills go to the archive folder described in `AGENTS.md`, not into Git.
