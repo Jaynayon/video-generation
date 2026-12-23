@@ -4,7 +4,7 @@ import {TEXT_COLORS} from '../../render/text-style.js';
 import {drawHookTitle,drawCardWipe,drawCardSettled,drawChip,drawKeyword,drawPill,drawEndTitle as drawSharedEndTitle} from '../../render/text-graphics.js';
 import {createLook,lightMode,venueSpot,SHOT_LOOK} from './gate3-look.js';
 import {buildVenue} from '../../render/venue.js';
-import {buildBike} from '../../animations/cycling/bikes.js';
+import {buildBike,rollWheels} from '../../animations/cycling/bikes.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
@@ -16,7 +16,7 @@ if(!window.gate3Runtime)throw new Error('Shared Mara renderer did not load');
 const R=window.gate3Runtime,T=R.THREE,{W,H,C}=R,fps=24;
 // Suit for this video. Names are in characters/wardrobe/wardrobe.js; 'baked' is the video 003 teal and coral.
 R.setDefaultSuit(R.DEFAULT_TRISUIT);
-const shotlist=await fetch('/videos/004-five-things-first-triathlon-65s/shotlist-v1.json').then(r=>r.json());
+const shotlist=await fetch('/videos/004-five-things-first-triathlon-65s/shotlist-v2.json').then(r=>r.json());
 const narration=await fetch('/videos/004-five-things-first-triathlon-65s/narration-script.json').then(r=>r.json());
 const lineMap=new Map(shotlist.narration_lines.map(x=>[x.id,x]));
 const specMap=new Map(narration.lines.map(x=>[x.id,x]));
@@ -282,7 +282,7 @@ function setupShot(shot){
     const towel=addBox(ctx,C.coral,[-.2,.03,.1],[.65,.025,.9]);ctx.towel=towel;
   }
   if(id==='X4'||id==='H2'||id==='R1'){
-    ctx.bike=addSimpleBike(ctx,[.8,0,-.2]);
+    ctx.bike=addSimpleBike(ctx,[.8,0,id==='X4'?-.33:-.5]); // X4: within reach of her hand on the saddle; H2 and R1: clear of her arm swing as she passes
     if(id==='X4'){addSign(ctx,'MOUNT LINE',[.2,1.95,-1.7],{bg:C.coral,w:1.2,h:.32});addBox(ctx,C.ink,[.2,.9,-1.72],[.05,1.8,.05]);} // above the racked bikes, on a post
   }
   if(id==='R1'){
@@ -357,6 +357,14 @@ function addMedal(chest){
   const m=R.ellipse(chest,C.gold,[.17,.1,0],[.02,.055,.055]);
   for(const z of [-.09,.09])R.rod(chest,[.13,.33,z],[.17,.14,0],.012,mat(C.coral));return m;
 }
+// A run that travels (animations/MOTION-STANDARDS.md). `cycle` is the stride's length in frames and sets the
+// speed; `x` is where she is at shot-local frame `at`. The library run places the root, so feet stay planted.
+function travelRun(m,local,{cycle,phase0,x,at=0,celebrate=false}){
+  const rate=R.RUN.cycleSeconds*fps/cycle,speed=R.RUN.speed*rate*m.scale.x;
+  return R.runAlong(m,local/fps,{startX:x-speed*at/fps,phase0,rate,celebrate});
+}
+// The camera travels with the subject by dx, keeping the shot's own framing and move.
+function follow(ctx,target,dx){ctx.camera.position.x+=dx;target.x+=dx;ctx.camera.lookAt(target);}
 function updateShot(ctx,shot,frame){
   const local=frame-shot.start_frame,duration=shot.duration_frames,u=local/duration;
   ctx.scene.userData.exposure=ctx.baseExposure;
@@ -381,10 +389,11 @@ function updateShot(ctx,shot,frame){
     }
   }else if(shot.id==='W1'){
     R.applyApprovedRunPose(m,.08+local/17,{celebrate:false});
-    m.rotation.z=local<6?Math.sin(local*.7)*.08:local<14?mix(0,1.35,smooth((local-6)/8)):1.35;
-    m.position.y=local<6?1.02:local<14?mix(1.02,.35,smooth((local-6)/8)):.35;
-    if(local>=24&&local<30)m.position.y=.35+.10*Math.sin(Math.PI*(local-24)/6);
-    if(local>=24&&local<30)m.scale.copy(m.userData.gate3BaseTransform.scale).multiplyScalar(1+.04*Math.sin(Math.PI*(local-24)/6));
+    // Wobble to frame 14 (the number card wipes in over the first 8), fall to 22, one bounce at 30 to 36, then hold.
+    m.rotation.z=local<14?Math.sin(local*.7)*.08:local<22?mix(0,1.35,smooth((local-14)/8)):1.35;
+    m.position.y=local<14?1.02:local<22?mix(1.02,.35,smooth((local-14)/8)):.35;
+    if(local>=30&&local<36)m.position.y=.35+.10*Math.sin(Math.PI*(local-30)/6);
+    if(local>=30&&local<36)m.scale.copy(m.userData.gate3BaseTransform.scale).multiplyScalar(1+.04*Math.sin(Math.PI*(local-30)/6));
     // Place the suit's edge rings after the body has moved; they are positioned in world space.
     ctx.wetsuit.coverage({torso:0,armL:0,armR:0,legL:.4,legR:1});
   }else if(shot.id==='W2'){
@@ -401,26 +410,36 @@ function updateShot(ctx,shot,frame){
     m.rotation.y=.035*Math.sin(local*.08);m.position.y=m.userData.gate3BaseTransform.position.y+.012*Math.sin(local*.12);
     if(ctx.kai){ctx.kai.rotation.y=.05*Math.sin(local*.08);setExpression(ctx.kai,'happy');}
   }else if(shot.id==='W4'){
-    R.applyApprovedRunPose(m,.10+local/17,{celebrate:false});
-    m.position.x=m.userData.gate3BaseTransform.position.x+.035*Math.sin(local*.10);
-    m.position.y=m.userData.gate3BaseTransform.position.y+.018*Math.sin(local*.42);
+    {const x0=m.userData.gate3BaseTransform.position.x,run=travelRun(m,local,{cycle:17,phase0:.10,x:x0,at:duration*.85});follow(ctx,target,run.x-x0);} // reaches the beach edge at the end; stops short of the flag pole there
     ctx.zip.update(local);
     const gripSide=m.userData.gate2Rig.sides.find(side=>side.s===1),gripTarget=ctx.zip.at(.36).add(V(0,0,.012));
     setHandTarget(m,gripSide,gripTarget);
     const progress=1-smooth(local/30);ctx.wetsuit.coverage({torso:progress,armL:progress,armR:progress,legL:1,legR:1}); // after the arm is solved, so the cuff ring follows it
     ctx.contactMetrics.push({shot:'W4',frame,hand_to_cord_m:meshWorld(gripSide.hand).distanceTo(ctx.zip.at(.36))});
   }else if(shot.id==='X1'){
-    ctx.camera.position.set(ctx.basePosition.x,ctx.basePosition.y-u*.25,ctx.basePosition.z-u*.25);ctx.camera.lookAt(0,.85,0);R.applyApprovedRunPose(m,.08+local/17,{celebrate:false});m.position.x=-.55+u*1.1;
+    ctx.camera.position.set(ctx.basePosition.x,ctx.basePosition.y-u*.25,ctx.basePosition.z-u*.25);{const run=travelRun(m,local,{cycle:17,phase0:.08,x:0,at:duration/2});ctx.camera.position.x+=run.x;ctx.camera.lookAt(run.x,.85,0);}
   }else if(shot.id==='X2'){
-    const turn=local<12?-.42:local<24?.42:0;m.rotation.y=turn;m.position.y=1.02+(local>=24&&local<36?.1:0)+.02*Math.sin(local*.12);
+    // One look per spoken word: left on "Where", right on "is", a startled hop on "mine?". Each turn eases over five frames.
+    const x2=lineMap.get('X2').chunks,isAt=x2[1].start_frame-shot.start_frame,mineAt=x2[2].start_frame-shot.start_frame;
+    m.rotation.y=local<isAt?-.42*smooth(local/5):local<mineAt?mix(-.42,.42,smooth((local-isAt)/5)):mix(.42,0,smooth((local-mineAt)/5));
+    const hop=local-mineAt;m.position.y=1.02+(hop>=0&&hop<10?.1*Math.sin(Math.PI*hop/10):0)+.02*Math.sin(local*.12);
   }else if(shot.id==='X3'){
-    // Dawn for the towel and the sign, then the same view in race light.
-    look.applyLight(ctx,frame<shot.start_frame+Math.floor(duration*.55)?'dawn':'gold');
-    R.applyApprovedRunPose(m,.08+local/20,{celebrate:false});m.position.x=-.75+u*.95;
+    // Race light throughout (the dawn-to-race change was dropped with narration v3).
+    look.applyLight(ctx,'gold'); // the line is 1.2 s: one light, one action
+    {const run=travelRun(m,local,{cycle:20,phase0:.08,x:-.2,at:duration});follow(ctx,target,run.x+.275);}
   }else if(shot.id==='X4'){
-    R.applyApprovedRunPose(m,.08+local/20,{celebrate:false});m.position.x=-.25+u*.6;if(ctx.bike)ctx.bike.position.x=.8+u*.45;
+    // She runs with the bike: it keeps a fixed place beside her, its wheels roll by the distance covered,
+    // and her near hand is solved to the saddle on every frame.
+    const run=travelRun(m,local,{cycle:20,phase0:.08,x:.05,at:duration/2});follow(ctx,target,run.x-.05);
+    if(ctx.bike){
+      const anchor=ctx.bike.getObjectByName('SaddleAnchor');ctx.bike.updateMatrixWorld(true);
+      const saddleOffset=anchor?meshWorld(anchor).x-ctx.bike.position.x:0;
+      ctx.bike.position.x=run.x+.08-saddleOffset;rollWheels(ctx.bike,run.x-(.05-run.speed*duration/fps/2));ctx.bike.updateMatrixWorld(true);
+      if(anchor){const hold=m.userData.gate2Rig.sides.find(side=>side.s===-1),grip=meshWorld(anchor).add(V(0,.03,0));setHandTarget(m,hold,grip);m.updateMatrixWorld(true);ctx.contactMetrics.push({shot:'X4',frame,hand_to_saddle_m:meshWorld(hold.hand).distanceTo(grip)});}
+    }
   }else if(shot.id==='R1'||shot.id==='R3'){
-    R.applyApprovedRunPose(m,.08+local/(shot.id==='R3'?10:17),{celebrate:false});m.position.x=-.1+u*.25;
+    // R1 starts beside the parked bike and runs away from it; R3 keeps its framing at the midpoint.
+    {const r1=shot.id==='R1',x0=r1?-.15:.025,run=travelRun(m,local,{cycle:r1?17:14,phase0:.08,x:x0,at:r1?0:duration});follow(ctx,target,run.x-x0);} // R3 ends at its approved spot, before the chute arch
   }else if(shot.id==='R2'){
     const r2=lineMap.get('R2'),heavy=r2.chunks[0].start_frame,wobbly=r2.chunks[1].start_frame,wrong=r2.chunks[2].start_frame;
     const stage=frame<heavy?'pre':frame<wobbly?'heavy':frame<wrong?'wobbly':'wrong';
@@ -446,14 +465,18 @@ function updateShot(ctx,shot,frame){
       const head=m.getObjectByName('Head');if(head)head.rotation.z=-.12;
     }
   }else if(shot.id==='F1'||shot.id==='F2'){
-    R.applyApprovedRunPose(m,.2+local/16,{celebrate:shot.id==='F1'});
-    if(shot.id==='F1'){m.position.x=-1.7+u*1.3;m.position.z=.5;}else m.position.x=-1.4+u*.4;
+    if(shot.id==='F1'){m.position.z=.5;travelRun(m,local,{cycle:16,phase0:.2,x:-.4,at:duration,celebrate:true});} // fixed camera: she runs up the chute toward it
+    else{const run=travelRun(m,local,{cycle:16,phase0:.2,x:-.3,at:duration});ctx.f2Run=run;follow(ctx,target,run.x+1.2);} // ends just short of the finish arch, passing the kids on the way
   }else if(shot.id==='F3'){
-    R.applyApprovedRunPose(m,.35+local/34,{celebrate:true});m.position.x=.9+u*1.3;m.position.z=.5;setExpression(m,'happy');
-    if(ctx.finishTape){const hit=Math.ceil((FINISH_X-.9)/1.3*duration),split=smooth((local-hit)/4);ctx.finishTape.left.position.set(FINISH_X+.5*split,TAPE_Y-.55*split,-.95-.5*split);ctx.finishTape.left.rotation.y=-1.0*split;ctx.finishTape.right.position.set(FINISH_X+.5*split,TAPE_Y-.55*split,1.1+.5*split);ctx.finishTape.right.rotation.y=1.0*split;}
+    m.position.z=.2;const run=travelRun(m,local,{cycle:34,phase0:.35,x:2.2,at:duration,celebrate:true});setExpression(m,'happy');
+    follow(ctx,target,run.x-(.9+u*1.3)); // keeps the approved framing; she now covers the ground her stride needs
+    // The tape splits when her chest reaches it, not on a chosen frame.
+    if(ctx.finishTape){const split=smooth((run.x+.1-FINISH_X)/run.speed*fps/4);ctx.finishTape.left.position.set(FINISH_X+.5*split,TAPE_Y-.55*split,-.95-.5*split);ctx.finishTape.left.rotation.y=-1.0*split;ctx.finishTape.right.position.set(FINISH_X+.5*split,TAPE_Y-.55*split,1.1+.5*split);ctx.finishTape.right.rotation.y=1.0*split;}
     if(ctx.kai){const approach=smooth((local-24)/21);ctx.kai.rotation.y=Math.PI;ctx.kai.position.x=3.1-.4*approach;ctx.kai.position.z=-1.1+.5*approach;ctx.kai.position.y=.96+.018*Math.sin(local*.25);R.applyApprovedRunPose(ctx.kai,.35+local/17,{celebrate:false});setExpression(ctx.kai,'happy');if(local>=24){const hugSide=ctx.kai.userData.gate2Rig.sides.find(s=>s.s===1);ctx.kai.updateMatrixWorld(true);m.updateMatrixWorld(true);setHandTarget(ctx.kai,hugSide,meshWorld(m.getObjectByName('Chest')).add(V(0,.08,.18)));}}
   }else if(shot.id==='H2'){
-    R.applyApprovedRunPose(m,.12+local/20);m.position.x=-.45+u*.5;m.position.y=1.02-.08*Math.abs(Math.sin(local*.18));
+    // The run places the root (R.runAlong), so the feet stay planted: a 20-frame cycle at Mara's 0.88 scale
+    // is about 1.8 m/s, roughly 4.6 m over the shot. The camera travels with her; at the shot's midpoint the frame is the approved still.
+    {const run=travelRun(m,local,{cycle:20,phase0:.12,x:-.2,at:duration/2});follow(ctx,target,run.x+.2);}
   }else if(shot.id==='B1'||shot.id==='B2'){
     m.position.x=-.3+.02*Math.sin(local*.08);m.rotation.z=.08;
     if(ctx.phone){ctx.phone.position.set(m.position.x+.36,m.position.y+.36,m.position.z+.24);ctx.phone.rotation.z=-.1;ctx.phone.updateMatrixWorld(true);setHandTarget(m,ctx.phoneSide,meshWorld(ctx.phone).add(V(0,0,.04)));}
@@ -466,10 +489,10 @@ function updateShot(ctx,shot,frame){
     }
   }
   if(shot.id==='F2'&&ctx.kids){
-    const contactStarts=[16,37,58],kidIndices=[1,2,3];
+    const contactStarts=[16,37,58],kidIndices=[0,1,2]; // the three kids she passes in this shot
     for(let i=0;i<ctx.kids.length;i++)ctx.kids[i].rotation.z=.04*Math.sin(local*.3+i);
     for(let i=0;i<contactStarts.length;i++){
-      const age=local-contactStarts[i],kid=ctx.kids[kidIndices[i]];let pulse=0;
+      const kid=ctx.kids[kidIndices[i]],age=ctx.f2Run?(ctx.f2Run.x-kid.position.x)/ctx.f2Run.speed*fps:local-contactStarts[i];let pulse=0; // each kid reacts as she passes
       if(age>=0&&age<3)pulse=1;
       else if(age>=3&&age<7)pulse=1-(age-3)/4;
       kid.userData.highFiveArm.rotation.z=-.2*pulse;
@@ -491,8 +514,8 @@ function drawCaption(frame){
   drawSharedCaption(screen2d,cap.text,{frame,startFrame:cap.start_frame,y:cap.line==='X1'?760:undefined});
 }
 function drawHook(frame){
-  const h1=shotlist.shots[0];if(frame<h1.start_frame||frame>=Math.min(h1.start_frame+66,h1.end_frame))return;
-  const fade=frame>=h1.start_frame+60?1-(frame-(h1.start_frame+60))/6:1;
+  const h1=shotlist.shots[0];if(frame<h1.start_frame||frame>=h1.end_frame)return;
+  const fade=frame>=h1.end_frame-6?(h1.end_frame-frame)/6:1;
   drawHookTitle(screen2d,{intro:['5 things I wish I knew','before my first'],title:'TRIATHLON',frame,alpha:fade});
 }
 function drawNumberCard(shot,frame){
@@ -500,9 +523,9 @@ function drawNumberCard(shot,frame){
   const num=shot.id==='P1'?1:shot.id==='W1'?2:shot.id==='X1'?3:shot.id==='R1'?4:shot.id==='F1'?5:null;
   if(!num)return;
   const title={1:'THE SWIM START',2:'THE WETSUIT',3:'TRANSITION',4:'THE FIRST RUN',5:'THE FINISH'}[num],color=[C.teal,C.coral,C.gold,C.coral,C.teal][num-1];
-  const wipe=smooth(Math.min(age,8)/8),cardAlpha=age>=36?1-(age-36)/6:1;
+  const hold=Math.min(36,shot.duration_frames-6),wipe=smooth(Math.min(age,8)/8),cardAlpha=age>=hold?Math.max(0,1-(age-hold)/6):1;
   if(age<8)drawCardWipe(screen2d,{text:String(num),wipe});
-  if(age>=8){const settle=smooth((age-8)/6),scale=mix(2.2,1,settle);drawCardSettled(screen2d,{text:String(num),scale,title:age<42?{text:title,color:cssColor(color),alpha:cardAlpha}:undefined});}
+  if(age>=8){const settle=smooth((age-8)/6),scale=mix(2.2,1,settle);drawCardSettled(screen2d,{text:String(num),scale,title:age<hold+6?{text:title,color:cssColor(color),alpha:cardAlpha}:undefined});}
 }
 function drawProgress(frame){
   const sections=[['P1','W1',1],['W1','X1',2],['X1','R1',3],['R1','F1',4],['F1','B1',5]];let active=0,activeStart=0;
@@ -526,7 +549,7 @@ function drawPops(shot,frame){
 }
 function drawBonusCard(frame){
   const six=wordChunk('B1',1);if(!six)return;
-  const start=six.start_frame-8,age=frame-start;if(age<0||age>42)return;
+  const start=six.start_frame-8,age=frame-start;if(age<0||age>42||frame>=shotlist.shots.find(s=>s.id==='B2').start_frame)return;
   const wipe=smooth(Math.min(age,8)/8),gold=cssColor(C.gold);
   if(age<8)drawCardWipe(screen2d,{text:'6?',fill:gold,wipe});
   else{const scale=mix(2.2,1,smooth((age-8)/6));drawCardSettled(screen2d,{text:'6?',fill:gold,scale});
@@ -580,5 +603,7 @@ window.gate3QcContact=()=>qc.toDataURL('image/png');
 window.gate3QcContact2=()=>qc2.toDataURL('image/png');
 window.gate3ProbeContact=()=>{const out=document.createElement('canvas');out.width=qc2.width;out.height=qcH*2;out.getContext('2d').drawImage(qc2,0,0,qc2.width,out.height,0,0,qc2.width,out.height);return out.toDataURL('image/png');};
 window.gate3ContactMetrics=()=>[...contexts.values()].flatMap(ctx=>ctx.contactMetrics||[]);
+// Motion check: ball-of-foot world positions and root x for every frame of a shot (stage 6, foot slide and travel).
+window.gate3RunProbe=id=>{const shot=shotlist.shots.find(s=>s.id===id),ctx=contexts.get(id),out=[];for(let f=shot.start_frame;f<shot.end_frame;f++){useVenue(ctx);updateShot(ctx,shot,f);out.push({frame:f,root_x:ctx.mara.position.x,camera_x:ctx.camera.position.x,feet:R.runFootProbe(ctx.mara)});}return out;};
 window.gate3Contexts=contexts; // for inspecting a shot's scene and camera from the browser console
 window.gate3Ready=true;

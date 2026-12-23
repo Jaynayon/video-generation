@@ -1,0 +1,6 @@
+{
+  "note": "Shot-local frames of picture events that sounds follow, read from the film page on shotlist-v2 (window.gate3RunProbe and gate3-film.js). Re-measure if those shots change.",
+  "w1_land_frame": 22,
+  "f2_pass_frames": [18, 28, 38],
+  "f3_tape_frame": 29
+}

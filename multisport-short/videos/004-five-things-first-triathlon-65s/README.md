@@ -34,3 +34,22 @@ The smoke option renders 48 frames plus representative probes for renderer and f
 - `qc/contact-metrics-v4.json` — measured W2 miss and W4 grip distances
 - `qc/qc-report-v4.json` and `qc/qc-report.json` — structural, audio and review results after render completion
 - `STATUS-HANDOFF.md` — final gate record and remaining limits
+
+## Narration v3 timeline (2026-12-24)
+
+The film now runs on `shotlist-v2.json`, built from the approved narration v3 (44.7 s; the film is 45.7 s). Run these from `multisport-short/`, in order, to rebuild and render:
+
+```powershell
+node videos/004-five-things-first-triathlon-65s/build-shotlist-v2.mjs
+node videos/004-five-things-first-triathlon-65s/make-audio-v2.mjs
+node videos/004-five-things-first-triathlon-65s/mix-audio-v2.mjs
+node videos/004-five-things-first-triathlon-65s/render.mjs --version=v4
+```
+
+- `build-shotlist-v2.mjs` reads `narration-measurements-v3.json`, `narration.json` and the caption grouping in `narration-script.json`.
+- `make-audio-v2.mjs` reads `sfx-cues-v2.json` for sounds that follow the picture; re-measure those frames if W1, F2 or F3 change.
+- `mix-audio-v2.mjs` needs the Git-ignored `narration-v3-24k.wav` (regenerate it with the shared narration module if it is missing) and writes `audio/first-tri-mix-v3.m4a`.
+- `render.mjs` refuses to overwrite an existing version. Render only after the shot stills and the motion check are approved.
+- `render.mjs --preview` builds the whole film at 540×960 with sound as `qc/first-tri-preview-<version>.mp4` (it replaces an earlier preview of the same version) and then prints the command for the full render. Run it yourself in a terminal; it needs no assistant. Measured on 2026-12-24: 134 s for 1,096 frames on this machine's Intel graphics.
+- Frames are drawn on the graphics card when Chrome can use one; the script prints which it used. `--software` forces software drawing, which is how every export up to `first-tri-v3.mp4` was made and is far slower.
+- The v1 scripts, `shotlist-v1.json` and the v1 and v2 mixes belong to the earlier 65 s timeline and are kept for reference.

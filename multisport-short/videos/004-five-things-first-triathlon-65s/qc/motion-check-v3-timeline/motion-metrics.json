@@ -1,0 +1,19 @@
+{
+ "created": "2026-12-24",
+ "timeline": "shotlist-v2.json (narration v3, 1,096 frames, 24 fps)",
+ "source": "window.gate3RunProbe on gate3-film.html, every frame of each shot; a foot counts as in stance while the ball is below 1.5 cm",
+ "limits": {"slip_per_frame_cm": 1, "slip_over_stance_cm": 3, "speed_tolerance": "10%", "hand_to_prop_cm": 2},
+ "run_shots": {
+  "H2": {"frames": 45, "root_x": [-1.881, 1.406], "travel_m": 3.287, "root_speed_mps": 1.793, "planned_speed_mps": 1.793, "max_slip_per_frame_cm": 0, "max_slip_over_stance_cm": 0, "stances": 5, "min_ball_y_cm": 0, "flight_frames": 16},
+  "W4": {"frames": 36, "root_x": [-2.939, 0.137], "travel_m": 3.076, "root_speed_mps": 2.109, "planned_speed_mps": 2.109, "max_slip_per_frame_cm": 0, "max_slip_over_stance_cm": 0, "stances": 5, "min_ball_y_cm": 0, "flight_frames": 12},
+  "X1": {"frames": 75, "root_x": [-3.558, 3.463], "travel_m": 7.021, "root_speed_mps": 2.277, "planned_speed_mps": 2.277, "max_slip_per_frame_cm": 0, "max_slip_over_stance_cm": 0, "stances": 9, "min_ball_y_cm": 0, "flight_frames": 26},
+  "X3": {"frames": 30, "root_x": [-2.441, -0.275], "travel_m": 2.166, "root_speed_mps": 1.793, "planned_speed_mps": 1.793, "max_slip_per_frame_cm": 0, "max_slip_over_stance_cm": 0, "stances": 4, "min_ball_y_cm": 0, "flight_frames": 9},
+  "X4": {"frames": 51, "root_x": [-1.855, 1.88], "travel_m": 3.735, "root_speed_mps": 1.793, "planned_speed_mps": 1.793, "max_slip_per_frame_cm": 0, "max_slip_over_stance_cm": 0, "stances": 6, "min_ball_y_cm": 0, "flight_frames": 15, "hand_to_saddle": {"frames": 51, "max_cm": 3.6, "mean_cm": 0.97, "frames_over_2cm": 10, "result": "fail"}},
+  "R1": {"frames": 86, "root_x": [-0.15, 7.32], "travel_m": 7.47, "root_speed_mps": 2.109, "planned_speed_mps": 2.109, "max_slip_per_frame_cm": 0, "max_slip_over_stance_cm": 0, "stances": 11, "min_ball_y_cm": 0, "flight_frames": 30},
+  "R3": {"frames": 38, "root_x": [-4.03, -0.082], "travel_m": 3.948, "root_speed_mps": 2.561, "planned_speed_mps": 2.561, "max_slip_per_frame_cm": 0, "max_slip_over_stance_cm": 0, "stances": 6, "min_ball_y_cm": 0, "flight_frames": 15},
+  "F1": {"frames": 43, "root_x": [-4.415, -0.493], "travel_m": 3.922, "root_speed_mps": 2.241, "planned_speed_mps": 2.241, "max_slip_per_frame_cm": 0, "max_slip_over_stance_cm": 0, "stances": 6, "min_ball_y_cm": 0, "flight_frames": 15},
+  "F2": {"frames": 44, "root_x": [-4.408, -0.393], "travel_m": 4.015, "root_speed_mps": 2.241, "planned_speed_mps": 2.241, "max_slip_per_frame_cm": 0, "max_slip_over_stance_cm": 0, "stances": 6, "min_ball_y_cm": 0, "flight_frames": 16, "kids_passed_at_shot_frames": [18, 28, 38]},
+  "F3": {"frames": 45, "root_x": [0.223, 2.156], "travel_m": 1.933, "root_speed_mps": 1.055, "planned_speed_mps": 1.055, "max_slip_per_frame_cm": 0, "max_slip_over_stance_cm": 0, "stances": 4, "min_ball_y_cm": 0, "flight_frames": 15, "chest_reaches_tape_at_shot_frame": 30}
+ },
+ "not_measured": ["Swim shots H1, P1 to P4", "W1 fall, W2 spin, R2 gag (still on the old in-place run pose)", "Kai in F3 and B2", "Caption sync by ear", "Audio mix by ear"]
+}
