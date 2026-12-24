@@ -19,6 +19,7 @@ Follow [`WORKFLOW.md`](WORKFLOW.md) for every new video. In short:
 
 - Store every video deliverable in its project's `videos/` folder, in its own numbered package, regardless of format or length. Do not create format-specific deliverables folders such as `shorts/` or `reels/`.
 - Work from the project folder documented by that project's instructions for local commands.
+- To preview a video, use the project skill `/preview-video` (`.claude/skills/preview-video/`). It builds the package's low-resolution preview and returns the command for the full render, which the user runs themself. Only Video 004 has a preview build so far.
 - Prefer small, reviewable changes. Preserve approved assets. Give revised exports distinct names, and never overwrite an export the user has not reviewed.
 - Keep the repository lean. Commit one current export and its latest contact sheet per video. When a revision is superseded, move it to `../video-generation-archive/` (same relative path) instead of committing it. Do not commit regenerable intermediates such as picture-only renders or pre-mix audio; see `.gitignore`.
 - Validate changes in the way the project requires and report failed checks or limits that remain unverified.
