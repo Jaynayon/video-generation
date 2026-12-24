@@ -1,0 +1,183 @@
+{
+ "checks": [
+  {
+   "motion": "swimAlong",
+   "scale": 1,
+   "declared": {
+    "cycleSeconds": 2,
+    "travelPerCycle": 2,
+    "speed": 1,
+    "depthOverChest": 0.1,
+    "pullPhase": [
+     0.144,
+     0.648
+    ],
+    "handSlip": 0.24,
+    "stroke": {
+     "roll": 45,
+     "glide": 0.6,
+     "kickAmp": 1.1,
+     "breath": true
+    }
+   },
+   "frames": 96,
+   "fps": 24,
+   "results": [
+    {
+     "check": "speed error over a cycle",
+     "value": 0,
+     "limit": "1",
+     "unit": "%",
+     "pass": true
+    },
+    {
+     "check": "root x against phase",
+     "value": 0,
+     "limit": "1",
+     "unit": "mm",
+     "pass": true
+    },
+    {
+     "check": "depth error",
+     "value": 0,
+     "limit": "1",
+     "unit": "mm",
+     "pass": true
+    },
+    {
+     "check": "right hand slip per pull",
+     "value": 0.2386,
+     "limit": "0.240 +/- 0.020",
+     "unit": "m",
+     "pass": true
+    },
+    {
+     "check": "right hand range during pull",
+     "value": 0.3349,
+     "limit": "reported",
+     "unit": "m",
+     "pass": "reported"
+    },
+    {
+     "check": "left hand slip per pull",
+     "value": 0.2412,
+     "limit": "0.240 +/- 0.020",
+     "unit": "m",
+     "pass": true
+    },
+    {
+     "check": "left hand range during pull",
+     "value": 0.3351,
+     "limit": "reported",
+     "unit": "m",
+     "pass": "reported"
+    },
+    {
+     "check": "head joint height band",
+     "value": 0.0191,
+     "limit": "0.05",
+     "unit": "m",
+     "pass": true
+    },
+    {
+     "check": "cycle repeats",
+     "value": 0,
+     "limit": "1",
+     "unit": "mm",
+     "pass": true
+    }
+   ],
+   "passed": true
+  },
+  {
+   "motion": "swimAlong",
+   "scale": 0.88,
+   "declared": {
+    "cycleSeconds": 2,
+    "travelPerCycle": 2,
+    "speed": 1,
+    "depthOverChest": 0.1,
+    "pullPhase": [
+     0.144,
+     0.648
+    ],
+    "handSlip": 0.24,
+    "stroke": {
+     "roll": 45,
+     "glide": 0.6,
+     "kickAmp": 1.1,
+     "breath": true
+    }
+   },
+   "frames": 96,
+   "fps": 24,
+   "results": [
+    {
+     "check": "speed error over a cycle",
+     "value": 0,
+     "limit": "1",
+     "unit": "%",
+     "pass": true
+    },
+    {
+     "check": "root x against phase",
+     "value": 0,
+     "limit": "1",
+     "unit": "mm",
+     "pass": true
+    },
+    {
+     "check": "depth error",
+     "value": 0,
+     "limit": "1",
+     "unit": "mm",
+     "pass": true
+    },
+    {
+     "check": "right hand slip per pull",
+     "value": 0.21,
+     "limit": "0.211 +/- 0.020",
+     "unit": "m",
+     "pass": true
+    },
+    {
+     "check": "right hand range during pull",
+     "value": 0.2947,
+     "limit": "reported",
+     "unit": "m",
+     "pass": "reported"
+    },
+    {
+     "check": "left hand slip per pull",
+     "value": 0.2123,
+     "limit": "0.211 +/- 0.020",
+     "unit": "m",
+     "pass": true
+    },
+    {
+     "check": "left hand range during pull",
+     "value": 0.2949,
+     "limit": "reported",
+     "unit": "m",
+     "pass": "reported"
+    },
+    {
+     "check": "head joint height band",
+     "value": 0.0168,
+     "limit": "0.05",
+     "unit": "m",
+     "pass": true
+    },
+    {
+     "check": "cycle repeats",
+     "value": 0,
+     "limit": "1",
+     "unit": "mm",
+     "pass": true
+    }
+   ],
+   "passed": true
+  }
+ ],
+ "passed": true
+}

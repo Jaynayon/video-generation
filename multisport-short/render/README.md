@@ -27,3 +27,12 @@ Video 004 uses all of these. Videos 001 to 003 keep their own text and are not m
 ## Venue (look frame v1 approved 2026-12-23)
 
 `venue.js` builds one connected lakeside race venue with `buildVenue(scene)`: swim bay, beach, transition, road and finish chute along X, the lake behind them, a far-shore town and four hazy ridges. The map and coordinates are in the file's header. The camera side (z of 3 to 8) is kept clear. `venue-look.html` renders the look frame, `venue-look-frame-v1.png`; `window.venueLook.sheet()` draws its four views. Video 004 uses it (see `venueSpot` in its `gate3-look.js`). The venue has changed since the look frame was approved (five rack rows, lower arch, matte water), so the frame no longer matches exactly. `look.js` holds the five shared light setups.
+
+## Added 2026-12-24 (Video 005)
+
+- `studio.js` — `buildStudio(ctx)`: a dark product studio with edge lights, a floor pool and a sweeping highlight. `setLevel(0..1)` goes from tease to lights on.
+- `swim-water.js` — `addSwimWater(scene)`: see-through water with a bed, for shots where a swimmer is drawn through the surface; `keepOutlineOverWater(person)` keeps the ink outline in front of it.
+- `page-capture.mjs` — opens a project page in headless Chrome, evaluates in it, and encodes frames with FFmpeg. For review and render scripts.
+- `swim-water.js` also has `createSwimRipples(scene)`: hand-entry rings and a wake for a `swimAlong` swimmer.
+- `props/bacteria.js` — `createBacteria(scene, …)`: clay bacteria that squirm and drift; numbers in `WRIGGLE`. Not yet through a motion check.
+- `overlays.js` — `drawMicroscopeMask(ctx, …)`: a round eyepiece mask with an iris.

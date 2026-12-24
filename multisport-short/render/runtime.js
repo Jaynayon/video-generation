@@ -3,6 +3,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
 import {setupRig} from '../animations/shared/mara-static-rig.js';
 import {prepareSwim} from '../animations/swimming/swim-rig.js';
+import {swimAlong,swimProbe,SWIM} from '../animations/swimming/swim-along.js';
 import {buildBike} from '../animations/cycling/bikes.js';
 import {createFit} from '../animations/cycling/fit.js';
 import {attachSwimCap,attachSwimGoggles,applyTrisuit,TRISUITS,DEFAULT_TRISUIT} from '../characters/wardrobe/wardrobe.js';
@@ -440,6 +441,6 @@ function characterSource(kind,suit=defaultSuit){
 }
 const cloneCharacter=(kind,suit)=>cloneSkeleton(characterSource(kind,suit));
 
-export {chinStrap,THREE,W,H,C,renderer,assets,material,mat,setupRig,prepareSwim,setupScene,addMesh,rod,tube,ellipse,labelTexture,faceExpression,headAccessory,addOutline,addBikeOutline,addPerson,addFittedCyclist,applyApprovedRunPose,RUN,runAlong,runFootProbe,ground,hillLayer,addTree,addRoad,addCrowd,addBunting,addBike,setDefaultSuit,TRISUITS,DEFAULT_TRISUIT};
+export {chinStrap,THREE,W,H,C,renderer,assets,material,mat,setupRig,prepareSwim,setupScene,addMesh,rod,tube,ellipse,labelTexture,faceExpression,headAccessory,addOutline,addBikeOutline,addPerson,addFittedCyclist,applyApprovedRunPose,RUN,runAlong,runFootProbe,SWIM,swimAlong,swimProbe,ground,hillLayer,addTree,addRoad,addCrowd,addBunting,addBike,setDefaultSuit,TRISUITS,DEFAULT_TRISUIT};
 // Film pages read the same helpers from window.gate3Runtime.
 window.gate3Runtime={chinStrap,THREE,W,H,C,renderer,assets,setupRig,prepareSwim,setupScene,addMesh,rod,tube,ellipse,labelTexture,faceExpression,headAccessory,addOutline,addBikeOutline,addPerson,addFittedCyclist,applyApprovedRunPose,RUN,runAlong,runFootProbe,ground,hillLayer,addTree,addRoad,addCrowd,addBunting,addBike,setDefaultSuit,TRISUITS,DEFAULT_TRISUIT};

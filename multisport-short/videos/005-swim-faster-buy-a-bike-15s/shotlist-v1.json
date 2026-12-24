@@ -1,0 +1,193 @@
+{
+ "video": "005",
+ "narration": "narration-measurements-v1.json",
+ "fps": 24,
+ "duration_frames": 279,
+ "minimum_hold_frames": 27,
+ "shots": [
+  {
+   "id": "S1",
+   "set": "lake",
+   "action": "Side medium-wide: Mara swims front crawl",
+   "start_frame": 0,
+   "end_frame": 46,
+   "duration_frames": 46
+  },
+  {
+   "id": "S2",
+   "set": "lake",
+   "action": "Waterline close-up, a breath toward camera",
+   "start_frame": 46,
+   "end_frame": 94,
+   "duration_frames": 48
+  },
+  {
+   "id": "S3",
+   "set": "studio",
+   "action": "Light sweeps along the bike frame",
+   "start_frame": 94,
+   "end_frame": 140,
+   "duration_frames": 46
+  },
+  {
+   "id": "S4",
+   "set": "studio",
+   "action": "Lights on: the whole bike, title",
+   "start_frame": 140,
+   "end_frame": 180,
+   "duration_frames": 40
+  },
+  {
+   "id": "S5",
+   "set": "lake",
+   "action": "High top-down: Mara small in the lake",
+   "start_frame": 180,
+   "end_frame": 218,
+   "duration_frames": 38
+  },
+  {
+   "id": "S6",
+   "set": "lake",
+   "action": "Microscope mask, bacteria",
+   "start_frame": 218,
+   "end_frame": 279,
+   "duration_frames": 61
+  }
+ ],
+ "narration_lines": [
+  {
+   "id": "L01",
+   "text": "Want to know how to swim faster and longer?",
+   "start_s": 0,
+   "end_s": 1.872,
+   "start_frame": 0,
+   "end_frame": 45,
+   "chunks": [
+    {
+     "index": 0,
+     "text": "Want to know",
+     "lowercase": "want to know",
+     "start_frame": 0,
+     "end_frame": 13
+    },
+    {
+     "index": 1,
+     "text": "how to swim",
+     "lowercase": "how to swim",
+     "start_frame": 13,
+     "end_frame": 24
+    },
+    {
+     "index": 2,
+     "text": "faster and longer?",
+     "lowercase": "faster and longer",
+     "start_frame": 24,
+     "end_frame": 45
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "text": "Here's one tip that will drastically improve your swimming.",
+   "start_s": 1.972,
+   "end_s": 4.652,
+   "start_frame": 47,
+   "end_frame": 112,
+   "chunks": [
+    {
+     "index": 0,
+     "text": "Here's one tip",
+     "lowercase": "here's one tip",
+     "start_frame": 47,
+     "end_frame": 62
+    },
+    {
+     "index": 1,
+     "text": "that will drastically",
+     "lowercase": "that will drastically",
+     "start_frame": 62,
+     "end_frame": 86
+    },
+    {
+     "index": 2,
+     "text": "improve your swimming.",
+     "lowercase": "improve your swimming",
+     "start_frame": 86,
+     "end_frame": 112
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "text": "Buy a new bike.",
+   "start_s": 5.852,
+   "end_s": 6.782,
+   "start_frame": 140,
+   "end_frame": 163,
+   "chunks": [
+    {
+     "index": 0,
+     "text": "Buy a new bike.",
+     "lowercase": "buy a new bike",
+     "start_frame": 140,
+     "end_frame": 163
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "text": "Yes, you have no hope in swimming.",
+   "start_s": 7.482,
+   "end_s": 9.014,
+   "start_frame": 180,
+   "end_frame": 216,
+   "chunks": [
+    {
+     "index": 0,
+     "text": "Yes, you have",
+     "lowercase": "yes, you have",
+     "start_frame": 180,
+     "end_frame": 194
+    },
+    {
+     "index": 1,
+     "text": "no hope in swimming.",
+     "lowercase": "no hope in swimming",
+     "start_frame": 194,
+     "end_frame": 216
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "text": "You look like bacteria moving under a microscope.",
+   "start_s": 9.114,
+   "end_s": 11.598,
+   "start_frame": 219,
+   "end_frame": 278,
+   "chunks": [
+    {
+     "index": 0,
+     "text": "You look like",
+     "lowercase": "you look like",
+     "start_frame": 219,
+     "end_frame": 234
+    },
+    {
+     "index": 1,
+     "text": "bacteria moving under",
+     "lowercase": "bacteria moving under",
+     "start_frame": 234,
+     "end_frame": 261
+    },
+    {
+     "index": 2,
+     "text": "a microscope.",
+     "lowercase": "a microscope",
+     "start_frame": 261,
+     "end_frame": 278
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "shotlist": "shotlist-v1.md",
+  "shots": [
+    {"id": "S1", "set": "venue: swim bay", "characters": {"mara": {"gear": ["swim cap", "goggles", "trisuit"], "position": "in water, swimming +X"}}},
+    {"id": "S2", "set": "venue: swim bay", "characters": {"mara": {"gear": ["swim cap", "goggles", "trisuit"], "position": "in water, swimming +X"}}},
+    {"id": "S3", "set": "studio", "characters": {}, "props": ["tt bike"]},
+    {"id": "S4", "set": "studio", "characters": {}, "props": ["tt bike"]},
+    {"id": "S5", "set": "venue: swim bay", "characters": {"mara": {"gear": ["swim cap", "goggles", "trisuit"], "position": "in water, swimming +X"}}},
+    {"id": "S6", "set": "venue: swim bay, microscope mask", "characters": {"mara": {"gear": ["swim cap", "goggles", "trisuit"], "position": "in water, swimming +X"}}, "props": ["bacteria"]}
+  ],
+  "notes": "Gear does not change. The studio is a cutaway, not a race location, so race order does not apply to it. One character; no side flips."
+}

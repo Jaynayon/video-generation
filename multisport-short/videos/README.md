@@ -16,6 +16,7 @@ Keep the ID stable once assigned. Use the next zero-padded number for new videos
 | `002` | What Is a Triathlon? Directed revision (45 seconds) | Rendered review export | [`002-what-is-a-triathlon-directed-45s/SPEC.md`](002-what-is-a-triathlon-directed-45s/SPEC.md) |
 | `003` | Life in Three Paces (32 seconds) | Full render (stage 7) complete; 14/14 acceptance checks pass | [`003-life-in-three-paces-32s/SPEC.md`](003-life-in-three-paces-32s/SPEC.md) |
 | `004` | Five Things Before Your First Triathlon (65 seconds) | Full render (stage 7) v3 rendered, QC failed one look check; v4 not rendered | [`004-five-things-first-triathlon-65s/SPEC.md`](004-five-things-first-triathlon-65s/SPEC.md) |
+| `005` | Swim Faster - Buy a Bike (about 13 seconds) | Stages 1 to 6 approved (narration v2, shot list v2, motion check v2); full render not yet run | [`005-swim-faster-buy-a-bike-15s/BRIEF.md`](005-swim-faster-buy-a-bike-15s/BRIEF.md) |
 
 Shared character models and wardrobe stay in `characters/`. Reusable running, swimming and cycling animation code and studies live in `animations/`. Video packages reference those shared sources; each package keeps its own shot choreography and deliverable assets. Private reference footage remains under `teardown/`.
 

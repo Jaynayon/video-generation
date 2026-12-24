@@ -5,6 +5,7 @@ This folder contains the shared swim rig and stroke motion, recovery timing expe
 ## Main files
 
 - `swim-rig.js` — swim pose and stroke cycle.
+- `swim-along.js` — `swimAlong`: the stroke with travel and depth set together. Use this in shots. Brief, key poses, review clip and self-check are the `swim-along-*` files; rebuild with `node animations/swimming/render-swim-along-review.mjs <version>`.
 - `swim-motion.js` — standalone browser motion review.
 - `swim-audit.mjs` and `swim-rig-report.md` — measurements and review notes.
 - `mara-swim-*.mp4`, `swim-*.png`, and JSON reports — retained previews and evidence.

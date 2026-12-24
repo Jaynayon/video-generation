@@ -1,0 +1,11 @@
+{
+  "target_seconds": 15,
+  "correct_pace": false,
+  "lines": [
+    {"id": "L01", "text": "Want to know how to swim faster and longer?", "speed": 1.15},
+    {"id": "L02", "text": "Here's one tip that will drastically improve your swimming.", "speed": 1.1},
+    {"id": "L03", "text": "Buy a new bike.", "speed": 0.9, "pause_before": 3.0},
+    {"id": "L04", "text": "Yes, you have no hope in swimming.", "speed": 1.0, "pause_before": 0.7},
+    {"id": "L05", "text": "You look like bacteria moving under a microscope.", "speed": 1.1}
+  ]
+}

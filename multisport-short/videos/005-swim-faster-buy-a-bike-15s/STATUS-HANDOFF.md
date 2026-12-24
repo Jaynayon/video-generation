@@ -1,0 +1,19 @@
+# Status: Video 005, Swim Faster - Buy a Bike
+
+Last updated: 2026-12-24.
+
+- **Stage reached:** stage 6 approved on the retimed film (v2). The user asked that the bike not appear until the narrator finishes line 2, then a slow reveal, and chose a 3 s pause; narration v2, shot list v2 and motion check v2 were built for that and approved on 2026-12-24. Stage 7, the full render, is next. No full render exists.
+- **Approved (2026-12-24):** script; narration v1; shot list v1; the `swimAlong` library motion; look frame v1 with the bike outline fix; shot stills v1; the motion in motion check v1 (v1 timeline); then the retime: narration v2, shot list v2 and motion check v2.
+- **The approved v2 parts:**
+  - Narration v2, `narration-v2-24k.wav`, 13.398 s, 233.7 words per minute, within target. The five line recordings are byte-identical to v1; only the pause before "Buy a new bike" changed, 1.2 s to 3.0 s.
+  - Shot list v2, `shotlist-v2.md` and `shotlist-v2.json`, 322 frames: S1 0-46, S2 46-112, S3 112-184, S4 184-223, S5 223-261, S6 261-322. S2 now holds until line 2 ends (4.65 s; cut at 4.67 s). S3 fills the 3 s pause.
+  - Motion check v2, `qc/motion-check-v2/` (clip, strip per shot, `motion-measurements.json`), and the preview with narration `qc/swim-bike-preview-v2.mp4` (540x960, Git-ignored).
+- **Measured on v2, all pass:** the same checks as v1 with the same limits: swim speed equals the declared 0.88 m/s in S1, S2, S5, S6; chest depth error 0 mm; every hand pull within the approved motion's range (worst 0.293 m, limit 0.2998); rings do not move once laid; camera travels at the swim's speed in S1 and S2; phase and position carry across the S1 to S2 cut; the bike and wheels are still in S3 and S4 and the tyres sit on the floor; bacteria checks as in v1. Speed, depth and camera speed are set directly by the code, so their zeros confirm the code, not the look.
+- **Reported, no limit:** swum S1 1.65 m, S2 2.38 m (v1 1.72), S5 1.36 m, S6 2.20 m. Camera travel S3 0.30 m, top speed 0.15 m/s (v1 0.24); S4 0.77 m, top speed 0.73 m/s.
+- **What the v2 strips show (all six opened):** S1: as v1, one stroke, buoys drifting left. S2: the waterline close-up runs to frame 111 with the caption "improve your swimming" still up at the last tile; the arm comes over three times. S3: starts almost black at frame 112, the lit band moves left to right along the top tube over about 2.5 s, the saddle is in frame at first and the arm pads at the end, both bright pink-white while lit, near black again by frame 183. S4: dim bike at 184, fully lit by 189, title in by 195, steady push-in. S5 and S6: as v1, shifted later.
+- **Not verified:** Whether the bacteria wriggle reads at this size. Cast shadows. Caption phrase times inside a line are shared out by letter count. The shared bike outline fix on the venue's racked bikes and on Video 004.
+- **Open oddities carried over:** S2 breath under water; S3 saddle and arm pads flare; the ring at the hand reads a little like a halo; buoys inside the microscope view; S4 push-in 0.77 m against about 0.5 m planned.
+- **Not approved as motions on their own:** the bacteria wriggle (`render/props/bacteria.js`) and the water rings (`render/swim-water.js`). The user saw both in motion check v1 and approved that check; the catalogue still lists them as not approved.
+- **Sound:** narration only. No music or effects are planned or mixed.
+- **Committed and pushed** to master on 2026-12-24. Motion check v1 (superseded) was moved to `../video-generation-archive/`, same relative path.
+- **Next step:** the user runs the full render themself from `multisport-short/`: `node videos/005-swim-faster-buy-a-bike-15s/render.mjs --version=v1` (writes `swim-bike-v1.mp4`; the film page uses shot list v2 by default). Then stage 7: export contact sheet and QC report. The user asked about background music; none exists for this video, see the sound line above.

@@ -1,0 +1,423 @@
+{
+ "frames": 322,
+ "fps": 24,
+ "results": [
+  {
+   "shot": "S1",
+   "check": "distance swum in the shot",
+   "value": 1.65,
+   "unit": "m",
+   "limit": "reported",
+   "pass": true
+  },
+  {
+   "shot": "S1",
+   "check": "swim speed (root, worst frame) against declared 0.88 m/s",
+   "value": 0,
+   "unit": "m/s error",
+   "limit": "0.01",
+   "pass": true
+  },
+  {
+   "shot": "S1",
+   "check": "depth of chest under the surface, error",
+   "value": 0,
+   "unit": "mm",
+   "limit": "1",
+   "pass": true
+  },
+  {
+   "shot": "S1",
+   "check": "right hand, pull 1 (25 frames): range in the water",
+   "value": 0.2928,
+   "unit": "m",
+   "limit": "<= 0.2998",
+   "pass": true
+  },
+  {
+   "shot": "S1",
+   "check": "left hand, pull 1 (8 frames): range in the water",
+   "value": 0.1426,
+   "unit": "m",
+   "limit": "<= 0.2998",
+   "pass": true
+  },
+  {
+   "shot": "S1",
+   "check": "left hand, pull 2 (15 frames): range in the water",
+   "value": 0.1177,
+   "unit": "m",
+   "limit": "<= 0.2998",
+   "pass": true
+  },
+  {
+   "shot": "S1",
+   "check": "water ring movement while visible",
+   "value": 0,
+   "unit": "mm",
+   "limit": "1",
+   "pass": true
+  },
+  {
+   "shot": "S1",
+   "check": "camera speed against swim speed (camera travels with her)",
+   "value": 0,
+   "unit": "m/s error",
+   "limit": "0.01",
+   "pass": true
+  },
+  {
+   "shot": "S2",
+   "check": "distance swum in the shot",
+   "value": 2.3833,
+   "unit": "m",
+   "limit": "reported",
+   "pass": true
+  },
+  {
+   "shot": "S2",
+   "check": "swim speed (root, worst frame) against declared 0.88 m/s",
+   "value": 0,
+   "unit": "m/s error",
+   "limit": "0.01",
+   "pass": true
+  },
+  {
+   "shot": "S2",
+   "check": "depth of chest under the surface, error",
+   "value": 0,
+   "unit": "mm",
+   "limit": "1",
+   "pass": true
+  },
+  {
+   "shot": "S2",
+   "check": "right hand, pull 1 (25 frames): range in the water",
+   "value": 0.2928,
+   "unit": "m",
+   "limit": "<= 0.2998",
+   "pass": true
+  },
+  {
+   "shot": "S2",
+   "check": "right hand, pull 2 (9 frames): range in the water",
+   "value": 0.0659,
+   "unit": "m",
+   "limit": "<= 0.2998",
+   "pass": true
+  },
+  {
+   "shot": "S2",
+   "check": "left hand, pull 1 (10 frames): range in the water",
+   "value": 0.1671,
+   "unit": "m",
+   "limit": "<= 0.2998",
+   "pass": true
+  },
+  {
+   "shot": "S2",
+   "check": "left hand, pull 2 (25 frames): range in the water",
+   "value": 0.293,
+   "unit": "m",
+   "limit": "<= 0.2998",
+   "pass": true
+  },
+  {
+   "shot": "S2",
+   "check": "water ring movement while visible",
+   "value": 0,
+   "unit": "mm",
+   "limit": "1",
+   "pass": true
+  },
+  {
+   "shot": "S2",
+   "check": "camera speed against swim speed (camera travels with her)",
+   "value": 0,
+   "unit": "m/s error",
+   "limit": "0.01",
+   "pass": true
+  },
+  {
+   "shot": "S2",
+   "check": "stroke phase carries across the cut from S1",
+   "value": 0,
+   "unit": "cycles",
+   "limit": "0.0001",
+   "pass": true
+  },
+  {
+   "shot": "S2",
+   "check": "position carries across the cut from S1",
+   "value": 0,
+   "unit": "mm",
+   "limit": "1",
+   "pass": true
+  },
+  {
+   "shot": "S3",
+   "check": "bike movement (it stands still)",
+   "value": 0,
+   "unit": "mm",
+   "limit": "0",
+   "pass": true
+  },
+  {
+   "shot": "S3",
+   "check": "wheel turn (still bike, still wheels)",
+   "value": 0,
+   "unit": "rad",
+   "limit": "0",
+   "pass": true
+  },
+  {
+   "shot": "S3",
+   "check": "lowest point of the bike above the floor",
+   "value": 0,
+   "unit": "mm",
+   "limit": "0 to 5",
+   "pass": true
+  },
+  {
+   "shot": "S3",
+   "check": "camera travel over the shot",
+   "value": 0.3,
+   "unit": "m",
+   "limit": "reported",
+   "pass": true
+  },
+  {
+   "shot": "S3",
+   "check": "camera top speed",
+   "value": 0.1521,
+   "unit": "m/s",
+   "limit": "reported",
+   "pass": true
+  },
+  {
+   "shot": "S3",
+   "check": "camera largest change of speed between frames",
+   "value": 0.1999,
+   "unit": "m/s2",
+   "limit": "reported",
+   "pass": true
+  },
+  {
+   "shot": "S4",
+   "check": "bike movement (it stands still)",
+   "value": 0,
+   "unit": "mm",
+   "limit": "0",
+   "pass": true
+  },
+  {
+   "shot": "S4",
+   "check": "wheel turn (still bike, still wheels)",
+   "value": 0,
+   "unit": "rad",
+   "limit": "0",
+   "pass": true
+  },
+  {
+   "shot": "S4",
+   "check": "lowest point of the bike above the floor",
+   "value": 0,
+   "unit": "mm",
+   "limit": "0 to 5",
+   "pass": true
+  },
+  {
+   "shot": "S4",
+   "check": "camera travel over the shot",
+   "value": 0.7737,
+   "unit": "m",
+   "limit": "reported",
+   "pass": true
+  },
+  {
+   "shot": "S4",
+   "check": "camera top speed",
+   "value": 0.7323,
+   "unit": "m/s",
+   "limit": "reported",
+   "pass": true
+  },
+  {
+   "shot": "S4",
+   "check": "camera largest change of speed between frames",
+   "value": 1.7543,
+   "unit": "m/s2",
+   "limit": "reported",
+   "pass": true
+  },
+  {
+   "shot": "S5",
+   "check": "distance swum in the shot",
+   "value": 1.3567,
+   "unit": "m",
+   "limit": "reported",
+   "pass": true
+  },
+  {
+   "shot": "S5",
+   "check": "swim speed (root, worst frame) against declared 0.88 m/s",
+   "value": 0,
+   "unit": "m/s error",
+   "limit": "0.01",
+   "pass": true
+  },
+  {
+   "shot": "S5",
+   "check": "depth of chest under the surface, error",
+   "value": 0,
+   "unit": "mm",
+   "limit": "1",
+   "pass": true
+  },
+  {
+   "shot": "S5",
+   "check": "right hand, pull 1 (14 frames): range in the water",
+   "value": 0.1091,
+   "unit": "m",
+   "limit": "<= 0.2998",
+   "pass": true
+  },
+  {
+   "shot": "S5",
+   "check": "left hand, pull 1 (25 frames): range in the water",
+   "value": 0.293,
+   "unit": "m",
+   "limit": "<= 0.2998",
+   "pass": true
+  },
+  {
+   "shot": "S5",
+   "check": "water ring movement while visible",
+   "value": 0,
+   "unit": "mm",
+   "limit": "1",
+   "pass": true
+  },
+  {
+   "shot": "S5",
+   "check": "camera movement (static camera)",
+   "value": 0,
+   "unit": "mm",
+   "limit": "1",
+   "pass": true
+  },
+  {
+   "shot": "S6",
+   "check": "distance swum in the shot",
+   "value": 2.2,
+   "unit": "m",
+   "limit": "reported",
+   "pass": true
+  },
+  {
+   "shot": "S6",
+   "check": "swim speed (root, worst frame) against declared 0.88 m/s",
+   "value": 0,
+   "unit": "m/s error",
+   "limit": "0.01",
+   "pass": true
+  },
+  {
+   "shot": "S6",
+   "check": "depth of chest under the surface, error",
+   "value": 0,
+   "unit": "mm",
+   "limit": "1",
+   "pass": true
+  },
+  {
+   "shot": "S6",
+   "check": "right hand, pull 1 (11 frames): range in the water",
+   "value": 0.1753,
+   "unit": "m",
+   "limit": "<= 0.2998",
+   "pass": true
+  },
+  {
+   "shot": "S6",
+   "check": "right hand, pull 2 (25 frames): range in the water",
+   "value": 0.2928,
+   "unit": "m",
+   "limit": "<= 0.2998",
+   "pass": true
+  },
+  {
+   "shot": "S6",
+   "check": "left hand, pull 1 (25 frames): range in the water",
+   "value": 0.293,
+   "unit": "m",
+   "limit": "<= 0.2998",
+   "pass": true
+  },
+  {
+   "shot": "S6",
+   "check": "left hand, pull 2 (3 frames): range in the water",
+   "value": 0.0597,
+   "unit": "m",
+   "limit": "<= 0.2998",
+   "pass": true
+  },
+  {
+   "shot": "S6",
+   "check": "water ring movement while visible",
+   "value": 0,
+   "unit": "mm",
+   "limit": "1",
+   "pass": true
+  },
+  {
+   "shot": "S6",
+   "check": "camera movement (static camera)",
+   "value": 0,
+   "unit": "mm",
+   "limit": "1",
+   "pass": true
+  },
+  {
+   "shot": "S6",
+   "check": "stroke phase carries across the cut from S5",
+   "value": 0,
+   "unit": "cycles",
+   "limit": "0.0001",
+   "pass": true
+  },
+  {
+   "shot": "S6",
+   "check": "bacteria creep, slowest to fastest",
+   "value": "0.093 to 0.1491",
+   "unit": "body lengths/s",
+   "limit": "reported",
+   "pass": true
+  },
+  {
+   "shot": "S6",
+   "check": "bacteria tail swing, smallest to largest",
+   "value": "0.1591 to 0.16",
+   "unit": "body lengths",
+   "limit": "reported",
+   "pass": true
+  },
+  {
+   "shot": "S6",
+   "check": "bacteria sideways slide over the shot (worst)",
+   "value": 9.7847,
+   "unit": "mm",
+   "limit": "20",
+   "pass": true
+  },
+  {
+   "shot": "S6",
+   "check": "smallest gap between any bacterium and the line of her body",
+   "value": 0.7772,
+   "unit": "m",
+   "limit": ">= 0.35 (an arm's sweep to the side)",
+   "pass": true
+  }
+ ],
+ "passed": true
+}
