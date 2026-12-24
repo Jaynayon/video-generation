@@ -156,6 +156,7 @@ A full render is made only after stage 6 is approved. Write these as a script (`
 | No orphan captions | Measure | No caption without speech under it (except Kai's line, which must have Kai's voice). |
 | Music content | Measure | Mid-range (200 Hz to 1.3 kHz) music energy present outside the wall section. |
 | Loudness | Measure | −14 LUFS integrated ± 1. |
+| Narrator in front | Measure | Music and effects are never as loud as the narrator: at least 12 dB under the voice while it speaks; the loudest 0.4 s of music and effects at least 8 dB under the voice's speaking level (effects alone 10 dB); their peak at least 6 dB under the voice's peak. See "Narration and sound" in `PROJECT-DIRECTION.md`. Report the numbers; the user still listens. **New** |
 | Brightness and saturation | Measure | Per shot over the full sequence, within the targets from the look frame; report the numbers. |
 | End card | Measure | Some motion on every frame (not two identical consecutive frames for more than 12 frames). |
 | Loop | Measure | SSIM between the last frame and the first frame ≥ 0.8, when the video is specified as a loop. |

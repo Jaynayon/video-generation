@@ -1,0 +1,65 @@
+{
+ "mix": "swim-bike-mix-v3.m4a",
+ "shotlist": "shotlist-v2.json",
+ "narration": "narration-v2-24k.wav",
+ "duration_seconds": 13.417,
+ "integrated_lufs": -14.02,
+ "true_peak_db": -0.95,
+ "loudness_range": 5.5,
+ "target_lufs": -14,
+ "loudness_pass": true,
+ "before_normalising": {
+  "integrated_lufs": -13.44,
+  "true_peak_db": -0.12
+ },
+ "voice_rms_db_in_speech": -18.6,
+ "bed_rms_db_in_speech": -37.5,
+ "bed_rms_db_by_shot": {
+  "S1": -38.7,
+  "S2": -39.9,
+  "S3": -32.9,
+  "S4": -31.4,
+  "S5": -44.3,
+  "S6": -37.8
+ },
+ "cues": {
+  "music": "whole film",
+  "reveal_swell_s": [
+   4.667,
+   7.667
+  ],
+  "lights_clunk_s": 7.667,
+  "microscope_whoosh_s": 10.875,
+  "microscope_click_s": 11.208
+ },
+ "voice_over_bed_db": 18.9,
+ "rule": {
+  "bed_under_voice_while_speaking_db": {
+   "value": 18.9,
+   "limit": ">= 12",
+   "pass": true
+  },
+  "loudest_0_4s_of_music_and_effects_under_voice_db": {
+   "value": 8.6,
+   "at_s": 7.4,
+   "limit": ">= 8",
+   "pass": true
+  },
+  "loudest_0_4s_of_effects_alone_under_voice_db": {
+   "value": 10.8,
+   "limit": ">= 10",
+   "pass": true
+  },
+  "loudest_0_4s_of_music_alone_under_voice_db": {
+   "value": 10.6,
+   "limit": "reported"
+  },
+  "peak_of_music_and_effects_under_voice_peak_db": {
+   "value": 13.5,
+   "limit": ">= 6",
+   "pass": true
+  }
+ },
+ "water_under_voice_while_speaking_db": 23.4,
+ "rule_pass": true
+}

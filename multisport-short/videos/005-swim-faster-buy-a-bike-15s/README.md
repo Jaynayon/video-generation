@@ -19,6 +19,8 @@ A short comedy gag in 9:16. See `BRIEF.md`.
 | `render-contact.mjs`, `measure-look.mjs` | Contact sheet and brightness/saturation tools |
 | `render.mjs` | Preview (`--preview`), motion check (`--motion-check=v1`) and the full export (`--version=v1`, refuses to overwrite) |
 | `qc/motion-check-v2/` | Per-shot clips, strips and measurements (v1 is in the archive folder) |
+| `make-audio.mjs` | Synthesises the music and effects from the shot list and mixes them under the narration; refuses to overwrite a mix |
+| `audio/swim-bike-mix-v3.m4a`, `audio/swim-bike-mix-v3.json` | Mix v3 and its loudness and narrator-in-front report (approved; v1 and v2 are in the archive folder) |
 | `STATUS-HANDOFF.md` | Current state only |
 
 Commands (from `multisport-short/`):
@@ -30,4 +32,6 @@ Commands (from `multisport-short/`):
     node videos/005-swim-faster-buy-a-bike-15s/measure-look.mjs <frame> [frame...]
     node videos/005-swim-faster-buy-a-bike-15s/render.mjs --preview --version=v3
     node videos/005-swim-faster-buy-a-bike-15s/render.mjs --motion-check=v3
-    node videos/005-swim-faster-buy-a-bike-15s/render.mjs --version=v1
+    node videos/005-swim-faster-buy-a-bike-15s/make-audio.mjs v4
+    node videos/005-swim-faster-buy-a-bike-15s/render.mjs --preview --version=v6 --mix=v3
+    node videos/005-swim-faster-buy-a-bike-15s/render.mjs --version=v1 --mix=v3

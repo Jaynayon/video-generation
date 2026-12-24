@@ -4,14 +4,14 @@
 //   node videos/005-swim-faster-buy-a-bike-15s/render.mjs --motion-check=v1          a clip and a frame strip per shot, and the measurements, into qc/motion-check-<version>/
 // Frames are drawn on the graphics card when Chrome can use one; --software forces software drawing.
 // The film page draws shot list v2 (narration v2). --version names the output files only.
-// Sound: the narration only. There is no music or effects mix for this video yet.
+// Sound: the narration only, unless --mix=v1 names a mix made by make-audio.mjs (audio/swim-bike-mix-v1.m4a: narration, music and effects).
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {openPage,encodeFrames,findFfmpeg} from '../../render/page-capture.mjs';
 const here=path.dirname(fileURLToPath(import.meta.url)),arg=name=>process.argv.find(a=>a.startsWith(`--${name}=`))?.split('=')[1];
-const preview=process.argv.includes('--preview'),motion=arg('motion-check'),version=arg('version')||motion||'v1',software=process.argv.includes('--software');
+const preview=process.argv.includes('--preview'),motion=arg('motion-check'),version=arg('version')||motion||'v1',software=process.argv.includes('--software'),mix=arg('mix');
 if(!/^v\d+$/.test(version))throw new Error(`Invalid version: ${version}`);
 const exists=file=>fs.access(file).then(()=>true,()=>false),ffmpeg=await findFfmpeg();
 const run=args=>{const r=spawnSync(ffmpeg,args,{encoding:'utf8',windowsHide:true,maxBuffer:4e6});if(r.error)throw r.error;if(r.status!==0)throw new Error(`FFmpeg failed: ${r.stderr}`);};
@@ -19,7 +19,7 @@ const p=await openPage('videos/005-swim-faster-buy-a-bike-15s/film.html',{ready:
 console.log(`Drawing frames with: ${p.graphics}`);
 try{
   const shotlist=await p.evaluate('window.film.shotlist'),frame=i=>p.evaluate(`window.film.renderFrame(${i})`);
-  const audio=path.join(here,shotlist.narration_audio); // the narration the shot list was built from
+  const audio=mix?path.join(here,'audio',`swim-bike-mix-${mix}.m4a`):path.join(here,shotlist.narration_audio); // a named mix, or the narration the shot list was built from
   if(motion){
     const dir=path.join(here,'qc',`motion-check-${version}`);if(await exists(dir))throw new Error(`Refusing to overwrite ${dir}`);await fs.mkdir(dir,{recursive:true});
     for(const shot of shotlist.shots){
@@ -40,9 +40,9 @@ try{
     const raw=picture.replace('.mp4','.tmp.mp4');
     await encodeFrames(raw,shotlist.duration_frames,async i=>{if(i%48===0)console.log(`Rendered ${i}/${shotlist.duration_frames} frames`);return frame(i);});
     if(preview){run(['-y','-v','error','-i',raw,'-vf','scale=540:960','-c:v','libx264','-crf','21','-pix_fmt','yuv420p',picture]);await fs.rm(raw);}else await fs.rename(raw,picture);
-    run(['-y','-v','error','-i',picture,'-i',audio,'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart',out]);
+    run(['-y','-v','error','-i',picture,'-i',audio,'-map','0:v:0','-map','1:a:0','-c:v','copy',...(mix?['-c:a','copy']:['-c:a','aac','-b:a','160k']),'-movflags','+faststart',out]);
     if(preview)await fs.rm(picture);
-    console.log(JSON.stringify({[preview?'preview':'export']:out,size:preview?'540x960':'1080x1920',frames:shotlist.duration_frames,fps:shotlist.fps},null,1));
-    if(preview)console.log(`Full render, from multisport-short/:\n  node videos/005-swim-faster-buy-a-bike-15s/render.mjs --version=${version}`);
+    console.log(JSON.stringify({[preview?'preview':'export']:out,size:preview?'540x960':'1080x1920',frames:shotlist.duration_frames,fps:shotlist.fps,sound:path.basename(audio)},null,1));
+    if(preview)console.log(`Full render, from multisport-short/:\n  node videos/005-swim-faster-buy-a-bike-15s/render.mjs --version=${version}${mix?` --mix=${mix}`:""}`);
   }
 }finally{await p.close();}

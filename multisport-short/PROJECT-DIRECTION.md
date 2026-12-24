@@ -129,6 +129,14 @@ Use Kokoro `am_fenrir` as the working male narrator default for new short-form v
 
 Keep the narration in front of the music. Add short sound accents when they clarify contact or movement; avoid using effects as a substitute for showing the action.
 
+**Music and effects are never as loud as the narrator** (rule set by the user on 2026-12-24, after effects in Video 005 mix v1 made the narrator hard to hear). This holds for the whole film, including gaps where nobody speaks. Every mix is measured against the level of the narrator's speech, and a mix that misses any of these is not offered for approval:
+
+- While the narrator speaks, music and effects together sit at least 12 dB under the voice.
+- At any moment, the loudest 0.4 seconds of music and effects together sit at least 8 dB under the voice's speaking level; effects on their own at least 10 dB under.
+- The highest peak of music and effects is at least 6 dB under the voice's highest peak.
+
+The numbers are the first working values and can be tightened after a listen. Unless a brief says otherwise, a video has one music bed that plays through the whole film; it may thin out for a beat but does not stop.
+
 ## Captions
 
 Keep captions brief and timed to the phrase they support. Emphasize an action word when it improves comprehension, and preserve the lower safe area without covering Mara’s face, hands or the sport equipment.
