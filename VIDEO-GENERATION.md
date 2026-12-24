@@ -7,6 +7,7 @@ This file is the workspace index for multiple video projects and their configura
 | Project | Type | Project guide | Direction settings | Video catalog | Current state |
 | --- | --- | --- | --- | --- |
 | `multisport-short/` | Animated multisport explainer | [`multisport-short/README.md`](multisport-short/README.md) | [`multisport-short/PROJECT-DIRECTION.md`](multisport-short/PROJECT-DIRECTION.md) | [`multisport-short/videos/README.md`](multisport-short/videos/README.md) | [`multisport-short/PROJECT-STATE.md`](multisport-short/PROJECT-STATE.md) |
+| `creator-style-short/` | Animated creator-style test Shorts | [`creator-style-short/README.md`](creator-style-short/README.md) | [`creator-style-short/PROJECT-DIRECTION.md`](creator-style-short/PROJECT-DIRECTION.md) | [`creator-style-short/videos/README.md`](creator-style-short/videos/README.md) | [`creator-style-short/PROJECT-STATE.md`](creator-style-short/PROJECT-STATE.md) |
 
 When a new project type is added, give it a dedicated folder and a `PROJECT-DIRECTION.md`, then add a row here. Examples could include creator content, horror or comedy; their tone and voice settings belong to those projects rather than the workspace-wide defaults.
 

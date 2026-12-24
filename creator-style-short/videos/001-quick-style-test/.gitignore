@@ -1,0 +1,9 @@
+node_modules/
+out/
+work/
+__pycache__/
+.env
+.remotion-binaries/
+.remotion-tmp/
+
+teardown/*/work/
