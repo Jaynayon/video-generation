@@ -2,7 +2,7 @@
 
 These checks sit inside the stages of [`../WORKFLOW.md`](../WORKFLOW.md). Each stage has its own checks, and a stage is not put to the user for approval until its checks are done and reported. They do not replace looking at the picture and listening to the audio.
 
-Rows marked **New** were added when the checks were regrouped by stage (2026-12-24); they have no automation yet and are done and reported by hand. Every other row comes from the earlier whole-film checklist with its rule unchanged; rows split across stages (for example the contact checks, which appear in stages 5 and 6) keep the same rule. "Measure" means a script can compute it; "Look" means it is done by eye on stills or clips and written down; "Listen" means by ear.
+Rows marked **New** were added when the checks were regrouped by stage (2026-12-24); they have no automation yet and are done and reported by hand. Every other row comes from the earlier whole-film checklist with its rule unchanged; rows split across stages (for example the contact checks, which appear in stages 5 and 6) keep the same rule. Rows marked **Motion** came from the motion review the same day. Rows marked **Polish** (script) and **Assess** (shot list) were added later that day to cover script polishing, scene assessment and the list of sets and props to build; they are also done by hand. "Measure" means a script can compute it; "Look" means it is done by eye on stills or clips and written down; "Listen" means by ear.
 
 ## 0. What counts as passing
 
@@ -19,6 +19,12 @@ Rows marked **New** were added when the checks were regrouped by stage (2026-12-
 |---|---|---|
 | Fixed lines kept | Look | Every line the brief says to keep word for word is present and unchanged. **New** |
 | Word count and estimate reported | Measure | Word count and estimated length against the project pace, reported as a guide only. **New** |
+| Hook first | Look | The first line gives the viewer a reason to keep watching, and it is spoken within about three seconds. **Polish** |
+| One idea per line | Look | Each line carries one idea that one action can show. A line that needs two actions is split, or the script says which one is shown. **Polish** |
+| Every line can be shown | Look | Beside each line, the draft has a few words on what the viewer would see. A line with nothing to show is rewritten or cut. These picture notes are a guide for the shot list, not a shot list. **Polish** |
+| Lines sized for their picture | Measure | Each line's estimated spoken time is listed. A line under about 1.5 seconds can carry only one simple action, and a line whose picture needs longer (a fall, a turn, a reveal) has the words or a marked pause to give it room. **Polish** |
+| Reads aloud | Look | Read at the project pace, no line trips the tongue or runs past one breath, and every gag beat is marked as a pause or phrase break. **Polish** |
+| Payoff | Look | The last line lands the idea or the joke; it does not trail off. **Polish** |
 | Wording is final | Look | The words are the ones the user approved. After approval, any change is a reopening of this stage. **New** |
 
 ## 2. Narration
@@ -43,6 +49,11 @@ Rows marked **New** were added when the checks were regrouped by stage (2026-12-
 | Continuity table | Measure | Write `continuity.json`: for every shot, the set (location), each character's gear (cap, goggles, helmet, sunglasses, shoes, bib) and their position (lane / side). The check fails if gear changes between two shots without a shot that shows the change; if a set appears out of race order (for example the run track during T1); or if Kai's side (left or right of Mara) flips between consecutive shots without a planned crossing. |
 | Motion plan | Look | Every shot with movement names its library motion (or says a new one is needed), the distance and speed the subject travels, whether the camera travels with it, and each contact with its frame. The travel fits the set and the shot's length at the motion's speed; if it does not, the shot is restaged or a slower motion variant is planned. New motions are listed so they can be built and approved first. **Motion** |
 | Captions planned | Look | Caption timing follows the narration phrases; any shot that needs a raised caption (to keep a subject clear) says so. **New** |
+| Action fits its time | Measure | Each shot lists its action beats with the frames each needs (wind-up, action, settle), and the total is no more than the shot's length. A shot under 36 frames carries one action. A shot that does not fit goes back to the narration; it is not squeezed. **Assess** |
+| Shots cut together | Look | Where two neighbouring shots share a place, the subject starts the second roughly where the first left them, travelling the same way across the screen. Two shots that cover the same ground, or a jump in position, are restaged or separated by a visible change of place or time. **Assess** |
+| What the line names is seen | Look | Each shot states its shot size and where the subject sits in frame. Whatever the line names (a sign, a bike, the tape) is in frame, readable and not covered by the subject when it is spoken. **Assess** |
+| Library checked | Look | For every motion in the motion plan, the catalogue row in `animations/MOTION-STANDARDS.md` is named. "New motion needed" is written only after the catalogue and the `animations/` folders were searched, and it says what was looked for. **Motion** |
+| Build list | Look | One list of everything the video needs on screen: sets, props, characters, outfits, and graphics such as signs and cards. Each item is marked "exists" with the shared file it comes from (opened to confirm), or "to build" with where it will live. Shared pieces go in the project's shared folders, not the video's package. The user approves the "to build" items with the shot list, and each is built and shown (in the look frame or the stills) before the shots that need it. **Assess** |
 
 ## 4. Look frame
 

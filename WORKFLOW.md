@@ -29,9 +29,9 @@ Each stage ends with something the user can look at and an explicit approval. Do
 
 | # | Stage | What the agent produces | What the user approves |
 | --- | --- | --- | --- |
-| 1 | Script | The narration as plain text, with a word count and an estimated duration against the project's words-per-minute target. The estimate is a guide only | The words. Approval locks the wording |
+| 1 | Script | A first draft from the brief, then a polish pass before it is shown: the narration as plain text, a few words beside each line on what the viewer would see, each line's estimated spoken time, and a word count and estimated duration against the project's words-per-minute target. The estimates are a guide only | The words. Approval locks the wording |
 | 2 | Narration | The audio generated from the approved script with the shared narration module: measured per-line and per-phrase timings, the measured pace and total length against the project target, and a note of any staged pauses | How it sounds. The user listens. Approval locks the audio and its timings |
-| 3 | Shot list | One table row per shot, built from the locked timings: what we see, what the subject does, camera, caption, start and end taken from the audio, and any minimum hold the action needs. For every shot with movement, a motion plan: which library motion it uses (or that a new one is needed), how far and how fast the subject travels, whether the camera travels with it, and each contact and its frame | That each line of narration has a visible action and fits its time, and the list of new motions to build |
+| 3 | Shot list | One table row per shot, built from the locked timings: what we see, what the subject does, camera, caption, start and end taken from the audio, and any minimum hold the action needs. For every shot with movement, a motion plan: which library motion it uses (or that a new one is needed), how far and how fast the subject travels, whether the camera travels with it, and each contact and its frame. With it, an assessment (each shot's action beats against its length, and how neighbouring shots cut together) and a build list: every set, prop, character, outfit and graphic the video needs, marked as existing in the shared folders or to be built | That each line of narration has a visible action and fits its time, the list of new motions to build, and the list of sets, props and graphics to build |
 | 4 | Look frame | One still from one representative shot: final colour, lighting, character, caption style | The look. This becomes the visual standard for the video |
 | 5 | Shot stills | A contact sheet with one still per shot at its midpoint, plus a second still for any shot whose action changes | Framing and staging of every shot. The user marks shots to fix; only those are redone |
 | 6 | Motion check | A low-resolution clip at real speed of every shot in which anything moves, a frame strip of each (every second frame for cycles and contacts), and the motion measurements | That every shot moves believably and the action reads. The user watches the clips |
@@ -48,6 +48,7 @@ Rules for the stages:
 - The motion check covers every shot with movement, not a sample. Animation is what the viewer watches; it gets the most thorough check in the workflow. The rules for believable movement are in the project's motion standards (multisport: [`multisport-short/animations/MOTION-STANDARDS.md`](multisport-short/animations/MOTION-STANDARDS.md)).
 - Build one shot at a time. Each shot has its own setup and update code, is rendered and looked at alone, and is then added to the film. Do not write all shots in one pass.
 - Reuse approved pieces. Characters, sets, motion cycles and caption styles live in the project's shared folders and are imported, not rebuilt or copied from another video's package.
+- Name what has to be built before building shots. The shot list's build list names every set, prop, character, outfit and graphic, checked against the shared folders. Anything to build is approved with the shot list, built in the shared folders when it is reusable, and shown in the look frame or the stills before the shots that need it. Do not discover a missing set or prop while building a shot.
 - Reuse is the default, not a limit. When a shot needs a motion the library does not have, build a new one. Do not bend an unsuitable existing cycle to fit, and do not write the motion as one-off code inside the video's package. A new motion is built in the project's animation library, checked and approved on its own (key poses, then a review clip the user watches), and only then used in the shot. The shot list names the new motions a video needs so they can be built before the shots that depend on them.
 - When a later stage forces a change to an earlier one (a line that cannot be staged, for example), go back, change the earlier artifact, and get that change approved.
 
@@ -57,9 +58,9 @@ Each stage has its own checks. Before asking for approval, run them, report each
 
 | Stage | The checks, in short |
 | --- | --- |
-| 1 Script | Fixed lines kept word for word; word count and estimate reported; the wording is the final text |
+| 1 Script | Fixed lines kept word for word; hook in the first line; one idea per line that a picture can show; lines sized for their picture; reads aloud cleanly; the last line pays off; word count and estimate reported; the wording is the final text |
 | 2 Narration | Made with the shared tool and the project voice (or a declared override); matches the approved script; measured pace and length reported against the target; no dead air; delivery suits each line (the user listens) |
-| 3 Shot list | Built from the measured timings; contiguous frame ranges and the right total; minimum holds; every narration line has a visible action; continuity written and consistent; a motion plan for every moving shot, with travel that fits the set and the time |
+| 3 Shot list | Built from the measured timings; contiguous frame ranges and the right total; minimum holds; every narration line has a visible action; continuity written and consistent; a motion plan for every moving shot, with travel that fits the set and the time; the library searched before a new motion is asked for; each shot's action fits its length; neighbouring shots cut together; what each line names is seen; a build list of sets, props and graphics marked existing or to build |
 | 4 Look frame | Matches the project direction; shared defaults (outline, suit, text style) applied; brightness and saturation targets set from it |
 | 5 Shot stills | One line per shot on what the viewer sees; subject and head in frame; text clear of faces, hands, equipment and safe zones; gear, coverage and planned contacts right at the still; no empty void; brightness and saturation within targets |
 | 6 Motion check | Every moving shot watched as a clip; no sliding feet, hands or wheels; travel matches the cycle; bodies bend through the joints and keep a support; falls follow gravity; props move with what holds them; every action in the shot list is built; rig and contact rules hold over time; library motions used and approved; actions land on their words; text stays clear as the subject moves |
@@ -96,7 +97,7 @@ Each stage has its own checks. Before asking for approval, run them, report each
 A video's numbered package holds, as they come to exist:
 
 - `BRIEF.md`: the user's brief.
-- The narration script (stage 1), its generated audio and measurement file (stage 2), then the shot list built from them (stage 3).
+- The narration script with its picture notes (stage 1), its generated audio and measurement file (stage 2), then the shot list built from them, with its motion plan and build list (stage 3).
 - `look-frame.png` (stage 4) and the latest shot-still contact sheet (stage 5).
 - The motion-check clips, frame strips and measurements (stage 6).
 - The film source, one current export, its contact sheet and its QC report (stage 7).
