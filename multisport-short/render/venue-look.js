@@ -21,7 +21,7 @@ const VIEWS={
 
 const ctx=R.setupScene({cameraPosition:VIEWS.establishing.cam,target:VIEWS.establishing.target,fov:42,exposure:1.15});
 const {scene,camera}=ctx;camera.far=600;camera.updateProjectionMatrix();
-const venue=buildVenue(scene);
+const venue=buildVenue(scene,{sceneryStyle:'current'}); // preserve the approved look-frame reference
 
 // Morning light: warm low key from camera-left, rim from the sun's side, cool fill, haze toward the horizon.
 const hemi=scene.children.find(o=>o.isHemisphereLight),[key,rim,fill]=scene.children.filter(o=>o.isDirectionalLight);

@@ -3,6 +3,7 @@
 Last updated: 2026-12-24.
 
 - **Stage reached:** stage 6 approved on the retimed film (v2). The user asked that the bike not appear until the narrator finishes line 2, then a slow reveal, and chose a 3 s pause; narration v2, shot list v2 and motion check v2 were built for that and approved on 2026-12-24. Stage 7, the full render, is next. No full render exists.
+- **Scenery style preference (2026-12-24):** The user preferred the painted scenery study. New shared venue builds now use it by default. Video 005 stays explicitly on `sceneryStyle: 'current'` to preserve its stage 6 approved look; no full film render used the painted finish. The S1/S2 study is in `qc/visual-style-study-v9/`; its paired stills show current on the left and painted on the right, with stable contours in the sampled S2 motion. The study builder confirms that a fresh venue build defaults to painted. The plan is in `../../../.codex/plans/multisport-creator-style-visuals.md`. The studio backdrop needs a separate treatment study.
 - **Approved (2026-12-24):** script; narration v1; shot list v1; the `swimAlong` library motion; look frame v1 with the bike outline fix; shot stills v1; the motion in motion check v1 (v1 timeline); then the retime: narration v2, shot list v2 and motion check v2.
 - **The approved v2 parts:**
   - Narration v2, `narration-v2-24k.wav`, 13.398 s, 233.7 words per minute, within target. The five line recordings are byte-identical to v1; only the pause before "Buy a new bike" changed, 1.2 s to 3.0 s.

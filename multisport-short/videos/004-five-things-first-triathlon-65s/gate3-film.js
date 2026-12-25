@@ -22,7 +22,7 @@ const lineMap=new Map(shotlist.narration_lines.map(x=>[x.id,x]));
 const specMap=new Map(narration.lines.map(x=>[x.id,x]));
 const look=createLook(R); // chapter light, sky and haze (render/look.js)
 // One shared lakeside venue. It is a single object, moved into whichever shot is being drawn (useVenue).
-const venue=buildVenue(new T.Group());
+const venue=buildVenue(new T.Group(),{sceneryStyle:'current'}); // preserve this approved film's existing scenery look
 function useVenue(ctx){
   const {at,lift,ownWater}=ctx.venueSpot;
   if(venue.group.parent!==ctx.scene)ctx.scene.add(venue.group);

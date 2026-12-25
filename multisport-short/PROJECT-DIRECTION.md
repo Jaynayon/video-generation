@@ -43,7 +43,14 @@ visual:
   default_suit: 'TriScript uniform trisuit (triscript-uniform)'
   alternate_suit: 'Teal and coral; Video 003 Mara and Kai colorways are also available through characters/wardrobe/wardrobe.js'
   outline:
-    treatment: 'Thin dark ink rim on visible athletes and bicycle meshes; no outline on scenery.'
+    treatment: 'Thin dark ink rim on visible athletes and bicycle meshes, plus contour shells on selected opaque venue scenery. Leave water and clouds unoutlined.'
+    status: preferred
+  scenery_finish:
+    treatment: 'Painted surface maps with fine grain, seams and color variation, plus dark ink edges on selected opaque venue scenery.'
+    default: 'New shared venue builds use painted-scenery-study-v1.'
+    source_of_truth: 'render/painted-style.js, applied by render/venue.js.'
+    legacy_override: "Pass {sceneryStyle: 'current'} to preserve the look of an existing approved scene."
+    exclusions: 'Water, clouds, athletes, bicycles and the studio backdrop keep their own materials and treatments.'
     status: preferred
   shoulder_profile:
     treatment: 'Slightly broader athletic shoulders, using the Video 003 shoulder widening (its look and model work, stages 4 to 6) as the candidate reference.'

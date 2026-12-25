@@ -19,6 +19,7 @@ Follow [`WORKFLOW.md`](WORKFLOW.md) for every new video. In short:
 
 - Store every video deliverable in its project's `videos/` folder, in its own numbered package, regardless of format or length. Do not create format-specific deliverables folders such as `shorts/` or `reels/`.
 - Work from the project folder documented by that project's instructions for local commands.
+- For new multisport videos, follow `multisport-short/PROJECT-DIRECTION.md`'s `scenery_finish`: new `buildVenue()` calls inherit the painted scenery preset. Remove a legacy `{sceneryStyle: 'current'}` override from copied examples unless the shot is preserving an existing approved look. The studio backdrop has a separate style and review.
 - To start a new video, use the project skill `/create-video` (`.claude/skills/create-video/`). It sets up the numbered package from a short brief and walks the parts in order: script, narration, shot list with its motion plan and build list, look frame, shot stills, motion check, render.
 - To preview a video, use the project skill `/preview-video` (`.claude/skills/preview-video/`). It builds the package's low-resolution preview and returns the command for the full render, which the user runs themself. Only Video 004 has a preview build so far.
 - Prefer small, reviewable changes. Preserve approved assets. Give revised exports distinct names, and never overwrite an export the user has not reviewed.

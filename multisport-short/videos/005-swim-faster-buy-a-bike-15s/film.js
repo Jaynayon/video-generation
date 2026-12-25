@@ -8,6 +8,7 @@ import {addSwimWater,keepOutlineOverWater,createSwimRipples} from '../../render/
 import {createBacteria} from '../../render/props/bacteria.js';
 import {drawMicroscopeMask} from '../../render/overlays.js';
 import {buildStudio} from '../../render/studio.js';
+import {PAINTED_SCENERY} from '../../render/painted-style.js';
 import {captionAt,drawCaption} from '../../render/captions.js';
 import {drawKeyword,TEXT_COLORS} from '../../render/text-graphics.js';
 import {buildBike} from '../../animations/cycling/bikes.js';
@@ -20,7 +21,9 @@ const shotAt=frame=>shotlist.shots.find(s=>frame>=s.start_frame&&frame<s.end_fra
 const LEVEL=-.16,SWIM_START=[-25,7],MARA_SCALE=.88; // the venue's lake height; where the swim starts on the venue map
 const lake=R.setupScene({cameraPosition:[-24,.5,13],target:[-24,0,7],fov:34,exposure:1.12});
 lake.camera.far=600;lake.camera.updateProjectionMatrix();
-const venue=buildVenue(lake.scene,{bikes:false,crowd:false});venue.water.visible=false;
+const visualStyle=new URLSearchParams(location.search).get('visual')==='painted'?'painted':'current';
+const venue=buildVenue(lake.scene,{bikes:false,crowd:false,sceneryStyle:visualStyle});venue.water.visible=false;
+const visualStyleReport=venue.sceneryStyleReport;
 addSwimWater(lake.scene,{level:LEVEL});
 look.applyLight(lake,'morning',[SWIM_START[0]+1.5,0,SWIM_START[1]]);look.tintVenue(venue,'morning');
 const mara=R.addPerson(lake,'mara',{pose:'swim',gear:'swim',scale:MARA_SCALE,position:[SWIM_START[0],0,SWIM_START[1]]});
@@ -179,5 +182,5 @@ function measure(){
   return {frames:shotlist.duration_frames,fps,results:out,passed:out.every(r=>r.pass)};
 }
 window.film={measure,contact,bacteria,shotlist,built:Object.keys(SHOTS),draw,renderFrame:frame=>{draw(frame);return screen.toDataURL('image/jpeg',.9);},still:frame=>{draw(frame);return screen.toDataURL('image/png');},
-  scenes:{lake,studioCtx},BIKE,mara,bikeHolder,studio};
+  scenes:{lake,studioCtx},BIKE,mara,bikeHolder,studio,visualStyle,visualStyleReport,paintedStyle:PAINTED_SCENERY};
 draw(Number(new URLSearchParams(location.search).get('frame')||23));document.title='film ready';

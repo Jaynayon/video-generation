@@ -11,6 +11,7 @@
 // town, and four hazy ridges. The camera side (z > 3) is kept clear.
 import * as R from './runtime.js';
 import {buildBike} from '../animations/cycling/bikes.js';
+import {applyPaintedScenery} from './painted-style.js';
 
 const T=R.THREE,{C}=R;
 export const VENUE_ZONES={swim:[-22,0,0],beach:[-8.5,0,0],transition:[3,0,0],road:[18,0,0],finish:[33,0,0]};
@@ -23,13 +24,13 @@ const rngFrom=seed=>()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1
 
 // Many copies of one shape drawn as a single instanced mesh, each with its own colour.
 class Batch{
-  constructor(geometry,{shadow=false,fog=true,side=T.FrontSide,roughness=.9}={}){this.geometry=geometry;this.shadow=shadow;this.items=[];this.material=new T.MeshStandardMaterial({color:0xffffff,roughness,fog,side});}
+  constructor(geometry,{shadow=false,fog=true,side=T.FrontSide,roughness=.9,surface='plaster'}={}){this.geometry=geometry;this.shadow=shadow;this.surface=surface;this.items=[];this.material=new T.MeshStandardMaterial({color:0xffffff,roughness,fog,side});}
   add(pos,scale,color,rotY=0,rotZ=0){this.items.push({pos,scale,color,rotY,rotZ});}
   build(parent){
     if(!this.items.length)return null;
     const mesh=new T.InstancedMesh(this.geometry,this.material,this.items.length),o=new T.Object3D(),col=new T.Color();
     this.items.forEach((it,i)=>{o.position.set(...it.pos);o.scale.set(...it.scale);o.rotation.set(0,it.rotY,it.rotZ);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,col.set(it.color));});
-    mesh.castShadow=this.shadow;mesh.receiveShadow=this.shadow;mesh.frustumCulled=false;parent.add(mesh);return mesh;
+    mesh.castShadow=this.shadow;mesh.receiveShadow=this.shadow;mesh.frustumCulled=false;mesh.userData.scenerySurface=this.surface;parent.add(mesh);return mesh;
   }
 }
 function shapes(){
@@ -66,13 +67,15 @@ const ridgeHeight=(r,x)=>Math.max(.6,r.base+r.amp*(.55*Math.sin(x*.021+r.seed)+.
 const SHORE=[[-15,40],[-14,22],[-12.5,12],[-11,4],[-11.5,-3],[-9,-9],[-2,-13.2],[8,-13],[14,-11],[20,-10.5],[34,-9.5],[50,-11],[95,-10]];
 const GRASS=[[-9,40],[-8.5,22],[-7.5,12],[-6.5,4],[-6,-2],[-4,-7.5],[0,-11.6],[8,-11.4],[14,-9.4],[20,-9],[34,-8],[50,-9.5],[95,-8.5]];
 
-export function buildVenue(scene,{bikes=true,crowd=true,bikeScale=.82}={}){
+export function buildVenue(scene,{bikes=true,crowd=true,bikeScale=.82,sceneryStyle='painted'}={}){
+  if(sceneryStyle!=='painted'&&sceneryStyle!=='current')throw new Error(`Unknown sceneryStyle: ${sceneryStyle}`);
+  const paintedDetails=sceneryStyle==='painted';
   const g=new T.Group();g.name='Venue';scene.add(g);
   const rng=rngFrom(20261223),rr=(a,b)=>a+(b-a)*rng(),pick=a=>a[Math.floor(rng()*a.length)];
   const G=shapes();
-  const set=shadow=>({trunk:new Batch(G.cyl,{shadow}),blob:new Batch(G.sphere,{shadow}),cone:new Batch(G.cone,{shadow}),box:new Batch(G.box,{shadow}),
-    roof:new Batch(G.roof,{shadow}),pyramid:new Batch(G.pyramid,{shadow}),flag:new Batch(G.flag,{shadow,side:T.DoubleSide}),tri:new Batch(G.tri,{shadow,side:T.DoubleSide})});
-  const near=set(true),far=set(false),cloudBatch=new Batch(G.sphere,{fog:false,roughness:1});
+  const set=shadow=>({trunk:new Batch(G.cyl,{shadow,surface:'bark'}),blob:new Batch(G.sphere,{shadow,surface:'foliage'}),cone:new Batch(G.cone,{shadow,surface:'clay'}),box:new Batch(G.box,{shadow,surface:'plaster'}),
+    roof:new Batch(G.roof,{shadow,surface:'roof'}),pyramid:new Batch(G.pyramid,{shadow,surface:'fabric'}),flag:new Batch(G.flag,{shadow,side:T.DoubleSide,surface:'fabric'}),tri:new Batch(G.tri,{shadow,side:T.DoubleSide,surface:'foliage'})});
+  const near=set(true),far=set(false),cloudBatch=new Batch(G.sphere,{fog:false,roughness:1,surface:null});
   const plane=(w,d,color,pos,rough=.95)=>{const m=new T.Mesh(new T.PlaneGeometry(w,d),R.material(color,rough));m.rotation.x=-Math.PI/2;m.position.set(...pos);m.receiveShadow=true;g.add(m);return m;};
   const sign=(text,pos,{w=1.2,h=.3,bg=C.ink,fg=C.cream,rotY=0}={})=>{
     const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:R.labelTexture(text,{fg:css(fg),bg:css(bg)}),roughness:.8}));m.position.set(...pos);m.rotation.y=rotY;g.add(m);return m;};
@@ -97,7 +100,7 @@ export function buildVenue(scene,{bikes=true,crowd=true,bikeScale=.82}={}){
   // --- Ridges, with pines on the nearer two and pylons on the second -----------
   const ridges=RIDGES.map(r=>{
     const s=new T.Shape();s.moveTo(-300,-2);for(let x=-300;x<=300;x+=4)s.lineTo(x,ridgeHeight(r,x));s.lineTo(300,-2);s.closePath();
-    const m=new T.Mesh(new T.ShapeGeometry(s),R.material(r.color,.98));m.position.z=r.z;g.add(m);return m;});
+    const m=new T.Mesh(new T.ShapeGeometry(s),R.material(r.color,.98));m.position.z=r.z;m.userData.scenerySurface='plaster';g.add(m);return m;});
   // The same silhouettes close the west and east ends, so cameras that look along the course still see hills.
   for(const [ri,x,turn] of [[1,-150,1],[2,-185,1],[1,165,-1],[2,200,-1]]){const side=ridges[ri].clone();side.position.set(x,0,-40);side.rotation.y=turn*Math.PI/2;g.add(side);ridges.push(side);}
   for(const [ri,count] of [[0,46],[1,30]])for(let i=0;i<count;i++){
@@ -139,6 +142,15 @@ export function buildVenue(scene,{bikes=true,crowd=true,bikeScale=.82}={}){
     const w=rr(3.2,5.6),d=rr(3.2,5),h=rr(2.6,4.8),hx=x+rr(-1.4,1.4),hz=z+rr(-1,1),turned=rng()<.5,rh=rr(1.3,2.1);
     far.box.add([hx,h/2,hz],[w,h,d],pick(WALLS));
     far.roof.add([hx,h,hz],turned?[d*.58,rh,w*1.08]:[w*.58,rh,d*1.08],pick(ROOFS),turned?Math.PI/2:0);
+    if(paintedDetails){
+      const wy=Math.max(1.05,h*.53),wz=hz+d*.5+.035;
+      for(const side of (w>4.2?[-1,1]:[-.55])){
+        const wx=hx+side*w*.25;
+        far.box.add([wx,wy,wz],[.48,.58,.045],0x42666a);
+        far.trunk.add([wx,wy,wz+.03],[.035,.58,.035],0xe4bd7a);
+        far.trunk.add([wx,wy,wz+.04],[.48,.035,.035],0xe4bd7a);
+      }
+    }
     if(rng()<.4)far.box.add([hx+w*.22,h+rh*.7,hz],[.45,1.1,.45],0xc9a58a);
   }
   far.box.add([14,5.5,-53],[3.2,11,3.2],0xfff4e0);far.cone.add([14,14.4,-53],[2.3,6.8,2.3],0xc75f47);   // church tower and spire
@@ -244,5 +256,6 @@ export function buildVenue(scene,{bikes=true,crowd=true,bikeScale=.82}={}){
   for(const b of Object.values(near))b.build(g);for(const b of Object.values(far))b.build(g);
   const clouds=cloudBatch.build(g);clouds.material=new T.MeshBasicMaterial({color:new T.Color(1.0,.92,.8),fog:false}); // unlit, so they stay pale
   for(const m of ridges){m.castShadow=false;m.receiveShadow=false;}
-  return {group:g,water,ridges,clouds,sun,rackedBikes,zones:VENUE_ZONES};
+  const sceneryStyleReport=paintedDetails?applyPaintedScenery(g):{meshes:0,preset:'current'};
+  return {group:g,water,ridges,clouds,sun,rackedBikes,zones:VENUE_ZONES,sceneryStyle,sceneryStyleReport};
 }
