@@ -30,6 +30,25 @@
         "notes": "Approved as the project default. Individual new film shots still use their normal visual gates."
       },
       "notes": "When cloning its shader material, preserve onBeforeCompile and customProgramCacheKey."
+    },
+    {
+      "id": "wardrobe.road-race-kits",
+      "name": "Road race singlet and pacer vest",
+      "category": "wardrobe",
+      "type": "procedural running wardrobe",
+      "scope": "shared",
+      "status": "review",
+      "source": "characters/wardrobe/wardrobe.js",
+      "entryPoint": "TRISUITS['road-race-runner'] / TRISUITS['road-race-coach']",
+      "preview": "videos/006-sub-piolo-32s/look-frame-v9-S04.png",
+      "variants": ["coral singlet and ink shorts", "neutral pacing vest and ink shorts"],
+      "tags": ["running", "race-kit", "singlet", "pacer-vest", "bib"],
+      "style": ["warm-clay", "coral", "ink", "cream"],
+      "dependencies": [],
+      "usedBy": ["videos/006-sub-piolo-32s/look-frame.js"],
+      "provenance": {"kind": "project-native", "origin": "New running wardrobe variants for Video 006, built on the shared continuous athlete mesh."},
+      "approval": null,
+      "notes": "First visual review is the Video 006 S04 look frame. Not approved for general use until that frame is reviewed."
     }
   ]
 }

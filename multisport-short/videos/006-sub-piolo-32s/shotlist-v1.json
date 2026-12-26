@@ -1,0 +1,42 @@
+{
+  "title": "Sub-Piolo: the 10K benchmark",
+  "version": "v1",
+  "fps": 24,
+  "total_frames": 759,
+  "duration_s": 31.625,
+  "audio": "audio/sub-piolo-narration-original.m4a",
+  "audio_duration_s": 31.593,
+  "frame_ranges": "half-open",
+  "shots": [
+    {"id":"S01","start_frame":0,"end_frame":102,"start_s":0,"end_s":4.25,"lines":["L01"],"picture":"Dawn city race entrance; Piolo Pascual marquee flips into a 10K bib.","camera":"Wide low push-in, 0.25 m.","caption":"Question/name reveal, lower safe area.","motion":"Package-local marquee-to-bib graphic animation.","beat_frames":{"setup":[0,12],"flip":[12,68],"settle":[68,102]}},
+    {"id":"S02","start_frame":102,"end_frame":148,"start_s":4.25,"end_s":6.166667,"lines":["L02"],"phrases":["It's called..."],"picture":"Tight insert on blank bib and timing watch; hold the term hidden.","camera":"Short push-in.","caption":"It's called...","motion":"Package-local card lift and text animation.","beat_frames":{"setup":[102,110],"reveal":[110,138],"hold":[138,148]}},
+    {"id":"S03","start_frame":148,"end_frame":185,"start_s":6.166667,"end_s":7.708333,"lines":["L02"],"phrases":["Sub-Piolo!"],"picture":"Extreme close-up; title begins on frame 152, aligned to the spoken reveal.","camera":"Single punchy push-in, then hold.","caption":"SUB-PIOLO!","motion":"Package-local title pop.","beat_frames":{"anticipation":[148,152],"pop":[152,166],"hold":[166,185]}},
+    {"id":"S04","start_frame":185,"end_frame":279,"start_s":7.708333,"end_s":11.625,"lines":["L03"],"phrases":["Back in 2012, Piolo shared that his 10K personal best was 47 minutes,"],"picture":"Side-wide two-shot of generic runner and pacer on an urban 2012 race route.","camera":"Track +X with both runners at 3.56 m/s.","caption":"2012 / 10K PB / 47 min card.","motion":"To build: runSub47Along; 13.94 m travel, left-foot contact phase at frame 185.","contacts":["L185","R193","L201","R208","L216","R224","L232","R239","L247","R255","L263","R271","L278"]},
+    {"id":"S05","start_frame":279,"end_frame":317,"start_s":11.625,"end_s":13.208333,"lines":["L03"],"phrases":["with Coach Rio pacing him."],"picture":"Tight side two-shot; coach near camera side, athlete far side, same positions and travel direction.","camera":"Track +X at 3.56 m/s.","caption":"Coach Rio pacing him.","motion":"Same runSub47Along phase; 5.64 m travel.","contacts":["R286","L294","R302","L310"]},
+    {"id":"S06","start_frame":317,"end_frame":417,"start_s":13.208333,"end_s":17.375,"lines":["L04"],"picture":"Community personal-best board assembles with 10K target and bib tags; static crowd figures sit behind it.","camera":"Pull back 0.35 m.","caption":"A local 10K benchmark.","motion":"Package-local board/graphic assembly; background crowd uses existing static runtime helper.","beat_frames":{"board":[317,335],"tags_and_target":[335,387],"settle":[387,417]}},
+    {"id":"S07","start_frame":417,"end_frame":511,"start_s":17.375,"end_s":21.291667,"lines":["L05"],"picture":"Side tracking hero run; road marks move beneath the runner; timer reads UNDER 47:00.","camera":"Track +X at 3.56 m/s.","caption":"Under 47 minutes...","motion":"runSub47Along, 13.94 m travel; left-foot contact phase at frame 417.","contacts":["L417","R425","L433","R440","L448","R456","L464","R471","L479","R487","L495","R503","L510"]},
+    {"id":"S08","start_frame":511,"end_frame":590,"start_s":21.291667,"end_s":24.583333,"lines":["L06"],"picture":"Same runner clears the finish arch; background crowd; timer stays at the threshold.","camera":"Front three-quarter track, matching the runner's travel.","caption":"Congratulations! / Sub-Piolo!","motion":"Continue runSub47Along, 11.72 m travel. Chest/finish contact at frame 542 on 'You've achieved...'.","contacts":["R518","L526","R534","L542","R549","L557","R565","L573","R580","L588"],"event_frame":542},
+    {"id":"S09","start_frame":590,"end_frame":650,"start_s":24.583333,"end_s":27.083333,"lines":["L07"],"picture":"Hard cut to cool, empty road; runner decelerates, stops and turns toward an abstract obstacle.","camera":"Track, brake in sync, then hold.","caption":"But here's the real question...","motion":"To build: runToStopFace; start at 3.56 m/s, three-step stop across frames 590-620, approx. 2.2 m, turn 620-635, settle 635-650.","contacts":["L590","R598","L606","right foot steps around at 628"]},
+    {"id":"S10","start_frame":650,"end_frame":720,"start_s":27.083333,"end_s":30,"lines":["L08"],"phrases":["Can YOU stop running away from your problems"],"picture":"Medium view of the runner planted before the heavy abstract obstacle.","camera":"Slow 0.25 m push.","caption":"Can YOU / stop running away / from your problems.","motion":"Continue runToStopFace breathing hold; no root travel."},
+    {"id":"S11","start_frame":720,"end_frame":759,"start_s":30,"end_s":31.625,"lines":["L08"],"phrases":["and finally face them?"],"picture":"Close obstacle-side view; runner remains grounded and faces the obstacle through the final word.","camera":"Locked close framing.","caption":"And finally / face them?","motion":"Continue the same breathing hold; preserve the 0.205 s audio tail and final picture hold."}
+  ],
+  "new_motions": [
+    {"id":"motion.run.sub-piolo-race-pace","source":"animations/running/sub-piolo-race-pace.js","status":"to build and approve","design_speed_mps":3.56,"steps_per_minute":185,"step_length_m":1.155},
+    {"id":"motion.acting.run-to-stop-face","source":"animations/acting/run-to-stop-face.js","status":"to build and approve","entry_speed_mps":3.56,"stop_frames":30,"turn_frames":15,"settle_frames":15}
+  ],
+  "build_list": {
+    "reuse": [
+      "characters/kai-gate2-v5.glb (base model; visual review still required)",
+      "render/text-graphics.js and render/captions.js",
+      "render/runtime.js addCrowd() for static background figures"
+    ],
+    "to_build": [
+      "characters/wardrobe/road-race-kit.js (runner kit and coach vest)",
+      "environments/urban-road-race/ (painted city route and race structures)",
+      "props/race-event/ (bib and timing prop)",
+      "videos/006-sub-piolo-32s/scenes/face-it-obstacle.js (one-off symbolic obstacle)",
+      "animations/running/sub-piolo-race-pace.js",
+      "animations/acting/run-to-stop-face.js"
+    ]
+  }
+}

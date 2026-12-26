@@ -1,0 +1,159 @@
+{
+  "source_type": "user-supplied final audio",
+  "audio": "audio/sub-piolo-narration-original.m4a",
+  "sha256": "19137E740E01932FE7E740538B26B8EF588E6F1B9F98C4BD8335477C6E32BB08",
+  "engine": "AAC file supplied by user",
+  "voice": "user-supplied",
+  "overrides_project_settings": true,
+  "project_generated_speech_reference_wpm": 220,
+  "reference_applied": false,
+  "word_count": 81,
+  "measured_words_per_minute": 177.2,
+  "full_duration_s": 31.593,
+  "voiced_duration_s": 27.426,
+  "detected_silence_s": 4.167,
+  "detected_silence_percent": 13.2,
+  "leading_silence_s": 0,
+  "trailing_silence_s": 0.205,
+  "longest_silence_s": 0.532,
+  "sample_rate": 48000,
+  "channels": 2,
+  "measurement_method": "FFmpeg silencedetect at -40 dB with a 0.12-second minimum interval. Transcript lines and phrase text come from the user-provided exact transcript; boundaries are grouped around detected low-energy intervals.",
+  "silence_intervals": [
+    { "start_s": 3.852812, "end_s": 4.24375, "duration_s": 0.390938, "type": "between_lines", "after": "L01" },
+    { "start_s": 4.910687, "end_s": 5.137979, "duration_s": 0.227292, "type": "within_line", "line": "L02" },
+    { "start_s": 6.009521, "end_s": 6.334521, "duration_s": 0.325, "type": "within_line", "line": "L02", "beat": "ellipsis before Sub-Piolo reveal" },
+    { "start_s": 7.5015, "end_s": 7.726542, "duration_s": 0.225042, "type": "between_lines", "after": "L02" },
+    { "start_s": 11.407979, "end_s": 11.60975, "duration_s": 0.201771, "type": "within_line", "line": "L03" },
+    { "start_s": 12.987312, "end_s": 13.224646, "duration_s": 0.237334, "type": "between_lines", "after": "L03", "beat": "user-marked short pause" },
+    { "start_s": 16.920646, "end_s": 17.368396, "duration_s": 0.44775, "type": "between_lines", "after": "L04" },
+    { "start_s": 17.673583, "end_s": 17.913104, "duration_s": 0.239521, "type": "within_line", "line": "L05" },
+    { "start_s": 20.997729, "end_s": 21.282187, "duration_s": 0.284458, "type": "between_lines", "after": "L05" },
+    { "start_s": 22.293937, "end_s": 22.569833, "duration_s": 0.275896, "type": "within_line", "line": "L06", "beat": "after Congratulations!" },
+    { "start_s": 24.295521, "end_s": 24.587375, "duration_s": 0.291854, "type": "between_lines", "after": "L06", "beat": "user-marked short pause" },
+    { "start_s": 26.551312, "end_s": 27.083229, "duration_s": 0.531917, "type": "between_lines", "after": "L07", "beat": "ellipsis before final question" },
+    { "start_s": 29.702625, "end_s": 29.986708, "duration_s": 0.284083, "type": "within_line", "line": "L08" },
+    { "start_s": 31.388417, "end_s": 31.593, "duration_s": 0.204583, "type": "trailing_silence" }
+  ],
+  "lines": [
+    {
+      "id": "L01",
+      "text": "Did you know there's a running term in the Philippines named after Piolo Pascual?",
+      "words": 14,
+      "start_s": 0,
+      "end_s": 3.852812,
+      "duration_s": 3.852812,
+      "voiced_s": 3.852812,
+      "gap_before_s": 0,
+      "words_per_minute": 218,
+      "phrases": [
+        { "text": "Did you know there's a running term in the Philippines named after Piolo Pascual?", "start_s": 0, "end_s": 3.852812 }
+      ]
+    },
+    {
+      "id": "L02",
+      "text": "It's called... Sub-Piolo!",
+      "words": 4,
+      "start_s": 4.24375,
+      "end_s": 7.5015,
+      "duration_s": 3.25775,
+      "voiced_s": 2.705458,
+      "gap_before_s": 0.390938,
+      "words_per_minute": 88.7,
+      "phrases": [
+        { "text": "It's", "start_s": 4.24375, "end_s": 4.910687 },
+        { "text": "called...", "start_s": 5.137979, "end_s": 6.009521 },
+        { "text": "Sub-Piolo!", "start_s": 6.334521, "end_s": 7.5015 }
+      ]
+    },
+    {
+      "id": "L03",
+      "text": "Back in 2012, Piolo shared that his 10K personal best was 47 minutes, with Coach Rio pacing him.",
+      "words": 18,
+      "start_s": 7.726542,
+      "end_s": 12.987312,
+      "duration_s": 5.26077,
+      "voiced_s": 5.058999,
+      "gap_before_s": 0.225042,
+      "words_per_minute": 213.5,
+      "phrases": [
+        { "text": "Back in 2012, Piolo shared that his 10K personal best was 47 minutes,", "start_s": 7.726542, "end_s": 11.407979 },
+        { "text": "with Coach Rio pacing him.", "start_s": 11.60975, "end_s": 12.987312 }
+      ]
+    },
+    {
+      "id": "L04",
+      "text": "That time eventually became a benchmark in the local running community.",
+      "words": 11,
+      "start_s": 13.224646,
+      "end_s": 16.920646,
+      "duration_s": 3.696,
+      "voiced_s": 3.696,
+      "gap_before_s": 0.237334,
+      "words_per_minute": 178.6,
+      "phrases": [
+        { "text": "That time eventually became a benchmark in the local running community.", "start_s": 13.224646, "end_s": 16.920646 }
+      ]
+    },
+    {
+      "id": "L05",
+      "text": "So, if you can finish a 10K in under 47 minutes...",
+      "words": 11,
+      "start_s": 17.368396,
+      "end_s": 20.997729,
+      "duration_s": 3.629333,
+      "voiced_s": 3.389812,
+      "gap_before_s": 0.44775,
+      "words_per_minute": 194.7,
+      "phrases": [
+        { "text": "So,", "start_s": 17.368396, "end_s": 17.673583 },
+        { "text": "if you can finish a 10K in under 47 minutes...", "start_s": 17.913104, "end_s": 20.997729 }
+      ]
+    },
+    {
+      "id": "L06",
+      "text": "Congratulations! You've achieved a Sub-Piolo!",
+      "words": 6,
+      "start_s": 21.282187,
+      "end_s": 24.295521,
+      "duration_s": 3.013334,
+      "voiced_s": 2.737438,
+      "gap_before_s": 0.284458,
+      "words_per_minute": 131.5,
+      "phrases": [
+        { "text": "Congratulations!", "start_s": 21.282187, "end_s": 22.293937 },
+        { "text": "You've achieved a Sub-Piolo!", "start_s": 22.569833, "end_s": 24.295521 }
+      ]
+    },
+    {
+      "id": "L07",
+      "text": "But here's the real question...",
+      "words": 5,
+      "start_s": 24.587375,
+      "end_s": 26.551312,
+      "duration_s": 1.963937,
+      "voiced_s": 1.963937,
+      "gap_before_s": 0.291854,
+      "words_per_minute": 152.8,
+      "phrases": [
+        { "text": "But here's the real question...", "start_s": 24.587375, "end_s": 26.551312 }
+      ]
+    },
+    {
+      "id": "L08",
+      "text": "Can YOU stop running away from your problems and finally face them?",
+      "words": 12,
+      "start_s": 27.083229,
+      "end_s": 31.388417,
+      "duration_s": 4.305188,
+      "voiced_s": 4.021105,
+      "gap_before_s": 0.531917,
+      "words_per_minute": 179.1,
+      "phrases": [
+        { "text": "Can YOU stop running away from your problems", "start_s": 27.083229, "end_s": 29.702625 },
+        { "text": "and finally face them?", "start_s": 29.986708, "end_s": 31.388417 }
+      ]
+    }
+  ],
+  "note": "The user designated this unchanged audio as final. The 220 WPM reference applies to generated narration and is not used for this video. The user supplied the exact transcript and approved the audio before the measurement stage. Silence detection provides measured voice and pause windows; phrase text alignment follows the supplied transcript."
+}

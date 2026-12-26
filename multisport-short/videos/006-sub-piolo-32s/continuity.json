@@ -1,0 +1,16 @@
+{
+  "fps": 24,
+  "shots": [
+    {"id":"S01","set":"urban road-race entrance at dawn","characters":[],"gear":{},"positions":{}},
+    {"id":"S02","set":"same race entrance, timing insert","characters":[],"gear":{},"positions":{}},
+    {"id":"S03","set":"same race entrance, title insert","characters":[],"gear":{},"positions":{}},
+    {"id":"S04","set":"2012 BGC-inspired race route","characters":["runner","coach"],"gear":{"runner":"coral singlet, ink shorts, bib, running shoes","coach":"neutral pacing vest, bib, running shoes"},"positions":{"direction":"+X","runner":"far side","coach":"camera-near side; pacing alongside"}},
+    {"id":"S05","set":"same 2012 race route","characters":["runner","coach"],"gear":{"runner":"same coral singlet, ink shorts, bib, running shoes","coach":"same neutral pacing vest, bib, running shoes"},"positions":{"direction":"+X","runner":"far side","coach":"camera-near side; fixed spacing"}},
+    {"id":"S06","set":"community benchmark board beside the route","characters":["static background crowd"],"gear":{"crowd":"existing generic static crowd helper"},"positions":{"crowd":"behind board"}},
+    {"id":"S07","set":"same urban route, finish approach","characters":["runner"],"gear":{"runner":"same coral singlet, ink shorts, bib, running shoes"},"positions":{"direction":"+X","runner":"center-left, camera-side view"}},
+    {"id":"S08","set":"same route and finish arch","characters":["runner","static background crowd"],"gear":{"runner":"same coral singlet, ink shorts, bib, running shoes","crowd":"existing generic static crowd helper"},"positions":{"direction":"+X","runner":"center, crosses arch at f542"}},
+    {"id":"S09","set":"same route in a cool, isolated tonal shift","characters":["runner"],"gear":{"runner":"same coral singlet, ink shorts, bib, running shoes"},"positions":{"runner":"starts moving +X, stops and turns toward obstacle"}},
+    {"id":"S10","set":"same cool route and obstacle","characters":["runner"],"gear":{"runner":"same kit"},"positions":{"runner":"center-left, facing obstacle on screen-right"}},
+    {"id":"S11","set":"same cool route, close obstacle-side view","characters":["runner"],"gear":{"runner":"same kit"},"positions":{"runner":"same facing and screen orientation as S10; obstacle remains screen-right"}}
+  ]
+}

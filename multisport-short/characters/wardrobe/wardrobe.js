@@ -28,6 +28,14 @@ export const TRISUITS = Object.freeze({
     label: 'Teal and coral trisuit',
     colors: Object.freeze({ teal: 0x17b0a4, coral: 0xf9604b, ink: 0x2b394d }),
   }),
+  'road-race-runner': Object.freeze({
+    label: 'Road race coral singlet and ink shorts',
+    colors: Object.freeze({ coral: 0xe76f51, ink: 0x264653, gold: 0xe9c46a, cream: 0xfff4e0 }),
+  }),
+  'road-race-coach': Object.freeze({
+    label: 'Road race neutral pacing vest and ink shorts',
+    colors: Object.freeze({ cream: 0xf2e5c9, ink: 0x264653, teal: 0x2a9d8f, coral: 0xe76f51 }),
+  }),
 });
 
 export const SWIM_CAP_COLORS = Object.freeze({
@@ -206,6 +214,32 @@ function sampleSuit(suit, x, y, z, coverage) {
     if (torsoT || sleeveT) c = teal.clone();
     if (sleeveT) c = mix(c, coral, smooth(.36, .48, y));
     if (legT) c = ink.clone();
+    return c;
+  }
+
+  if (suit === 'road-race-runner' || suit === 'road-race-coach') {
+    const runner = suit === 'road-race-runner';
+    const coral = hexColor(0xe76f51), ink = hexColor(0x264653), cream = hexColor(0xf2e5c9), teal = hexColor(0x2a9d8f);
+    let c = skin.clone();
+    if (torsoT) c = runner ? coral.clone() : cream.clone();
+    if (legT) c = ink.clone();
+    // Both looks are sleeveless; upper-arm skin stays clear of the torso garment.
+    if (sleeveT && !torsoT && !legT) c = skin.clone();
+    const side = Math.exp(-Math.pow((az - .205) / .018, 2));
+    const piping = Math.exp(-Math.pow((az - .184) / .005, 2));
+    const garment = torsoT || legT;
+    if (runner) {
+      c = mix(c, cream, side * garment * .78);
+      c = mix(c, hexColor(0xe9c46a), piping * garment * .9);
+    } else {
+      // A restrained teal panel and coral reflective bar distinguish the pacer vest.
+      const panel = smooth(.12, .18, az) * torsoT;
+      const front = smooth(.08, .13, x) * torsoT;
+      const bar = front * Math.exp(-Math.pow((z - .105) / .016, 2));
+      c = mix(c, teal, panel * .42);
+      c = mix(c, coral, bar * .9);
+      c = mix(c, cream, piping * legT * .8);
+    }
     return c;
   }
 

@@ -17,6 +17,7 @@ Keep the ID stable once assigned. Use the next zero-padded number for new videos
 | `003` | Life in Three Paces (32 seconds) | Full render (stage 7) complete; 14/14 acceptance checks pass | [`003-life-in-three-paces-32s/SPEC.md`](003-life-in-three-paces-32s/SPEC.md) |
 | `004` | Five Things Before Your First Triathlon (65 seconds) | Full render (stage 7) v3 rendered, QC failed one look check; v4 not rendered | [`004-five-things-first-triathlon-65s/SPEC.md`](004-five-things-first-triathlon-65s/SPEC.md) |
 | `005` | Swim Faster - Buy a Bike (about 13 seconds) | Stages 1 to 6 approved (narration v2, shot list v2, motion check v2); music mix v3 approved; full render not yet run | [`005-swim-faster-buy-a-bike-15s/BRIEF.md`](005-swim-faster-buy-a-bike-15s/BRIEF.md) |
+| `006` | Sub-Piolo: the 10K benchmark (about 32 seconds) | Stages 1–3 approved; Stage 4 look frame awaiting approval | [`006-sub-piolo-32s/BRIEF.md`](006-sub-piolo-32s/BRIEF.md) |
 
 Shared character models and wardrobe stay in `characters/`. Reusable running, swimming and cycling animation code and studies live in `animations/`. Reusable scenery and venue compositions live in `environments/`; reusable non-character props live in `props/`. The [`asset-catalog/`](../asset-catalog/README.md) index records their IDs, status and usage. Video packages reference shared sources and keep their own shot choreography and deliverable assets. Private reference footage remains under `teardown/`.
 

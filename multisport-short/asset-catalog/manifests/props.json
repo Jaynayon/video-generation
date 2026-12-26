@@ -150,6 +150,25 @@
         "notes": "Measured in the film but not separately approved as a reusable prop motion."
       },
       "notes": "Seeded positions make the population repeatable. Preserve the seed when matching a reviewed composition."
+    },
+    {
+      "id": "prop.race-event.bibs-and-record-board",
+      "name": "Road race bibs and benchmark board",
+      "category": "prop",
+      "type": "race-event prop family",
+      "scope": "shared",
+      "status": "review",
+      "source": "props/race-event/race-event.js",
+      "entryPoint": "attachRaceBib() / addRaceRecordBoard()",
+      "preview": "videos/006-sub-piolo-32s/look-frame-v9-S04.png",
+      "variants": ["runner bib", "pacer bib", "10K personal-best board"],
+      "tags": ["race-event", "bib", "10k", "timing", "benchmark"],
+      "style": ["warm-clay", "cream", "coral", "ink"],
+      "dependencies": [],
+      "usedBy": ["videos/006-sub-piolo-32s/look-frame.js"],
+      "provenance": {"kind": "project-native", "origin": "Reusable race dressing created for Video 006."},
+      "approval": null,
+      "notes": "Bib panels attach to the chest bone. First visual review is the Video 006 S04 look frame."
     }
   ]
 }

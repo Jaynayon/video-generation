@@ -199,6 +199,25 @@
       "provenance": {"kind": "project-native", "origin": "Extracted from the lakeside venue composition."},
       "approval": null,
       "notes": "Sky placement and seeded variation stay with the venue composition."
+    },
+    {
+      "id": "environment.urban-road-race.bgc-inspired",
+      "name": "BGC-inspired urban 10K route",
+      "category": "environment",
+      "type": "procedural road-race venue family",
+      "scope": "shared",
+      "status": "review",
+      "source": "environments/urban-road-race/bgc-inspired-route.js",
+      "entryPoint": "buildBGCInspiredRoute(scene, runtime, options)",
+      "preview": "videos/006-sub-piolo-32s/look-frame-v9-S04.png",
+      "variants": ["dawn urban route", "10K finish arch", "painted city facades"],
+      "tags": ["urban", "10k", "road-race", "bgc-inspired", "finish-arch"],
+      "style": ["warm-clay", "painted-scenery", "teal-coral-gold"],
+      "dependencies": [],
+      "usedBy": ["videos/006-sub-piolo-32s/look-frame.js"],
+      "provenance": {"kind": "project-native", "origin": "Procedural stylized city route based on the public BGC race setting; not a literal venue reconstruction."},
+      "approval": null,
+      "notes": "Shared route shape family and finish structure; lighting and shot placement stay with each film. First visual review is the Video 006 S04 look frame."
     }
   ]
 }

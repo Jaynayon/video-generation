@@ -4,6 +4,16 @@ Current state only. History is in Git; the previous long-form save-point log is 
 
 Last updated: 2026-12-26.
 
+## Active work: Video 006, Sub-Piolo: the 10K benchmark
+
+- The 31.593-second user-supplied M4A is copied unchanged to [`videos/006-sub-piolo-32s/audio/sub-piolo-narration-original.m4a`](videos/006-sub-piolo-32s/audio/sub-piolo-narration-original.m4a). The user specified it is final; no generated narration is planned.
+- The brief and topic research are recorded in the package. The research identifies “Sub-Piolo” as a 10K benchmark based on Piolo Pascual's 2009 Timex Run, with source reports of 47:54 and 47:56.
+- The exact transcript and visual direction are in [`videos/006-sub-piolo-32s/SCRIPT-DRAFT-v1.md`](videos/006-sub-piolo-32s/SCRIPT-DRAFT-v1.md); Stage 1 was approved by the user. The 220 WPM reference does not control this video.
+- Stage 2 timing is in `videos/006-sub-piolo-32s/narration-measurements-v1.json`: 81 words, 31.593 s total, 27.426 s detected speech, 4.167 s detected silence, 177.2 WPM speech-only descriptive pace. Source and package-copy hashes match.
+- The 11-shot, 759-frame timeline and build list are in [`videos/006-sub-piolo-32s/shotlist-v1.md`](videos/006-sub-piolo-32s/shotlist-v1.md); Stage 3 is approved.
+- Stage 4 candidate [`videos/006-sub-piolo-32s/look-frame-v9-S04.png`](videos/006-sub-piolo-32s/look-frame-v9-S04.png) is rendered and visually inspected. The composition follows the side-wide S04 layout with a small timing board in the far layer. The BGC-inspired route, road-race wardrobe variants and event props are built and catalogued in review status. Look-frame approval is pending.
+- **Next:** get approval or revisions to the look frame. Then build and separately review the new motions before shot stills. No shot stills or video render have been produced.
+
 ## Reusable asset catalog foundation (2026-12-25)
 
 - Added `asset-catalog/` with six category manifests and 22 records for characters, wardrobe, motions, environments, props and overlays. The records use stable IDs and state source paths, known uses, dependencies, previews and review status. The local browser is `asset-catalog/index.html`; the record format and contribution rules are in `asset-catalog/README.md`.
