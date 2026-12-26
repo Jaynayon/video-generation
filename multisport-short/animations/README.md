@@ -13,4 +13,6 @@ Read [`MOTION-STANDARDS.md`](MOTION-STANDARDS.md) first: the rules for believabl
 
 Character meshes, wardrobe, and character look development remain in [`../characters/README.md`](../characters/README.md). Video-specific shot choreography and final deliverables remain with each package under [`../videos/README.md`](../videos/README.md); the reusable movement systems those packages call live here.
 
+Reusable motion definitions are also recorded by stable ID and linked into the project asset catalog at [`../asset-catalog/README.md`](../asset-catalog/README.md). The motion-specific checks and approval evidence in `MOTION-STANDARDS.md` remain the source of truth for motion quality and status.
+
 Run commands from `multisport-short/`. Use each discipline README for its entry points and review workflow. Project dependencies remain in the project-level `package.json`.

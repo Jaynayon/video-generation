@@ -21,7 +21,7 @@ const shotAt=frame=>shotlist.shots.find(s=>frame>=s.start_frame&&frame<s.end_fra
 const LEVEL=-.16,SWIM_START=[-25,7],MARA_SCALE=.88; // the venue's lake height; where the swim starts on the venue map
 const lake=R.setupScene({cameraPosition:[-24,.5,13],target:[-24,0,7],fov:34,exposure:1.12});
 lake.camera.far=600;lake.camera.updateProjectionMatrix();
-const visualStyle=new URLSearchParams(location.search).get('visual')==='painted'?'painted':'current';
+const visualStyle=new URLSearchParams(location.search).get('visual')==='current'?'current':'painted';
 const venue=buildVenue(lake.scene,{bikes:false,crowd:false,sceneryStyle:visualStyle});venue.water.visible=false;
 const visualStyleReport=venue.sceneryStyleReport;
 addSwimWater(lake.scene,{level:LEVEL});

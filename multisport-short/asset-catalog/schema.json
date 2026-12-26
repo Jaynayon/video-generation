@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Multisport reusable asset record",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "category",
+    "type",
+    "scope",
+    "status",
+    "source",
+    "entryPoint",
+    "tags",
+    "dependencies",
+    "usedBy",
+    "provenance",
+    "notes"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "category": { "type": "string", "minLength": 1 },
+    "type": { "type": "string", "minLength": 1 },
+    "scope": { "enum": ["shared", "venue-local", "video-local"] },
+    "status": { "enum": ["draft", "review", "approved", "deprecated"] },
+    "source": { "type": "string", "minLength": 1 },
+    "entryPoint": { "type": "string", "minLength": 1 },
+    "preview": { "type": ["string", "null"] },
+    "variants": { "type": "array", "items": { "type": "string" } },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "style": { "type": "array", "items": { "type": "string" } },
+    "dependencies": { "type": "array", "items": { "type": "string" } },
+    "usedBy": { "type": "array", "items": { "type": "string" } },
+    "provenance": {
+      "type": "object",
+      "required": ["kind", "origin"],
+      "properties": {
+        "kind": { "enum": ["project-native", "external", "adapted"] },
+        "origin": { "type": "string" },
+        "license": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "approval": {
+      "type": ["object", "null"],
+      "properties": {
+        "date": { "type": "string" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": false
+}

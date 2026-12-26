@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "category": "character",
+  "items": [
+    {
+      "id": "character.mara.film-gate2-v5",
+      "name": "Mara film character",
+      "category": "character",
+      "type": "model",
+      "scope": "shared",
+      "status": "review",
+      "source": "characters/mara-gate2-v5.glb",
+      "entryPoint": "render/runtime.js → assets.mara / addPerson()",
+      "preview": null,
+      "variants": ["swim gear", "run gear", "fitted cycling"],
+      "tags": ["mara", "athlete", "character", "glb", "warm-clay"],
+      "style": ["warm-clay", "triscript-uniform"],
+      "dependencies": ["wardrobe.triscript-uniform"],
+      "usedBy": [
+        "render/runtime.js",
+        "videos/003-life-in-three-paces-32s/direction/gate3-film.js",
+        "videos/004-five-things-first-triathlon-65s/gate3-film.js",
+        "videos/005-swim-faster-buy-a-bike-15s/film.js"
+      ],
+      "provenance": {
+        "kind": "project-native",
+        "origin": "Film character asset moved from the Video 003 project into characters/."
+      },
+      "approval": {
+        "evidence": ["PROJECT-STATE.md"],
+        "notes": "Current film runtime source. Keep at review status while runtime shoulder changes and current film appearances are not fully re-reviewed."
+      },
+      "notes": "The approved continuous source model is characters/seamless-mara.glb; this is the film character asset loaded by the shared runtime."
+    },
+    {
+      "id": "character.kai.film-gate2-v5",
+      "name": "Kai film character",
+      "category": "character",
+      "type": "model",
+      "scope": "shared",
+      "status": "review",
+      "source": "characters/kai-gate2-v5.glb",
+      "entryPoint": "render/runtime.js → assets.kai / addPerson()",
+      "preview": null,
+      "variants": ["swim gear", "run gear", "fitted cycling"],
+      "tags": ["kai", "athlete", "character", "glb", "warm-clay"],
+      "style": ["warm-clay", "triscript-uniform"],
+      "dependencies": ["wardrobe.triscript-uniform"],
+      "usedBy": [
+        "render/runtime.js",
+        "videos/003-life-in-three-paces-32s/direction/gate3-film.js",
+        "videos/004-five-things-first-triathlon-65s/gate3-film.js"
+      ],
+      "provenance": {
+        "kind": "project-native",
+        "origin": "Film character asset moved from the Video 003 project into characters/."
+      },
+      "approval": {
+        "evidence": ["PROJECT-STATE.md"],
+        "notes": "Current film runtime source. Review status does not block existing uses; current runtime shoulder changes still need visual coverage."
+      },
+      "notes": "The shared runtime loads and upgrades this model when it builds a film character."
+    }
+  ]
+}

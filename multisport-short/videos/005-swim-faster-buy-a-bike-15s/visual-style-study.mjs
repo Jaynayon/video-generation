@@ -21,7 +21,7 @@ const versions=[];
 let defaultBuildCheck=null;
 
 for(const variant of ['current','painted']){
-  const query=variant==='painted'?'?shotlist=v2&visual=painted':'?shotlist=v2';
+  const query=variant==='painted'?'?shotlist=v2&visual=painted':'?shotlist=v2&visual=current';
   const page=await openPage(`videos/005-swim-faster-buy-a-bike-15s/visual-style-study.html${query}`,{ready:'document.title==="film ready"||document.title==="film error"'});
   try{
     const pageError=await page.evaluate('document.body.dataset.error||""');

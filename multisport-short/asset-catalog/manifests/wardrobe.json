@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "category": "wardrobe",
+  "items": [
+    {
+      "id": "wardrobe.triscript-uniform",
+      "name": "TriScript uniform",
+      "category": "wardrobe",
+      "type": "procedural wardrobe",
+      "scope": "shared",
+      "status": "approved",
+      "source": "characters/wardrobe/wardrobe.js",
+      "entryPoint": "DEFAULT_TRISUIT / TRISUITS['triscript-uniform']",
+      "preview": "characters/wardrobe/review-candidates/default-suit-check-v2-overview.png",
+      "variants": ["triscript-uniform"],
+      "tags": ["trisuit", "wardrobe", "default", "halftone", "warm-clay"],
+      "style": ["white-and-black", "halftone-fade"],
+      "dependencies": [],
+      "usedBy": [
+        "render/runtime.js",
+        "characters/wardrobe/default-suit-check.js"
+      ],
+      "provenance": {
+        "kind": "project-native",
+        "origin": "Project wardrobe system; body markings are applied by the wardrobe material."
+      },
+      "approval": {
+        "date": "2026-12-23",
+        "evidence": ["characters/wardrobe/default-suit-check.html"],
+        "notes": "Approved as the project default. Individual new film shots still use their normal visual gates."
+      },
+      "notes": "When cloning its shader material, preserve onBeforeCompile and customProgramCacheKey."
+    }
+  ]
+}

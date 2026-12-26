@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "category": "overlay",
+  "items": [
+    {
+      "id": "overlay.microscope-mask",
+      "name": "Microscope eyepiece mask and iris",
+      "category": "overlay",
+      "type": "2D scene overlay",
+      "scope": "shared",
+      "status": "review",
+      "source": "render/overlays.js",
+      "entryPoint": "drawMicroscopeMask(ctx, options)",
+      "preview": "videos/005-swim-faster-buy-a-bike-15s/qc/motion-check-v2/S6-strip.png",
+      "variants": ["opening iris", "closed eyepiece", "measurement ticks"],
+      "tags": ["overlay", "microscope", "mask", "iris"],
+      "style": ["ink", "cream", "dark-surround"],
+      "dependencies": [],
+      "usedBy": ["videos/005-swim-faster-buy-a-bike-15s/film.js"],
+      "provenance": {
+        "kind": "project-native",
+        "origin": "Built for the Video 005 microscope gag."
+      },
+      "approval": {
+        "evidence": ["videos/005-swim-faster-buy-a-bike-15s/shot-stills-contact-v1.png"],
+        "notes": "Reviewed in the film context; not yet treated as a general overlay style."
+      },
+      "notes": "This is a 2D overlay drawn after the 3D scene."
+    }
+  ]
+}

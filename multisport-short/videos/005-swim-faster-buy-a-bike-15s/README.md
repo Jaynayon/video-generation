@@ -17,8 +17,9 @@ A short comedy gag in 9:16. See `BRIEF.md`.
 | `look-frame-v2-S4-f155.png` | S4 after the bike outline fix |
 | `shot-stills-contact-v1.png` | Stills contact sheet v1 |
 | `render-contact.mjs`, `measure-look.mjs` | Contact sheet and brightness/saturation tools |
-| `render.mjs` | Preview (`--preview`), motion check (`--motion-check=v1`) and the full export (`--version=v1`, refuses to overwrite) |
+| `render.mjs` | Painted scenery is the default for previews, motion checks and full renders; use `--scenery-style=current` for the previous look |
 | `qc/motion-check-v2/` | Per-shot clips, strips and measurements (v1 is in the archive folder) |
+| `qc/swim-bike-preview-v11.mp4` | 540×960 painted-scenery preview with approved mix v3; generated for user review |
 | `make-audio.mjs` | Synthesises the music and effects from the shot list and mixes them under the narration; refuses to overwrite a mix |
 | `audio/swim-bike-mix-v3.m4a`, `audio/swim-bike-mix-v3.json` | Mix v3 and its loudness and narrator-in-front report (approved; v1 and v2 are in the archive folder) |
 | `STATUS-HANDOFF.md` | Current state only |
@@ -34,4 +35,6 @@ Commands (from `multisport-short/`):
     node videos/005-swim-faster-buy-a-bike-15s/render.mjs --motion-check=v3
     node videos/005-swim-faster-buy-a-bike-15s/make-audio.mjs v4
     node videos/005-swim-faster-buy-a-bike-15s/render.mjs --preview --version=v6 --mix=v3
+    node videos/005-swim-faster-buy-a-bike-15s/render.mjs --preview --version=v10 --mix=v3
+    node videos/005-swim-faster-buy-a-bike-15s/render.mjs --preview --version=v11 --mix=v3
     node videos/005-swim-faster-buy-a-bike-15s/render.mjs --version=v1 --mix=v3

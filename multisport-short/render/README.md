@@ -24,9 +24,15 @@ Video 004 uses all of these. Videos 001 to 003 keep their own text and are not m
 
 `runtime.js` affects every video that uses it. After editing it, render the same frames of the videos that use it before and after and compare them. After editing `text-style.js`, `text-graphics.js` or `captions.js`, do the same for the text layer: Video 004 is the only user today.
 
+## Content ownership
+
+`render/` is the shared rendering toolkit: runtime setup, materials, lighting, text and reusable scene/render helpers. Catalogued content assets belong in their domain folders when practical (`characters/`, `animations/`, `environments/`, `props/`); video-specific shot composition stays in `videos/<package>/`.
+
 ## Venue (look frame v1 approved 2026-12-23)
 
 `venue.js` builds one connected lakeside race venue with `buildVenue(scene)`: swim bay, beach, transition, road and finish chute along X, the lake behind them, a far-shore town and four hazy ridges. New builds use the painted scenery preset by default: tagged opaque venue surfaces get procedural color and bump maps and expanded contour shells. Water, clouds, athletes, bicycles and the studio backdrop are excluded. Pass `{sceneryStyle:'current'}` to preserve an existing approved scene or look reference. The current Video 004 film and venue look-frame page use that override. The map and coordinates are in the file's header. The camera side (z of 3 to 8) is kept clear. `venue-look.html` renders the look frame, `venue-look-frame-v1.png`; `window.venueLook.sheet()` draws its four views. The venue has changed since the look frame was approved (five rack rows, lower arch, matte water), so the frame no longer matches exactly. `look.js` holds the five shared light setups.
+
+The current lakeside composition stays in `venue.js` so existing callers keep their import path. Shape builders now live by category: `environments/vegetation/`, `buildings/`, `terrain/`, `structures/`, `waterfront/` and `sky/`, plus watercraft and the rack-bike instance builder under `props/`. The venue keeps placement loops, deterministic seeds, layout, labels and camera-facing choices. These builders are cataloged as first-use/lakeside families; another venue should reuse them only after its look is reviewed.
 
 ## Added 2026-12-24 (Video 005)
 

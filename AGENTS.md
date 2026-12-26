@@ -9,7 +9,7 @@ Follow [`WORKFLOW.md`](WORKFLOW.md) for every new video. In short:
 - Start from the user's short brief. Draft the script for them to react to; do not ask for a full script. Finalize the script, then generate and lock the narration audio (measured timings, the user's listen), then build the shot list from those timings.
 - Work through the stages in order: script, narration (audio), shot list, look frame, shot stills, motion check, full render. Each needs the user's approval before the next starts. Never run a full render before the per-shot stills and the motion check are approved.
 - Animation is the heart of the work. The motion check covers every shot in which anything moves, as a clip the user watches plus measurements, against the project's motion standards. Stills cannot pass a motion check.
-- Reuse library motions by default, and build a new one whenever a shot needs a movement the library lacks. New motions are built in the project's animation library, approved on their own, and then reused.
+- Check the asset catalog and domain libraries before planning what to build. Reuse compatible assets by default, but set no quota or cap on new models, characters, animations, environments, props or other assets a video needs. Build missing assets as needed. Put each standalone asset in its project domain folder and catalog it; keep only genuinely video-specific composition or one-off shot assets in that numbered video package. New motions are built in the project's animation library, approved on their own, and then used.
 - Build and review one shot at a time.
 - Before reporting a visual result, open the still and describe what is in it. Report anything unchecked as "not verified"; for anything the viewer sees, that blocks the next stage.
 - When something looks wrong, find the cause before changing anything. Do not adjust output or thresholds to make a check pass.
@@ -17,6 +17,8 @@ Follow [`WORKFLOW.md`](WORKFLOW.md) for every new video. In short:
 
 ## Shared working conventions
 
+- When the user asks to make, draft, or write a plan, save the plan as a Markdown file under the workspace-root `.codex/plans/` unless they request another location or a chat-only plan. Link the saved plan in the response. Treat the plan as a proposal; do not implement its tasks unless asked.
+- Put reusable visual assets in their project's domain folders and record reusable definitions in the project's asset catalog. Catalog asset families and variants, not every scene placement; keep venue layout and shot choreography with the venue or video package that owns them.
 - Store every video deliverable in its project's `videos/` folder, in its own numbered package, regardless of format or length. Do not create format-specific deliverables folders such as `shorts/` or `reels/`.
 - Work from the project folder documented by that project's instructions for local commands.
 - For new multisport videos, follow `multisport-short/PROJECT-DIRECTION.md`'s `scenery_finish`: new `buildVenue()` calls inherit the painted scenery preset. Remove a legacy `{sceneryStyle: 'current'}` override from copied examples unless the shot is preserving an existing approved look. The studio backdrop has a separate style and review.

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Multisport asset catalog</title>
+  <style>
+    :root{color-scheme:light;--ink:#264653;--paper:#fff9ee;--teal:#2a9d8f;--coral:#e76f51;--gold:#e9c46a;--line:#d8d0c3;--muted:#68777a}
+    *{box-sizing:border-box}body{margin:0;background:#f1eadf;color:#172e35;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+    header{background:var(--ink);color:var(--paper);padding:28px max(20px,calc((100vw - 1220px)/2)) 24px}
+    h1{margin:0 0 5px;font-size:28px}header p{margin:0;color:#d9e8e3;max-width:780px}
+    main{max-width:1220px;margin:0 auto;padding:20px}
+    .filters{display:grid;grid-template-columns:minmax(220px,1fr) repeat(2,minmax(150px,210px));gap:10px;margin-bottom:14px}
+    input,select{width:100%;border:1px solid #b8c3bd;border-radius:8px;background:#fffdf8;padding:11px 12px;color:#17333a;font:inherit}
+    #summary{color:var(--muted);font-size:13px;margin:0 0 14px}
+    #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+    article{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #2646530b;scroll-margin-top:12px}
+    .preview{height:158px;background:#e5ded1;display:grid;place-items:center;color:var(--muted);overflow:hidden}
+    .preview img{width:100%;height:100%;object-fit:cover;display:block}
+    .body{padding:14px}.top{display:flex;align-items:start;justify-content:space-between;gap:10px}
+    h2{font-size:18px;line-height:1.25;margin:0 0 5px}.id{font:12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
+    .badge{flex:none;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+    .approved{background:#d7eee4;color:#14614e}.review{background:#f8e7b9;color:#6e4f00}.draft{background:#f4d9d1;color:#853b2c}.deprecated{background:#e3e3e3;color:#555}
+    .meta{display:grid;grid-template-columns:80px 1fr;gap:5px 9px;margin:13px 0 0;font-size:13px}.meta dt{color:var(--muted)}.meta dd{margin:0;min-width:0;overflow-wrap:anywhere}
+    a{color:#126b68;text-decoration-thickness:1px;text-underline-offset:2px}a:hover{color:#91432f}
+    .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}.tag{border:1px solid #d9d0c3;border-radius:999px;padding:2px 7px;color:#4c6264;font-size:11px}
+    .notes{margin:12px 0 0;font-size:13px;color:#46595b}.empty{background:var(--paper);border:1px dashed #aab8b2;border-radius:10px;padding:24px;color:var(--muted)}
+    @media(max-width:650px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}main{padding:14px}header{padding:23px 16px}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Multisport asset catalog</h1>
+    <p>Browse reusable definitions by name, category, status and tags. Open the source to inspect the builder; check the status and evidence before reusing an item.</p>
+  </header>
+  <main>
+    <section class="filters" aria-label="Asset filters">
+      <input id="search" type="search" placeholder="Search names, IDs, tags or notes" aria-label="Search assets">
+      <select id="category" aria-label="Filter by category"><option value="">All categories</option></select>
+      <select id="status" aria-label="Filter by status"><option value="">All statuses</option><option>approved</option><option>review</option><option>draft</option><option>deprecated</option></select>
+    </section>
+    <p id="summary" role="status">Loading catalog…</p>
+    <section id="cards" aria-live="polite"></section>
+  </main>
+  <script type="module">
+    const search=document.querySelector('#search'),category=document.querySelector('#category'),status=document.querySelector('#status'),cards=document.querySelector('#cards'),summary=document.querySelector('#summary');
+    const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const projectLink=path=>`../${String(path).split('/').map(encodeURIComponent).join('/')}`;
+    let assets=[];
+    function render(){
+      const query=search.value.trim().toLowerCase(),chosenCategory=category.value,chosenStatus=status.value;
+      const filtered=assets.filter(item=>{
+        const searchable=[item.id,item.name,item.type,item.category,item.scope,item.status,item.notes,...(item.tags||[]),...(item.style||[]),...(item.variants||[])].join(' ').toLowerCase();
+        return (!query||searchable.includes(query))&&(!chosenCategory||item.category===chosenCategory)&&(!chosenStatus||item.status===chosenStatus);
+      });
+      summary.textContent=`${filtered.length} of ${assets.length} catalog records`;
+      if(!filtered.length){cards.innerHTML='<div class="empty">No assets match these filters.</div>';return;}
+      cards.innerHTML=filtered.map(item=>{
+        const preview=item.preview?`<div class="preview"><img loading="lazy" src="${projectLink(item.preview)}" alt="Preview for ${escapeHtml(item.name)}" onerror="this.parentElement.textContent='Preview unavailable'"></div>`:'<div class="preview">No preview recorded</div>';
+        const used=(item.usedBy||[]).map(path=>`<a href="${projectLink(path)}">${escapeHtml(path)}</a>`).join('<br>')||'—';
+        const deps=(item.dependencies||[]).map(id=>`<a href="#${encodeURIComponent(id)}">${escapeHtml(id)}</a>`).join('<br>')||'—';
+        const evidence=(item.approval?.evidence||[]).map(path=>`<a href="${projectLink(path)}">${escapeHtml(path)}</a>`).join('<br>')||'—';
+        const variants=(item.variants||[]).map(escapeHtml).join(', ')||'—';
+        const tags=(item.tags||[]).map(tag=>`<span class="tag">${escapeHtml(tag)}</span>`).join('');
+        return `<article id="${escapeHtml(item.id)}">${preview}<div class="body"><div class="top"><div><h2>${escapeHtml(item.name)}</h2><div class="id">${escapeHtml(item.id)}</div></div><span class="badge ${escapeHtml(item.status)}">${escapeHtml(item.status)}</span></div><dl class="meta"><dt>Category</dt><dd>${escapeHtml(item.category)} · ${escapeHtml(item.type)}</dd><dt>Scope</dt><dd>${escapeHtml(item.scope)}</dd><dt>Source</dt><dd><a href="${projectLink(item.source)}">${escapeHtml(item.source)}</a><br>${escapeHtml(item.entryPoint)}</dd><dt>Variants</dt><dd>${variants}</dd><dt>Depends on</dt><dd>${deps}</dd><dt>Used by</dt><dd>${used}</dd><dt>Evidence</dt><dd>${evidence}</dd></dl><div class="tags">${tags}</div><p class="notes">${escapeHtml(item.notes)}</p></div></article>`;
+      }).join('');
+    }
+    try{
+      const index=await fetch('./manifests/index.json').then(response=>{if(!response.ok)throw new Error('Could not load manifest index');return response.json();});
+      const manifests=await Promise.all(index.manifests.map(file=>fetch(`./manifests/${encodeURIComponent(file)}`).then(response=>{if(!response.ok)throw new Error(`Could not load ${file}`);return response.json();})));
+      assets=manifests.flatMap(manifest=>manifest.items).sort((a,b)=>a.category.localeCompare(b.category)||a.name.localeCompare(b.name));
+      [...new Set(assets.map(item=>item.category))].sort().forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;category.append(option);});
+      render();
+    }catch(error){summary.textContent='Catalog could not load.';cards.innerHTML=`<div class="empty">${escapeHtml(error.message)} Start the project review server and open this page through its local URL.</div>`;}
+    search.addEventListener('input',render);category.addEventListener('change',render);status.addEventListener('change',render);
+  </script>
+</body>
+</html>

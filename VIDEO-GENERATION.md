@@ -23,6 +23,10 @@ When a new project type is added, give it a dedicated folder and a `PROJECT-DIRE
 | `<project>/AGENTS.md` | Project instructions and pointers inherited by its subfolders |
 | `<project>/characters/` | Reusable character models, wardrobe and appearance work |
 | `<project>/animations/` | Shared animation systems, discipline studies, review tools and evidence |
+| `<project>/environments/` | Reusable scenery families and venue compositions |
+| `<project>/props/` | Reusable non-character objects grouped by category |
+| `<project>/asset-catalog/` | Stable IDs, statuses, dependencies, previews and search for reusable definitions |
+| `<project>/render/` | Shared rendering runtime, materials, lighting, text and presentation helpers |
 | `<project>/design-kit/` | Project-level print and texture utilities; current scope is described by its README |
 | `<project>/src/` | Project-specific rendering engine and compositions |
 | `<project>/videos/` | Numbered packages for video deliverables of every format |

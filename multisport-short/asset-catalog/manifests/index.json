@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "manifests": [
+    "characters.json",
+    "wardrobe.json",
+    "animations.json",
+    "environments.json",
+    "props.json",
+    "overlays.json"
+  ]
+}

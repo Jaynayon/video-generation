@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "category": "prop",
+  "items": [
+    {
+      "id": "prop.bike.procedural",
+      "name": "Procedural triathlon bikes",
+      "category": "prop",
+      "type": "sports equipment",
+      "scope": "shared",
+      "status": "review",
+      "source": "animations/cycling/bikes.js",
+      "entryPoint": "buildBike(kind, frameSpec)",
+      "preview": "animations/cycling/mara-cycle-tt-black-white-default-preview-still.png",
+      "variants": ["road", "time-trial"],
+      "tags": ["bike", "road-bike", "tt-bike", "triathlon", "procedural"],
+      "style": ["warm-clay", "ink-outline"],
+      "dependencies": [],
+      "usedBy": [
+        "render/venue.js",
+        "animations/cycling/fit-review.js",
+        "videos/001-what-is-a-triathlon-45s/film.js",
+        "videos/002-what-is-a-triathlon-directed-45s/film.js",
+        "videos/004-five-things-first-triathlon-65s/gate3-film.js",
+        "videos/005-swim-faster-buy-a-bike-15s/film.js"
+      ],
+      "provenance": {
+        "kind": "project-native",
+        "origin": "Procedural bicycle geometry and fit anchors in the cycling library."
+      },
+      "approval": {
+        "evidence": ["animations/cycling/gate-a-v2.md", "animations/cycling/gate-b.md"],
+        "notes": "Appearance accepted. Cycling fit and motion limits remain documented in the cycling gates; this entry does not claim validated biomechanics."
+      },
+      "notes": "Use characters/outlines.js for the shared bike ink outline."
+    },
+    {
+      "id": "prop.bike.racked-instance",
+      "name": "Grounded rack-bike instance builder",
+      "category": "prop",
+      "type": "sports equipment instance builder",
+      "scope": "shared",
+      "status": "review",
+      "source": "props/sports-equipment/racked-bike.js",
+      "entryPoint": "buildRackedBike(scale)",
+      "variants": ["scaled road bike with shared outline"],
+      "tags": ["bike", "rack", "sports-equipment", "instance"],
+      "style": ["warm-clay", "ink-outline"],
+      "dependencies": ["prop.bike.procedural"],
+      "usedBy": ["render/venue.js"],
+      "provenance": {"kind": "project-native", "origin": "Extracted from the shared lakeside venue builder."},
+      "approval": null,
+      "notes": "The wrapper creates a grounded outlined clone; rack spacing, orientation and empty-slot placement stay with the venue."
+    },
+    {
+      "id": "prop.watercraft.lakeside",
+      "name": "Lakeside sailboat and rowboat shapes",
+      "category": "prop",
+      "type": "watercraft prop family",
+      "scope": "venue-local",
+      "status": "draft",
+      "source": "props/watercraft.js",
+      "entryPoint": "addSailboats(), addRowboats()",
+      "variants": ["sailboats", "rowboats"],
+      "tags": ["watercraft", "boat", "lake", "background"],
+      "style": ["warm-clay", "teal-coral-gold"],
+      "dependencies": [],
+      "usedBy": ["render/venue.js"],
+      "provenance": {"kind": "project-native", "origin": "Extracted from the lakeside venue composition."},
+      "approval": null,
+      "notes": "Shape builders are grouped under props; boat coordinates remain lakeside-specific."
+    },
+    {
+      "id": "prop.swim.water-surface",
+      "name": "Transparent swimmer water surface and bed",
+      "category": "prop",
+      "type": "environment effect",
+      "scope": "shared",
+      "status": "review",
+      "source": "render/swim-water.js",
+      "entryPoint": "addSwimWater(scene, options)",
+      "preview": "videos/005-swim-faster-buy-a-bike-15s/look-frame-v1-S1-f023.png",
+      "variants": ["surface color", "depth", "opacity"],
+      "tags": ["water", "swimming", "transparency", "surface"],
+      "style": ["teal-water", "warm-clay"],
+      "dependencies": ["motion.swim.along"],
+      "usedBy": ["videos/005-swim-faster-buy-a-bike-15s/film.js"],
+      "provenance": {
+        "kind": "adapted",
+        "origin": "Adapted into the shared renderer from Video 004 film-local swim water."
+      },
+      "approval": {
+        "evidence": [
+          "videos/005-swim-faster-buy-a-bike-15s/look-frame-v1-S1-f023.png",
+          "videos/005-swim-faster-buy-a-bike-15s/shot-stills-contact-v1.png"
+        ],
+        "notes": "Reviewed in Video 005. Recheck against any different pool, lake, camera or swimmer."
+      },
+      "notes": "The lake surface from buildVenue() is hidden in these shots so the swimmer can be drawn through the waterline."
+    },
+    {
+      "id": "prop.swim.hand-rings-and-wake",
+      "name": "Swim hand-entry rings and wake",
+      "category": "prop",
+      "type": "animated environment effect",
+      "scope": "shared",
+      "status": "draft",
+      "source": "render/swim-water.js",
+      "entryPoint": "createSwimRipples(scene, options).update(model, seconds, options)",
+      "preview": "videos/005-swim-faster-buy-a-bike-15s/qc/motion-check-v2/S1-strip.png",
+      "variants": ["hand-entry rings", "wake"],
+      "tags": ["water", "swimming", "ripples", "wake", "motion"],
+      "style": ["teal-water", "warm-clay"],
+      "dependencies": ["motion.swim.along"],
+      "usedBy": ["videos/005-swim-faster-buy-a-bike-15s/film.js"],
+      "provenance": {
+        "kind": "project-native",
+        "origin": "Built for Video 005."
+      },
+      "approval": {
+        "evidence": ["videos/005-swim-faster-buy-a-bike-15s/qc/motion-check-v2/motion-measurements.json"],
+        "notes": "Ring positions were measured in Video 005. The prop motion is not approved independently."
+      },
+      "notes": "Keep at draft until the prop motion is separately reviewed; an approved film motion check does not grant standalone prop approval."
+    },
+    {
+      "id": "prop.microbe.bacteria",
+      "name": "Clay bacteria group",
+      "category": "prop",
+      "type": "animated prop family",
+      "scope": "shared",
+      "status": "draft",
+      "source": "render/props/bacteria.js",
+      "entryPoint": "createBacteria(scene, options)",
+      "preview": "videos/005-swim-faster-buy-a-bike-15s/qc/motion-check-v2/S6-strip.png",
+      "variants": ["rod", "bean", "seeded population"],
+      "tags": ["bacteria", "microbe", "microscope", "clay", "motion"],
+      "style": ["warm-clay", "teal-coral-gold"],
+      "dependencies": [],
+      "usedBy": ["videos/005-swim-faster-buy-a-bike-15s/film.js"],
+      "provenance": {
+        "kind": "project-native",
+        "origin": "Built for the Video 005 microscope gag."
+      },
+      "approval": {
+        "evidence": [
+          "videos/005-swim-faster-buy-a-bike-15s/qc/motion-check-v2/S6-motion-check.mp4",
+          "videos/005-swim-faster-buy-a-bike-15s/qc/motion-check-v2/motion-measurements.json"
+        ],
+        "notes": "Measured in the film but not separately approved as a reusable prop motion."
+      },
+      "notes": "Seeded positions make the population repeatable. Preserve the seed when matching a reviewed composition."
+    }
+  ]
+}

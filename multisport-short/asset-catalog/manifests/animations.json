@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "category": "motion",
+  "items": [
+    {
+      "id": "motion.swim.front-crawl",
+      "name": "Front crawl stroke cycle",
+      "category": "motion",
+      "type": "character motion",
+      "scope": "shared",
+      "status": "review",
+      "source": "animations/swimming/swim-rig.js",
+      "entryPoint": "prepareSwim() / swim stroke pose",
+      "preview": "animations/swimming/mara-swim-kick-catch-recover-v2-contact.png",
+      "variants": ["front crawl"],
+      "tags": ["swim", "stroke", "front-crawl", "character-motion"],
+      "style": ["warm-clay"],
+      "dependencies": ["character.mara.film-gate2-v5"],
+      "usedBy": [
+        "animations/swimming/swim-along.js",
+        "videos/003-life-in-three-paces-32s/direction/gate3-film.js",
+        "videos/004-five-things-first-triathlon-65s/gate3-film.js"
+      ],
+      "provenance": {
+        "kind": "project-native",
+        "origin": "Project swimming motion study."
+      },
+      "approval": {
+        "notes": "Catch and pull were liked; stroke refinement is deferred. This cycle does not own forward travel or water reaction. See animations/MOTION-STANDARDS.md."
+      },
+      "notes": "Use swimAlong when the shot needs phase, travel and water depth to stay together."
+    },
+    {
+      "id": "motion.swim.along",
+      "name": "Swim with travel",
+      "category": "motion",
+      "type": "character motion",
+      "scope": "shared",
+      "status": "approved",
+      "source": "animations/swimming/swim-along.js",
+      "entryPoint": "swimAlong(model, seconds, options)",
+      "preview": "animations/swimming/swim-along-key-poses-v1.png",
+      "variants": ["front crawl", "travel along +X"],
+      "tags": ["swim", "front-crawl", "travel", "motion-library"],
+      "style": ["warm-clay"],
+      "dependencies": ["character.mara.film-gate2-v5"],
+      "usedBy": [
+        "animations/swimming/swim-along-review.js",
+        "videos/005-swim-faster-buy-a-bike-15s/film.js"
+      ],
+      "provenance": {
+        "kind": "project-native",
+        "origin": "Built for Video 005 and promoted to the swimming motion library."
+      },
+      "approval": {
+        "date": "2026-12-24",
+        "evidence": [
+          "animations/swimming/swim-along-review-v1.mp4",
+          "animations/swimming/swim-along-check-v1.json"
+        ],
+        "notes": "Key poses and review clip approved. Travels along +X."
+      },
+      "notes": "The surface reaction is a separate prop system and is not included in this motion."
+    },
+    {
+      "id": "motion.run.along",
+      "name": "Run with travel",
+      "category": "motion",
+      "type": "character motion",
+      "scope": "shared",
+      "status": "review",
+      "source": "render/runtime.js",
+      "entryPoint": "runAlong(model, seconds, options)",
+      "preview": "animations/running/mara-run-corrected-review.mp4",
+      "variants": ["race pace", "travel along +X"],
+      "tags": ["run", "travel", "motion-library"],
+      "style": ["warm-clay"],
+      "dependencies": ["character.mara.film-gate2-v5"],
+      "usedBy": ["videos/004-five-things-first-triathlon-65s/gate3-film.js"],
+      "provenance": {
+        "kind": "project-native",
+        "origin": "Project running motion system."
+      },
+      "approval": {
+        "evidence": ["animations/MOTION-STANDARDS.md"],
+        "notes": "The changed cycle needs approval again; see the motion standards and current project state."
+      },
+      "notes": "Do not treat numerical checks as user approval of the updated motion."
+    }
+  ]
+}
